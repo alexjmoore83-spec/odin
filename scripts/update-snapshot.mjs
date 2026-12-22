@@ -975,6 +975,29 @@ async function buildPulse(prev) {
 }
 Object.assign(snapshot, await buildPulse(previous));
 
+/* ── Live TV: resolve each channel's current live video ID (keeps in-app playback working) ── */
+async function resolveLiveTv(prev) {
+  const channels = (dataCtx.window.ODIN_DATA && dataCtx.window.ODIN_DATA.liveTv) || [];
+  const out = { ...(prev || {}) };
+  let fresh = 0;
+  for (const ch of channels) {
+    if (!ch.channel) continue;
+    try {
+      const res = await fetch(`https://www.youtube.com/channel/${ch.channel}/live`, {
+        headers: { 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36', 'Accept-Language': 'en-US', Cookie: 'CONSENT=YES+1' },
+        redirect: 'follow',
+      });
+      const html = await res.text();
+      const m = html.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/);
+      const embeddable = !/"playableInEmbed":false/.test(html);
+      if (m && embeddable) { out[ch.channel] = { name: ch.name, video: m[1], checkedAt: new Date().toISOString() }; fresh += 1; }
+    } catch { /* keep previous */ }
+  }
+  console.log(`  ${fresh ? '✓' : '!'} Live TV video IDs (${fresh}/${channels.length} resolved${fresh < channels.length ? ', others kept' : ''})`);
+  return out;
+}
+snapshot.tv = await resolveLiveTv(previous.tv);
+
 
 fs.writeFileSync(SNAPSHOT_PATH, JSON.stringify(snapshot, null, 2) + '\n');
 const size = (fs.statSync(SNAPSHOT_PATH).size / 1024).toFixed(0);

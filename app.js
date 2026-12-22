@@ -127,6 +127,7 @@
     fmiUi: { actor: '', query: '', technique: '', limit: 12, newsSource: '', newsLimit: 9, wireSource: '', wireLimit: 6 },
     fmiReady: false,
     tvChannel: null,
+    tvSourceIdx: 0,
     mil: {
       url: readInitialMilUrl(),
       aircraft: [],
@@ -3046,11 +3047,57 @@
   /* ── Live TV: in-app player modal ────────────────────────────── */
   let tvReturnFocus = null;
 
-  function tvEmbedSrc(ch) {
-    const params = 'autoplay=1&playsinline=1&rel=0&modestbranding=1';
-    if (ch.channel) return `https://www.youtube-nocookie.com/embed/live_stream?channel=${encodeURIComponent(ch.channel)}&${params}`;
-    if (ch.video) return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ch.video)}?${params}`;
-    return '';
+  // Play the exact live video first (the channel "live_stream" form fails for broadcasters running
+  // several streams at once, e.g. NASA and Iran International). Fresh IDs come from snapshot.tv,
+  // which the snapshot builder resolves every 2 hours; the channel form is the last resort.
+  function tvSources(ch) {
+    const origin = /^https?:$/.test(location.protocol) ? `&origin=${encodeURIComponent(location.origin)}` : '';
+    const params = `autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1${origin}`;
+    const fresh = state.snapshot && state.snapshot.tv && state.snapshot.tv[ch.channel];
+    const ids = [];
+    [fresh && fresh.video, ch.video].forEach((id) => { if (id && /^[\w-]{11}$/.test(id) && !ids.includes(id)) ids.push(id); });
+    const out = ids.map((id, i) => ({ label: i === 0 && fresh && fresh.video === id ? 'latest live video' : 'saved live video', src: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?${params}` }));
+    if (ch.channel) out.push({ label: 'channel live feed', src: `https://www.youtube-nocookie.com/embed/live_stream?channel=${encodeURIComponent(ch.channel)}&${params}` });
+    return out;
+  }
+
+  function loadTvSource(idx, auto) {
+    const ch = ODIN.liveTv.find((c) => c.name === state.tvChannel);
+    const frame = $('tv-player-frame');
+    if (!ch || !frame) return;
+    const sources = tvSources(ch);
+    if (!sources.length) { frame.src = 'about:blank'; return; }
+    state.tvSourceIdx = ((idx % sources.length) + sources.length) % sources.length;
+    const src = sources[state.tvSourceIdx];
+    frame.src = src.src;
+    const info = $('tv-player-source');
+    if (info) info.textContent = `SOURCE ${state.tvSourceIdx + 1}/${sources.length} · ${src.label}${auto ? ' · switched automatically after a playback error' : ''}`;
+    const retry = $('tv-player-retry');
+    if (retry) retry.hidden = sources.length < 2;
+  }
+
+  // YouTube's embed reports errors over postMessage once we subscribe; move to the next source.
+  function initTvErrorWatch() {
+    const frame = $('tv-player-frame');
+    if (!frame) return;
+    frame.addEventListener('load', () => {
+      if (!state.tvChannel || !frame.contentWindow) return;
+      try { frame.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'odin-tv', channel: 'widget' }), '*'); } catch { /* ignore */ }
+    });
+    window.addEventListener('message', (e) => {
+      if (!/youtube(-nocookie)?\.com$/.test(String(e.origin).replace(/^https?:\/\//, '').split(':')[0])) return;
+      if (e.source !== frame.contentWindow || !state.tvChannel) return;
+      let data = e.data;
+      try { if (typeof data === 'string') data = JSON.parse(data); } catch { return; }
+      if (!data || data.event !== 'onError') return;
+      const ch = ODIN.liveTv.find((c) => c.name === state.tvChannel);
+      const total = ch ? tvSources(ch).length : 0;
+      if (state.tvSourceIdx + 1 < total) loadTvSource(state.tvSourceIdx + 1, true);
+      else {
+        const info = $('tv-player-source');
+        if (info) info.textContent = 'This broadcaster is not streaming in embeddable form right now — try "Open on YouTube" or another channel.';
+      }
+    });
   }
 
   function renderTvPlayerChips() {
@@ -3081,9 +3128,8 @@
     $('tv-player-ext').href = safeHref(ch.url, 'https://www.youtube.com/');
     modal.style.setProperty('--tv-c1', ch.c1);
     modal.style.setProperty('--tv-c2', ch.c2);
-    const src = tvEmbedSrc(ch);
     frame.title = `${ch.name} live stream`;
-    frame.src = src || 'about:blank';
+    loadTvSource(0, false);
     modal.hidden = false;
     modal.classList.add('is-open');
     document.body.classList.add('tv-player-open');
@@ -4347,6 +4393,8 @@
       if (chip) openTvPlayer(chip.dataset.channel);
     });
     $('tv-player-close').addEventListener('click', closeTvPlayer);
+    $('tv-player-retry').addEventListener('click', () => loadTvSource((state.tvSourceIdx || 0) + 1, false));
+    initTvErrorWatch();
 
     // In-app reader: every card opens a detail sheet inside Odin instead of a new tab.
     $('info-reader').addEventListener('click', (e) => {

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T06:23:58.258Z",
+  "generatedAt": "2026-12-22T06:47:55.075Z",
   "quakes": [
     {
       "id": "us7000u7uc",
@@ -373,17 +373,6 @@
       "lat": 36.1702,
       "lon": 140.5808,
       "depth": 40.166,
-      "tsunami": false
-    },
-    {
-      "id": "us7000u7k0",
-      "mag": 4.3,
-      "place": "65 km S of Jurm, Afghanistan",
-      "time": 1797834925096,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7k0",
-      "lat": 36.2748,
-      "lon": 70.8368,
-      "depth": 103.507,
       "tsunami": false
     }
   ],
@@ -3486,16 +3475,16 @@
     }
   ],
   "iss": {
-    "lat": -48.910449568169,
-    "lon": 147.02928907036,
-    "alt": 434.17796696713,
-    "vel": 27542.321762666,
-    "vis": "daylight"
+    "lat": -11.020386926835,
+    "lon": -112.39374036894,
+    "alt": 424.31536476162,
+    "vel": 27557.237737592,
+    "vis": "eclipsed"
   },
   "spaceWeather": {
     "current": {
       "dateStamp": "2026-12-22",
-      "timeStamp": "06:21:00",
+      "timeStamp": "06:44:00",
       "R": {
         "scale": "0",
         "text": "none"
@@ -3570,7 +3559,7 @@
     ],
     "kp": {
       "value": 0,
-      "timeTag": "2026-12-22T06:18:00"
+      "timeTag": "2026-12-22T06:43:00"
     },
     "alerts": [
       {
@@ -3604,7 +3593,7 @@
         "issuedAt": "2026-12-12 02:25:36.583"
       }
     ],
-    "updatedAt": "2026-12-22T06:23:58.264Z"
+    "updatedAt": "2026-12-22T06:47:55.082Z"
   },
   "launches": [
     {
@@ -3771,24 +3760,24 @@
   },
   "crypto": {
     "bitcoin": {
-      "usd": 44921,
-      "usd_24h_change": -1.9518765999545953
+      "usd": 44693,
+      "usd_24h_change": -2.56311093144996
     },
     "ethereum": {
-      "usd": 1464.85,
-      "usd_24h_change": -3.4132475160061597
+      "usd": 1450.44,
+      "usd_24h_change": -4.524026552617172
     },
     "solana": {
-      "usd": 56.93,
-      "usd_24h_change": -3.928119501469697
+      "usd": 56.64,
+      "usd_24h_change": -4.345353066113325
     },
     "ripple": {
-      "usd": 0.74388,
-      "usd_24h_change": -3.305856886570678
+      "usd": 0.737735,
+      "usd_24h_change": -4.191628543812754
     },
     "chainlink": {
-      "usd": 7.54,
-      "usd_24h_change": -4.005935113840296
+      "usd": 7.49,
+      "usd_24h_change": -4.422304435542713
     }
   },
   "fx": {
@@ -3805,6 +3794,28 @@
     }
   },
   "news": [
+    {
+      "title": "Argentine court to rule if Maradona killed by negligent doctors",
+      "url": "https://www.france24.com/en/americas/20261222-argentine-court-to-rule-if-maradona-killed-by-negligent-doctors",
+      "publishedAt": "2026-12-22T06:40:02.000Z",
+      "source": "France 24",
+      "outlet": "France 24",
+      "outletKey": "france24",
+      "kind": "world",
+      "summary": "The high-intensity six-month trial of Diego Maradona's medical team will come to a climax in Buenos Aires Tuesday as judges rule whether the three doctors, two nurses, and a psychologist caring for the football legend after a minor brain surgery will be liable for his death. Maradona's passing at age 60 plunged the country into mourning i",
+      "excerpt": "The high-intensity six-month trial of Diego Maradona's medical team will come to a climax in Buenos Aires Tuesday as judges rule whether the three doctors, two nurses, and a psychologist caring for the football legend after a minor brain surgery will be liable for his death. Maradona's passing at age 60 plunged the country into mourning in the middle of the Covid-19 pandemic."
+    },
+    {
+      "title": "US Congress passes AI chip export restrictions in wake of Nvidia scandal",
+      "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-22T06:38:41.000Z",
+      "source": "BBC World",
+      "outlet": "BBC World",
+      "outletKey": "bbc",
+      "kind": "world",
+      "summary": "China and the European Commission criticised the bill, with Beijing's Commerce Ministry warning it would take countermeasures if the US presses ahead.",
+      "excerpt": "China and the European Commission criticised the bill, with Beijing's Commerce Ministry warning it would take countermeasures if the US presses ahead."
+    },
     {
       "title": "Mykonos celebrates the enduring legacy of Petros the Pelican",
       "url": "https://abcnews.com/International/wireStory/mykonos-celebrates-enduring-legacy-petros-pelican-famous-resident-139113313",
@@ -3894,17 +3905,6 @@
       "excerpt": "French President Emmanuel Macron is expected in Beirut on Tuesday to prepare for the post-UNIFIL era and offer his support to President Joseph Aoun, who is under pressure from Hezbollah, which refuses to be disarmed. This comes after a highly symbolic visit to French peacekeepers stationed in the country. Follow our live blog for the latest developments."
     },
     {
-      "title": "Hundreds of thousands lose power in US as winter storm threatens Christmas travel",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBETzRMLUVSdXJfempMV0JOZVlQYTlZcVlHdGVmS1FGc1FyeVAtUlI2cGFVa1JPYlFWM1ozSVBhZF9mcWp2Z3pLb3pMNWVzNlRMUG4wVDZ6M2pEbms?oc=5",
-      "publishedAt": "2026-12-22T03:36:05.000Z",
-      "source": "BBC",
-      "outlet": "Google News",
-      "outletKey": "google",
-      "kind": "world",
-      "summary": "",
-      "excerpt": ""
-    },
-    {
       "title": "Ambassador who spied for Cuba agrees to be stripped of U.S. citizenship",
       "url": "https://www.cbsnews.com/news/victor-manuel-rocha-cuba-spy-us-citizenship/",
       "publishedAt": "2026-12-22T03:35:37.000Z",
@@ -3949,7 +3949,7 @@
       "excerpt": "Greenland's prime minister says he feared early this year that he could be captured in a US military operation similar to the one ordered by Donald Trump against Nicolas Maduro."
     },
     {
-      "title": "SpaceX launches Starship rocket, attempts first double catch of booster and spacecraft",
+      "title": "SpaceX launches world's largest rocket, successfully catches booster",
       "url": "https://www.france24.com/en/americas/20261222-spacex-launches-starship-rocket-attempts-first-double-catch-of-booster-and-spacecraft",
       "publishedAt": "2026-12-22T02:16:08.000Z",
       "source": "France 24",
@@ -3958,28 +3958,6 @@
       "kind": "world",
       "summary": "SpaceX launched its giant Starship rocket from Texas on Monday, successfully catching its Super Heavy booster at the launch pad as it attempts to recover both stages of the vehicle for the first time. The upper stage is due to return on Tuesday after releasing 24 Starlink satellites, in a test of the fully reusable rocket central to Elon ",
       "excerpt": "SpaceX launched its giant Starship rocket from Texas on Monday, successfully catching its Super Heavy booster at the launch pad as it attempts to recover both stages of the vehicle for the first time. The upper stage is due to return on Tuesday after releasing 24 Starlink satellites, in a test of the fully reusable rocket central to Elon Musk's ambitions for lunar and Mars missions."
-    },
-    {
-      "title": "Israel's Eisenkot to meet Trump for first time, seeking reset in ties after Netanyahu",
-      "url": "https://www.france24.com/en/middle-east/20261222-israel-s-eisenkot-to-meet-trump-for-first-time-seeking-reset-in-ties-after-netanyahu",
-      "publishedAt": "2026-12-22T02:05:19.000Z",
-      "source": "France 24",
-      "outlet": "France 24",
-      "outletKey": "france24",
-      "kind": "world",
-      "summary": "Israeli Prime Minister Gadi Eisenkot will meet US President Donald Trump at Mar-a-Lago on Tuesday for the first time since taking office, seeking to rebuild ties strained by Benjamin Netanyahu's divisive tenure and Israel's war on Gaza.",
-      "excerpt": "Israeli Prime Minister Gadi Eisenkot will meet US President Donald Trump at Mar-a-Lago on Tuesday for the first time since taking office, seeking to rebuild ties strained by Benjamin Netanyahu's divisive tenure and Israel's war on Gaza."
-    },
-    {
-      "title": "US Congress passes AI chip export restrictions in wake of Nvidia scandal",
-      "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-22T01:35:15.000Z",
-      "source": "BBC World",
-      "outlet": "BBC World",
-      "outletKey": "bbc",
-      "kind": "world",
-      "summary": "The European Commission criticised the bill saying it runs counter to shared goals of \"ensuring economic security\".",
-      "excerpt": "The European Commission criticised the bill saying it runs counter to shared goals of \"ensuring economic security\"."
     },
     {
       "title": "US Congress approves bill to tighten AI export controls amid Nvidia turmoil",
@@ -3997,6 +3975,17 @@
       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOcnJsa2ZEemFXN1oyMVF3M2VyUThxUkJqdG1Cem1KdUFCaFZTZU9RbnZFTGctbmhEbDJmNUw2WGhtTXZuZm1CS0NzemlfMGRBWU4yS0pBTE56QzAybUpIUzRiblRYMEhZYUxFeEpDQWMyb0U5NmowMlFVYWNmdVRBU3dDRnZSdEtSOEE?oc=5",
       "publishedAt": "2026-12-22T01:26:43.000Z",
       "source": "The New York Times",
+      "outlet": "Google News",
+      "outletKey": "google",
+      "kind": "world",
+      "summary": "",
+      "excerpt": ""
+    },
+    {
+      "title": "Red Cross surprised by Trump administration plans to sell its historic headquarters building",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQOHRJZ2NhUXplNXNFSkVxSmF6a0UwR3d4eUs3c2EwWGxoNUIzaFpiUlc0UVluc25VUUl3bkI3UUNCS2ktZHpqQTdDNVczakh6TER2bTByc2FmZmhUcU9hU2E0dVh5eUM0c1pqU05lRXJSWURqcUtUd2pFOWpvM1NFTzRtMTF4SUlPT1RXN0hIRFh4UXcwaW80MV91TkFfaVhfdWc?oc=5",
+      "publishedAt": "2026-12-22T01:11:00.000Z",
+      "source": "Yahoo",
       "outlet": "Google News",
       "outletKey": "google",
       "kind": "world",
@@ -4059,15 +4048,15 @@
       "excerpt": "Kuwait's military says its air defenses shot down enemy missiles and drones as Iran's Revolutionary Guard Corps claimed it targeted a U.S. base in Kuwait."
     },
     {
-      "title": "Trump Administration Sells Red Cross Headquarters To Trump’s Library Foundation",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOQTdVeHA2b0ZnZEVOZ0tPbUwyN05TZE1FRkZmdXhPN0dKVWNNS3o0eTNBTHh6LXFrUXRZcHpwQ3g0bGRyRzgyNWtfNklIakM3cUxtcC1EUkhWS2JaSkY2NS1KdUVzbEZabEpwYW9JVldrX2gwbjlLMWNmR3VsU3NlUGhiUWtMU1NDeUc1LVZKVzNCa294THJXODk5aTM?oc=5",
-      "publishedAt": "2026-12-22T00:17:00.000Z",
-      "source": "Yahoo",
-      "outlet": "Google News",
-      "outletKey": "google",
+      "title": "Homicides in Jamaica on pace to fall below 500 for 1st time since 1989",
+      "url": "https://abcnews.com/International/wireStory/jamaica-nears-milestone-homicides-pace-fall-below-500-139106491",
+      "publishedAt": "2026-12-21T23:37:59.000Z",
+      "source": "ABC News",
+      "outlet": "ABC News",
+      "outletKey": "abc",
       "kind": "world",
-      "summary": "",
-      "excerpt": ""
+      "summary": "Jamaica is seeing a significant drop in its homicide rate, potentially falling below 500 for the first time since 1989",
+      "excerpt": "Jamaica is seeing a significant drop in its homicide rate, potentially falling below 500 for the first time since 1989"
     },
     {
       "title": "12/21: CBS Evening News",
@@ -4123,6 +4112,17 @@
       "kind": "world",
       "summary": "The Islamic Republic faces day 30 of a truckers' strike blanketing 30 cities, as Scott Bessent voices solidarity and labor unrest spreads nationwide.",
       "excerpt": "The Islamic Republic faces day 30 of a truckers' strike blanketing 30 cities, as Scott Bessent voices solidarity and labor unrest spreads nationwide."
+    },
+    {
+      "title": "Christmas week storm timeline: A day-by-day look at when storms could disrupt your holiday plans",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNb0RvbUEwYWwycmMxQ0I5MUQtTnpBZUpqUUdRNkJ5UVZuTnhrTTVGanJ1ZzkwdXJHekdqdXZkLUJuem5EWWh5N1Bab294RkZrcFFVY2xOanZ4TVBycFZsSnUxR0FtVm5vcWw5TGg0Mm1abE56bHpOOHM0TDZrN0FWVTJJcExqc3M0eXNFWmdLT1BkNHhPdnfSAZsBQVVfeXFMTVZUTXpSOUx4QVNYclBBTWJxQWRNeXQ3amZ2VnpKaDdCbDdfMmItcWpGOERRYm5UQ0pXMTdDSV82dVNfaFV1UW01UTFSX19WcGpQcnRMR0lqWG0ydWJLaWtZVjY3Q05hYVdFSGNPeU10WmhaUDNyTThuTjczdFRKaU0ybEowcklMaWx6clYtWkhsZ2Y0RlcwbUJNa1E?oc=5",
+      "publishedAt": "2026-12-21T20:39:00.000Z",
+      "source": "FOX Weather",
+      "outlet": "Google News",
+      "outletKey": "google",
+      "kind": "world",
+      "summary": "",
+      "excerpt": ""
     },
     {
       "title": "Three Iranians killed in suspected US drone strike on Baghdad-Basra highway in southern Iraq",
@@ -4191,6 +4191,17 @@
       "excerpt": "Greece's culture minister says the discovery is \"one of the most beautiful\" mosaics from the Classical era."
     },
     {
+      "title": "Greenland government prepared for the US to capture its prime minister like Venezuela's Maduro",
+      "url": "https://abcnews.com/International/wireStory/greenland-government-prepared-us-capture-prime-minister-venezuelas-139095556",
+      "publishedAt": "2026-12-21T17:11:01.000Z",
+      "source": "ABC News",
+      "outlet": "ABC News",
+      "outletKey": "abc",
+      "kind": "world",
+      "summary": "Greenland's prime minister says he feared the United States would capture him earlier this year, similar to Venezuela's President Nicol&aacute;s Maduro",
+      "excerpt": "Greenland's prime minister says he feared the United States would capture him earlier this year, similar to Venezuela's President Nicol&aacute;s Maduro"
+    },
+    {
       "title": "Lawmakers in Libya appoint general's son to replace him as chief of self-styled army",
       "url": "https://abcnews.com/International/wireStory/lawmakers-east-libya-appoint-powerful-generals-son-replace-139095071",
       "publishedAt": "2026-12-21T16:58:43.000Z",
@@ -4222,28 +4233,6 @@
       "kind": "world",
       "summary": "Famine is expected to occur in parts of South Sudan between now and the end of March, a U",
       "excerpt": "Famine is expected to occur in parts of South Sudan between now and the end of March, a U"
-    },
-    {
-      "title": "Pope Leo XIV meets with F1 champion Kimi Antonelli at the Vatican",
-      "url": "https://abcnews.com/International/wireStory/pope-leo-xiv-lover-things-automotive-meets-f1-139092074",
-      "publishedAt": "2026-12-21T14:45:25.000Z",
-      "source": "ABC News",
-      "outlet": "ABC News",
-      "outletKey": "abc",
-      "kind": "world",
-      "summary": "Pope Leo XIV has met with Formula 1 champion Kimi Antonelli to congratulate him on his recent success",
-      "excerpt": "Pope Leo XIV has met with Formula 1 champion Kimi Antonelli to congratulate him on his recent success"
-    },
-    {
-      "title": "Why Asia continues to struggle with deadly mining accidents",
-      "url": "https://www.dw.com/en/why-asia-continues-to-struggle-with-deadly-mining-accidents/a-80270270?maca=en-rss-en-world-4025-rdf",
-      "publishedAt": "2026-12-21T13:44:00.000Z",
-      "source": "Deutsche Welle",
-      "outlet": "Deutsche Welle",
-      "outletKey": "dw",
-      "kind": "world",
-      "summary": "From India and Pakistan to Indonesia, being a miner often means putting your life on the line. DW looks into safety and oversight issues contributing to the human cost of resource extraction.",
-      "excerpt": "From India and Pakistan to Indonesia, being a miner often means putting your life on the line. DW looks into safety and oversight issues contributing to the human cost of resource extraction."
     }
   ],
   "newsSources": [
@@ -4263,14 +4252,9 @@
       "count": 2
     },
     {
-      "key": "dw",
-      "label": "Deutsche Welle",
-      "count": 1
-    },
-    {
       "key": "abc",
       "label": "ABC News",
-      "count": 4
+      "count": 5
     },
     {
       "key": "fox",
@@ -4298,7 +4282,7 @@
       "count": 5
     }
   ],
-  "newsUpdatedAt": "2026-12-22T06:23:58.265Z",
+  "newsUpdatedAt": "2026-12-22T06:47:55.084Z",
   "space": [
     {
       "title": "UK Government Confirms It Has No Plans to Join EU’s IRIS2 Programme",
@@ -4369,35 +4353,35 @@
     {
       "question": "Trump out as President before 2027?",
       "yes": 0.0045,
-      "volume": 465290.635291,
+      "volume": 467009.639308,
       "endDate": "2027-01-01",
       "url": "https://polymarket.com/market/trump-out-as-president-before-2027"
     },
     {
       "question": "Boxing: Jake Paul vs. Cédric Doumbé",
-      "yes": 0.685,
-      "volume": 412923.120906,
+      "yes": 0.68,
+      "volume": 429399.839664,
       "endDate": "2026-12-25",
       "url": "https://polymarket.com/market/boxing-jake-paul-vs-cedric-doumbe"
     },
     {
       "question": "Will Satoshi move any Bitcoin in 2026?",
       "yes": 0.0185,
-      "volume": 240802.681337,
+      "volume": 240719.951337,
       "endDate": "2027-01-01",
       "url": "https://polymarket.com/market/will-satoshi-move-any-bitcoin-in-2026"
     },
     {
       "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
       "yes": 0.145,
-      "volume": 240260.448715,
+      "volume": 240283.782049,
       "endDate": "2027-01-28",
       "url": "https://polymarket.com/market/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505"
     },
     {
       "question": "Will Spider-Man die in Avengers: Doomsday?",
       "yes": 0.0005,
-      "volume": 228958.732425,
+      "volume": 238819.509631,
       "endDate": "2026-12-19",
       "url": "https://polymarket.com/market/will-spider-man-die-in-avengers-doomsday-20260701214259199"
     },
@@ -4410,17 +4394,17 @@
     },
     {
       "question": "Will Nicolás Maduro be the leader of Venezuela end of 2026?",
-      "yes": 0.895,
-      "volume": 182778.276376,
+      "yes": 0.887,
+      "volume": 183108.524511,
       "endDate": "2027-01-01",
       "url": "https://polymarket.com/market/will-nicols-maduro-be-the-leader-of-venezuela-end-of-2026"
     },
     {
-      "question": "Will Russia announce a new forced mobilization by December 31, 2026?",
-      "yes": 0.0165,
-      "volume": 180196.256866,
-      "endDate": "2027-01-01",
-      "url": "https://polymarket.com/market/will-russia-announce-a-new-forced-mobilization-by-december-31-2026"
+      "question": "Will John McEntee win the 2028 Republican presidential nomination?",
+      "yes": 0.088,
+      "volume": 179473.431696,
+      "endDate": "2028-11-07",
+      "url": "https://polymarket.com/market/will-john-mcentee-win-the-2028-republican-presidential-nomination"
     }
   ],
   "fmi": {
@@ -4457,7 +4441,7 @@
       }
     },
     "artifact": {
-      "generatedAt": "2026-12-22T06:23:58.337Z",
+      "generatedAt": "2026-12-22T06:47:55.148Z",
       "incidentCount": 360,
       "total": 3029
     },
@@ -16442,6 +16426,38 @@
         "summary": ""
       },
       {
+        "title": "Report : $455 million in public funds went to groups that backed terror or praised violence * WorldNetDaily * by Morgan Sweeney , The Center Square",
+        "url": "https://www.wnd.com/2026/12/report-455-million-public-funds-went-groups-that/",
+        "publishedAt": "2026-12-22T04:00:00.000Z",
+        "source": "wnd.com",
+        "sourceKey": "gdelt",
+        "summary": "United States · English"
+      },
+      {
+        "title": "Trump Says Super Intelligence , Globalists Scream Apocalypse ... And Ordinary People Shrug",
+        "url": "https://www.zerohedge.com/ai/trump-says-super-intelligence-globalists-scream-apocalypse-and-ordinary-people-shrug",
+        "publishedAt": "2026-12-22T04:00:00.000Z",
+        "source": "zerohedge.com",
+        "sourceKey": "gdelt",
+        "summary": "United States · English"
+      },
+      {
+        "title": "Assaults On Tibetan Activists At G20 Raise Concerns Over China Global Reach",
+        "url": "https://www.eurasiareview.com/22122026-assaults-on-tibetan-activists-at-g20-raise-concerns-over-chinas-global-reach/",
+        "publishedAt": "2026-12-22T04:00:00.000Z",
+        "source": "eurasiareview.com",
+        "sourceKey": "gdelt",
+        "summary": "United States · English"
+      },
+      {
+        "title": "Report : $455M In Public Funds Went To Groups That Backed Terror Or Praised Violence",
+        "url": "https://www.eurasiareview.com/22122026-report-455m-in-public-funds-went-to-groups-that-backed-terror-or-praised-violence/",
+        "publishedAt": "2026-12-22T04:00:00.000Z",
+        "source": "eurasiareview.com",
+        "sourceKey": "gdelt",
+        "summary": "United States · English"
+      },
+      {
         "title": "Trump DOJ fails to erase its defeat in Alaska election interference case",
         "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOeGw3bF9TVU5JS2hUVzhXRXNXd3FkMVdfa1FXWFZhRjhoTzZBLWNmaGFuU3lZbmNoQTBvOExYT3FHN193OHVwTElVRHZmd21mSi1OWHprYXF3QkhfSFNuSnlwT044VlNNZFdLVFMzZkJOc3Zra2JSUmJwZzhSaG4tTzZ0MDQxTVYyMy1qbWVFdzEtcDZoQ25IZ2dxaFl0S2tWWXFBQWM3TWJ4YmdwVklkeDBBei12c0xB?oc=5",
         "publishedAt": "2026-12-22T01:55:22.000Z",
@@ -16466,10 +16482,50 @@
         "summary": ""
       },
       {
+        "title": "ECC Approves Sugar Export , Procurement to Support Growers",
+        "url": "https://arynews.tv/ecc-approves-measures-to-ensure-fair-and-timely-payments-to-sugarcane-growers",
+        "publishedAt": "2026-12-21T23:30:00.000Z",
+        "source": "arynews.tv",
+        "sourceKey": "gdelt",
+        "summary": "Pakistan · English"
+      },
+      {
+        "title": "Netanyahu Calls for Toppling the New Israeli Government",
+        "url": "https://thenewamerican.com/world-news/middle-east/netanyahu-is-trying-to-topple-the-israeli-government/",
+        "publishedAt": "2026-12-21T23:30:00.000Z",
+        "source": "thenewamerican.com",
+        "sourceKey": "gdelt",
+        "summary": "United States · English"
+      },
+      {
+        "title": "The FBI Worked All Weekend to Redact a Bunch of Trump - Related Documents",
+        "url": "https://www.jezebel.com/the-fbi-worked-all-weekend-to-redact-a-bunch-of-trump-related-documents",
+        "publishedAt": "2026-12-21T23:30:00.000Z",
+        "source": "jezebel.com",
+        "sourceKey": "gdelt",
+        "summary": "United States · English"
+      },
+      {
+        "title": "AI giants target deceptive Russian recruitment campaign",
+        "url": "https://theweek.com/world-news/ai-giants-target-deceptive-russian-recruitment-campaign",
+        "publishedAt": "2026-12-21T23:15:00.000Z",
+        "source": "theweek.com",
+        "sourceKey": "gdelt",
+        "summary": "United States · English"
+      },
+      {
         "title": "Trump says DNI submitted election fraud, foreign election interference report",
         "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQa0pmMGN1cVZRd25BUzV6RC1yQjVPNThLRldzNGVDS1oxWkQxUE0tSkthNUVzZE1wOTZCczMycktLTTdFc0tMQmsycmQzTEkwUnlicnpNM1RFbjlMUXc1MTRhSUl2MGFybmhoSFFMZ2FFVlNVWlBxVDRlQlRXV1pFcmkxZjF1NWxhR1oyaWNCWUtnYnBUVkViQVQtNnFIeW10TDFrRWIxQ3YyVTl0MUlEMzc1WHNKcmlzYnVyeVpaWENMcGd1bDVoZzlxSkVmMTdZTEc3VUFQZXp3bDFia1FGYjhUbk5ROHVuMVBDMm5yalkycFk?oc=5",
         "publishedAt": "2026-12-21T22:30:58.000Z",
         "source": "WPDE",
+        "sourceKey": "googlenews",
+        "summary": ""
+      },
+      {
+        "title": "What Trump’s Cryptic Election Interference Message Could Mean | Guest Host: Chris Salcedo | 12/21/26 - The Glenn Beck Program",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQR0pmR2JkYjlobmdrRnVpUlJUQ0ZmVGZHdWFoUjNTbEFKWEpwWEl6eGk2bUEyNWZOcGdQQ0RGbmpwZzl1dEhqSHFUZGt1MXNoTUdkWEVTLWptbTl3aGh1aW5HNXJ3ZnBGQ0hMOWNJSFlRdUYwcGRCWEUzRkF0ZGhUME94Y0lacmI0ZUNYOGdFME96WjlBM09UMHJSdTVyLVlBREtXeXZ0M1lHSW0wWXc?oc=5",
+        "publishedAt": "2026-12-21T19:18:34.000Z",
+        "source": "iHeart",
         "sourceKey": "googlenews",
         "summary": ""
       },
@@ -16514,12 +16570,12 @@
         "summary": ""
       },
       {
-        "title": "Trump submits report alleging election fraud and foreign interference in 2026 midterms",
-        "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPbFVpT0ROMng2ODQ0NHFuc3pUVm9TRS1oQ3RqaDR6S0c2Nlc4cm9QbExVNGNLVk00VFV4V1U4NWpaSWxDcW4zVENMMVc0UkRKQS12TEVreUI5OEM4TEZtU2FEZFhYUm9qbF85RE9OeGJTOVpwc2xnOTMxUnVWckdLZFVaaGw5cmZqREdWTUV6WnhGaGxRZXpjOUFVa0JoSjlVeFhLcDk0MGtMOWctdWg3Tlg4a1YzMFRnNUJyZEFvRi1pMkdoNXE3d1E4VzJrRVo5Z2szT0hDMDZQa2lvMXRR0gHkAUFVX3lxTFBsRTdfbDZfdWktNWxtY0h2Q2VWbVY0LUlDdlpMNzFRMWUzRHp3dG5LV1Q4ZW1YdHdqUlV4cFY3V0FRM2xheVpCamowYlNWMG9JN3F1amQ5ZmV4ZU1ET0YxTHpTNkcxaTh6YTE2Ymo3VGhYSkNsaVVLLVQtVzVUNFJ4WTYzZkhSYjdSZTAzbmhoUldCazBRQ2UzN2N6Q0c3emE5YzhWV0wtYzFBNG9iZmVyTUJEQ25mUFNlMFd0SFY0cW5lQkdXQXl2T2kwbHd1dzVyQzlWZVJxX2lnS2dUYmVfeXNnaQ?oc=5",
-        "publishedAt": "2026-12-21T06:50:30.000Z",
-        "source": "Firstpost",
-        "sourceKey": "googlenews",
-        "summary": ""
+        "title": "Google DeepMind Researcher Becomes Second Exit in Days With Dire Warning Over AI Deception Risks",
+        "url": "https://www.ibtimes.co.uk/google-deepmind-researcher-resigns-ai-deception-warning-1840031",
+        "publishedAt": "2026-12-21T13:15:00.000Z",
+        "source": "ibtimes.co.uk",
+        "sourceKey": "gdelt",
+        "summary": "United Kingdom · English"
       },
       {
         "title": "Trump says report on alleged election interference completed, remains classified",
@@ -16530,6 +16586,22 @@
         "summary": ""
       },
       {
+        "title": "Nigeria : 2027 Politics Watch - APC Vote Pledges , NDC Challenge , CDD Security Warning",
+        "url": "https://allafrica.com/stories/202612210150.html",
+        "publishedAt": "2026-12-21T06:15:00.000Z",
+        "source": "allafrica.com",
+        "sourceKey": "gdelt",
+        "summary": "Nigeria · English"
+      },
+      {
+        "title": "The War of the Machines : 20262075 . The Industrialization of Death",
+        "url": "http://www.bangladeshsun.com/news/279515855/the-war-of-the-machines-20262075-the-industrialization-of-death",
+        "publishedAt": "2026-12-21T06:15:00.000Z",
+        "source": "bangladeshsun.com",
+        "sourceKey": "gdelt",
+        "summary": "Bangladesh · English"
+      },
+      {
         "title": "Climate science disinformation: How universities are developing strategies to counter falsehoods before they spread",
         "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPTFlGbjk4UVBHU1ZKTWduSHVBbHRTZm03NTBCVnFVT0lvVm5BRnZXeDhaZ2JpTHVmWFNONlMzRzlNSFRpZW9lZ2ZZMkhDVkVFalR6TVVSc0ZpeUg1bTFvYjVHZ21nbXVKbDRrT0JWZ2FOaHVtT1MzYlRQajNjQTRuRkhqZHhZNG1Xd2N2UHVWSmMyVEYyVXgwbjY0TDhYMkQxZml3bVZPT092Slp0Vnl0dGVER0RhZ1hUZU1oZmVTZlpoRDBhNkQzeV96U1RPNlVYNEo0U2I1QUpidnRsSzBTVk5yUlR5bW5ldWRTOEdtTl9WRkk?oc=5",
         "publishedAt": "2026-12-21T05:05:38.000Z",
@@ -16538,12 +16610,12 @@
         "summary": ""
       },
       {
-        "title": "Trump Says Classified Election Fraud and Interference Report Submitted",
-        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNV3JEZFhzVzJnUkVXSGJ4dzdod18wazRVdTFhQVR4OE9xOGs3VnRtaW05MGIwbmc3d3dqcHJlbWdiTGhhSjBKdTU2ZFRvMUM2LURFVGc2bmJ5bC1FTDJESXFBMm1iZEtrSWtjblZ2YWZqZWU2MTJ2MXFOVS1hN0hLNTJiNnV1aG96U0FaS0ttdm4zOWdBaUZZc19DcGRlVjdIcXdfRXZqUi1VQ0JRZFZUdG5CZHg0V1A1dFZzWGVOUUxWdw?oc=5",
-        "publishedAt": "2026-12-21T04:52:00.000Z",
-        "source": "ClashReport",
-        "sourceKey": "googlenews",
-        "summary": ""
+        "title": "Trump : Election fraud and foreign interference report submitted , to be declassified at the appropriate time",
+        "url": "https://www.oann.com/newsroom/trump-election-fraud-and-foreign-interference-report-submitted-to-be-declassified-at-the-appropriate-time/",
+        "publishedAt": "2026-12-20T17:45:00.000Z",
+        "source": "oann.com",
+        "sourceKey": "gdelt",
+        "summary": "United States · English"
       },
       {
         "title": "Trump said that the report on election fraud and foreign interference has already been submitted",
@@ -16598,10 +16670,15 @@
       {
         "key": "googlenews",
         "label": "Google News",
-        "count": 20
+        "count": 19
+      },
+      {
+        "key": "gdelt",
+        "label": "GDELT",
+        "count": 12
       }
     ],
-    "wireUpdatedAt": "2026-12-22T06:23:58.342Z"
+    "wireUpdatedAt": "2026-12-22T06:47:55.151Z"
   },
   "nws": [
     {
@@ -16703,466 +16780,466 @@
       "instruction": "Travel should be restricted to emergencies only. If you must travel,\nhave a winter survival kit with you. If you get stranded, stay with\nyour vehicle."
     },
     {
-      "id": "urn:oid:2.49.0.1.840.0.b1aad1e3f2e82fbdca98954de24e3108423df8bb.001.1",
-      "event": "Winter Storm Warning",
-      "headline": "Winter Storm Warning issued December 22 at 12:18AM CST until December 24 at 12:00PM CST by NWS La Crosse WI",
+      "id": "urn:oid:2.49.0.1.840.0.47f8517a2f2d5ec7bd9040e5c51fbe5e26c89651.001.1",
+      "event": "High Wind Warning",
+      "headline": "High Wind Warning issued December 21 at 11:46PM MST until December 22 at 12:00AM MST by NWS Pueblo CO",
       "severity": "Severe",
       "urgency": "Expected",
       "certainty": "Likely",
-      "area": "Mitchell; Floyd; Wabasha; Dodge; Olmsted; Mower; Buffalo",
-      "sent": "2026-12-22T00:18:00-06:00",
-      "expires": "2026-12-24T12:00:00-06:00",
-      "sender": "NWS La Crosse WI",
-      "description": "...WINTER STORM MOVES INTO THE REGION TUESDAY NIGHT THROUGH THURSDAY\nMORNING...\n\n.A winter storm will move into the Upper Midwest tonight and impacts\nthe region through Thursday morning. A heavy, though narrow, band of\nsnow is expected to develop across portions of northeast Iowa,\nsoutheast Minnesota and west-central Wisconsin with snowfall totals\nin excess of 4 inches likely (40-80% chance). While some uncertainty\nremains on exactly where the heaviest totals will occur, snowfall\ntotals of 8 inches or greater will be possible in the axis of\nheaviest snow. Dangerous travel conditions will be likely where the\nheaviest snow falls as both heavy snow and increasing wind gusts will\nmake travel very difficult.\n\n* WHAT...Heavy mixed precipitation expected. Total snow accumulations\nbetween 5 and 8 inches and ice accumulations around a light glaze.\nWinds gusting as high as 35 mph.\n\n* WHERE...Portions of north central Iowa, southeast Minnesota, and\nwest central Wisconsin.\n\n* WHEN...From midnight tonight to noon CST Thursday.\n\n* IMPACTS...Travel could be very difficult. The hazardous conditions\nwill impact the Wednesday morning and evening commutes.",
-      "instruction": "If you must travel, keep an extra flashlight, food, and water in your\nvehicle in case of an emergency. In Iowa, visit 511ia.org for road\nconditions. In Minnesota, visit 511mn.org for road conditions. In\nWisconsin, visit 511wi.gov for road conditions."
+      "area": "Northern Sangre de Cristo Mountains Between 8500 And 11000 Ft; Northern Sangre de Cristo Mountains above 11000 Ft; Southern Sangre De Cristo Mountains Between 7500 and 11000 Ft; Southern Sangre De Cristo Mountains Above 11000 Ft; Wet Mountains between 6300 and 10000Ft; Wet Mountains above 10000 Ft; Teller County/Rampart Range above 7500fT/Pike's Peak Between 7500 And 11000 Ft; Pikes Peak above 11000 Ft",
+      "sent": "2026-12-21T23:46:00-07:00",
+      "expires": "2026-12-22T00:00:00-07:00",
+      "sender": "NWS Pueblo CO",
+      "description": "The threat has ended.  It will remain windy above timberline with\ngusts up to 50 mph at times, but the risk for damaging gusts has\nended.",
+      "instruction": ""
     },
     {
-      "id": "urn:oid:2.49.0.1.840.0.ad28a8effc91fbbb181326ef0a0c3960f1081e03.001.1",
-      "event": "High Wind Watch",
-      "headline": "High Wind Watch issued December 22 at 1:16AM EST until December 24 at 4:00PM EST by NWS Burlington VT",
+      "id": "urn:oid:2.49.0.1.840.0.b1b6c2de6b8a705f16f31782f4e9138a54da1bb2.001.1",
+      "event": "High Wind Warning",
+      "headline": "High Wind Warning issued December 21 at 11:38PM MST until December 22 at 12:00AM MST by NWS Cheyenne WY",
       "severity": "Severe",
-      "urgency": "Future",
-      "certainty": "Possible",
-      "area": "Northern St. Lawrence; Northern Franklin; Southeastern St. Lawrence; Southern Franklin; Western Clinton; Western Essex; Southwestern St. Lawrence; Lamoille; Eastern Franklin; Eastern Chittenden; Eastern Addison; Eastern Rutland",
-      "sent": "2026-12-22T01:16:00-05:00",
-      "expires": "2026-12-24T16:00:00-05:00",
-      "sender": "NWS Burlington VT",
-      "description": "* WHAT...Southeast winds 20 to 30 mph with gusts up to 65 mph\npossible.\n\n* WHERE...Portions of northern New York and western slopes of the\nGreen Mountains.\n\n* WHEN...From Wednesday afternoon through the afternoon on Christmas\nEve.\n\n* IMPACTS...Damaging winds could blow down trees and power lines.\nWidespread power outages are possible. Travel could be difficult,\nespecially for high profile vehicles.\n\n* ADDITIONAL DETAILS...Strongest winds will be localized along the\nnorthwestern slopes of the higher terrain. The greatest potential\nfor damaging winds to extend farther downslope will be across the\nnorthern Green Mountains. The timing of damaging winds is most\nlikely during the morning on Christmas Eve, although a long\nduration of gusty winds is possible.",
-      "instruction": "Monitor the latest forecasts and warnings for updates.\n\nFasten loose objects or shelter objects in a safe location prior to\nthe onset of winds."
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "area": "Central Laramie Range and Southwest Platte County; South Laramie Range; South Laramie Range Foothills",
+      "sent": "2026-12-21T23:38:00-07:00",
+      "expires": "2026-12-22T00:00:00-07:00",
+      "sender": "NWS Cheyenne WY",
+      "description": "Winds have diminished below warning thresholds. However, wind gusts\nup to 50 to 55 mph will be possible over the next few hours.\nTherefore, the High Wind Warning will be allowed to expire.",
+      "instruction": ""
     },
     {
-      "id": "urn:oid:2.49.0.1.840.0.6ef5aabc96c31790e61041a77783629859a4e0a0.001.1",
-      "event": "Fire Weather Watch",
-      "headline": "Fire Weather Watch issued December 22 at 12:11AM CST until December 23 at 6:00PM CST by NWS Corpus Christi TX",
+      "id": "urn:oid:2.49.0.1.840.0.cf5b625ffd2a83426cd835304caf0895939a51f4.002.1",
+      "event": "Winter Storm Warning",
+      "headline": "Winter Storm Warning issued December 21 at 9:38PM AKST until December 23 at 3:00PM AKST by NWS Juneau AK",
       "severity": "Severe",
-      "urgency": "Future",
-      "certainty": "Possible",
-      "area": "La Salle; McMullen; Webb; Duval",
-      "sent": "2026-12-22T00:11:00-06:00",
-      "expires": "2026-12-23T18:00:00-06:00",
-      "sender": "NWS Corpus Christi TX",
-      "description": "...Fire Weather Watch Issued for the Rio Grande Plains Wednesday...\n\nThe National Weather Service in Corpus Christi has issued a Fire\nWeather Watch, which is in effect from Wednesday morning through\nWednesday afternoon.\n\n* AFFECTED AREA...La Salle, McMullen, Webb and Duval.\n\n* TIMING...\n\n* WINDS...Northwest 20 to 30 mph with gusts up to 40 mph.\n\n* RELATIVE HUMIDITY...As low as 15 percent.\n\n* TEMPERATURES...Up to 68.\n\n* IMPACTS...Any fires that develop will likely spread rapidly.\nOutdoor burning is not recommended",
-      "instruction": "A Fire Weather Watch means that critical fire weather conditions\nare forecast to occur. Listen for later forecasts and possible\nRed Flag Warnings."
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "area": "Municipality of Skagway",
+      "sent": "2026-12-21T21:38:00-09:00",
+      "expires": "2026-12-23T15:00:00-09:00",
+      "sender": "NWS Juneau AK",
+      "description": "...AN APPROACHING ATMOSPHERIC RIVER WILL BRING SNOW TO THE\nPANHANDLE...\n\n.An approaching atmospheric river will bring moisture to the\npanhandle for the middle part of the week. The snow looks to start\nout light tonight into Tuesday before increasing into Tuesday evening\nand Wednesday. Accumulating snow could potentially persist through\nWednesday night into Thursday morning for Haines and Hyder depending\non how long the moisture hangs around.\n\n* WHAT...Heavy snow expected. Total snow accumulations between 10 and\n14 inches. Winds gusting as high as 40 mph.\n\n* WHERE...Klondike Highway past Milepost 8.\n\n* WHEN...From 3 PM Tuesday to 3 PM AKST Wednesday.\n\n* IMPACTS...Travel could be very difficult to impossible.\n\n* ADDITIONAL DETAILS...Snow could continue into Thursday morning.\nWinds will be gusty and could reduce visibilities with drifting\nsnow. Near Skagway, snow amounts look to be closer to 5 to 8\ninches.",
+      "instruction": "If you must travel, keep an extra flashlight, food, and water in your\nvehicle in case of an emergency. For the latest road conditions where\navailable call 511 or visit 511.alaska.gov."
     },
     {
-      "id": "urn:oid:2.49.0.1.840.0.761c0f50ee6e200c8f6fd0a43ccb0b2f5cfd1e86.001.1",
+      "id": "urn:oid:2.49.0.1.840.0.4cc04c73e861299856110e32696bf0682d2aaa75.001.2",
+      "event": "Winter Storm Warning",
+      "headline": "Winter Storm Warning issued December 22 at 12:38AM CST until December 23 at 12:00PM CST by NWS Wichita KS",
+      "severity": "Severe",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "area": "Russell; Lincoln; Barton; Ellsworth; Saline; Rice; McPherson",
+      "sent": "2026-12-22T00:38:00-06:00",
+      "expires": "2026-12-23T12:00:00-06:00",
+      "sender": "NWS Wichita KS",
+      "description": "* WHAT...Heavy snow and blowing snow expected. Total snow\naccumulations between 4 and 6 inches. Winds gusting as high as 50\nmph.\n\n* WHERE...A portion of central Kansas.\n\n* WHEN...From 6 PM this evening to noon CST Wednesday.\n\n* IMPACTS...Travel could be very difficult. Widespread blowing snow\ncould significantly reduce visibility. The hazardous conditions\nwill impact the Wednesday morning commute. Gusty winds could bring\ndown tree branches.",
+      "instruction": "If you must travel, keep an extra flashlight, food, and water in your\nvehicle in case of an emergency. The latest road conditions for the\nstate you are calling from can be obtained by calling 5 1 1.\n\nPersons should delay all travel if possible. If travel is absolutely\nnecessary, drive with extreme caution and be prepared for sudden\nchanges in visibility. Leave plenty of room between you and the\nmotorist ahead of you, and allow extra time to reach your\ndestination. Avoid sudden braking or acceleration, and be especially\ncautious on hills or when making turns. Make sure your car is\nwinterized and in good working order."
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.cf5b625ffd2a83426cd835304caf0895939a51f4.001.1",
+      "event": "Winter Storm Warning",
+      "headline": "Winter Storm Warning issued December 21 at 9:38PM AKST until December 23 at 9:00AM AKST by NWS Juneau AK",
+      "severity": "Severe",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "area": "Haines Borough and Klukwan",
+      "sent": "2026-12-21T21:38:00-09:00",
+      "expires": "2026-12-23T09:00:00-09:00",
+      "sender": "NWS Juneau AK",
+      "description": "...AN APPROACHING ATMOSPHERIC RIVER WILL BRING SNOW TO THE\nPANHANDLE...\n\n.An approaching atmospheric river will bring moisture to the\npanhandle for the middle part of the week. The snow looks to start\nout light tonight into Tuesday before increasing into Tuesday evening\nand Wednesday. Accumulating snow could potentially persist through\nWednesday night into Thursday morning for Haines and Hyder depending\non how long the moisture hangs around.\n\n* WHAT...Heavy snow expected. Total snow accumulations between 9 and\n16 inches.\n\n* WHERE...Haines Borough and Klukwan.\n\n* WHEN...From 9 AM Tuesday to 9 AM AKST Wednesday.\n\n* IMPACTS...Travel could be very difficult to impossible.\n\n* ADDITIONAL DETAILS...Snow looks to start Tuesday morning with the\nheaviest snow being Tuesday evening through Wednesday. Snow may\nextend into Thursday morning and may warrant an extension to the\nwarning.",
+      "instruction": "If you must travel, keep an extra flashlight, food, and water in your\nvehicle in case of an emergency. For the latest road conditions where\navailable call 511 or visit 511.alaska.gov."
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.0939f9bfcaf213a5dfcb66f601361e398709275a.001.1",
       "event": "Flood Watch",
-      "headline": "Flood Watch issued December 22 at 1:08AM EST until December 25 at 7:00AM EST by NWS Mount Holly NJ",
+      "headline": "Flood Watch issued December 22 at 1:37AM EST until December 25 at 7:00AM EST by NWS Mount Holly NJ",
       "severity": "Severe",
       "urgency": "Future",
       "certainty": "Possible",
       "area": "New Castle; Kent; Inland Sussex; Delaware Beaches; Kent; Queen Anne's; Talbot; Caroline; Sussex; Warren; Morris; Hunterdon; Somerset; Middlesex; Western Monmouth; Eastern Monmouth; Mercer; Salem; Gloucester; Camden; Northwestern Burlington; Ocean; Cumberland; Atlantic; Cape May; Atlantic Coastal Cape May; Coastal Atlantic; Coastal Ocean; Southeastern Burlington; Carbon; Monroe; Berks; Lehigh; Northampton; Delaware; Philadelphia; Western Chester; Eastern Chester; Western Montgomery; Eastern Montg",
-      "sent": "2026-12-22T01:08:00-05:00",
+      "sent": "2026-12-22T01:37:00-05:00",
       "expires": "2026-12-25T07:00:00-05:00",
       "sender": "NWS Mount Holly NJ",
-      "description": "* WHAT...Flooding caused by excessive rainfall is possible.\n\n* WHERE...Portions of Delaware, including the following areas,\nDelaware Beaches, Inland Sussex, Kent and New Castle, northeast\nMaryland, including the following areas, Caroline, Kent MD, Queen\nAnnes and Talbot, New Jersey, including the following areas,\nAtlantic, Atlantic Coastal Cape May, Camden, Cape May, Coastal\nAtlantic, Coastal Ocean, Cumberland, Eastern Monmouth, Gloucester,\nHunterdon, Mercer, Middlesex, Morris, Northwestern Burlington,\nOcean, Salem, Somerset, Southeastern Burlington, Sussex, Warren and\nWestern Monmouth, and Pennsylvania, including the following areas,\nBerks, Carbon, Delaware, Eastern Chester, Eastern Montgomery,\nLehigh, Lower Bucks, Monroe, Northampton, Philadelphia, Upper\nBucks, Western Chester and Western Montgomery.\n\n* WHEN...From Wednesday evening through Friday morning.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations.\nCreeks and streams may rise out of their banks. Flooding may occur\nin poor drainage and urban areas.\n\n* ADDITIONAL DETAILS...\n- A strong frontal system will impact the region Wednesday evening\ninto early Friday morning, bringing widespread rainfall of 2 to 4\ninches with locally heavier amounts possible.\n- http://www.weather.gov/safety/flood",
+      "description": "* WHAT...Flooding caused by excessive rainfall continues to be\npossible.\n\n* WHERE...Portions of Delaware, including the following areas,\nDelaware Beaches, Inland Sussex, Kent and New Castle, northeast\nMaryland, including the following areas, Caroline, Kent MD, Queen\nAnnes and Talbot, New Jersey, including the following areas,\nAtlantic, Atlantic Coastal Cape May, Camden, Cape May, Coastal\nAtlantic, Coastal Ocean, Cumberland, Eastern Monmouth, Gloucester,\nHunterdon, Mercer, Middlesex, Morris, Northwestern Burlington,\nOcean, Salem, Somerset, Southeastern Burlington, Sussex, Warren and\nWestern Monmouth, and Pennsylvania, including the following areas,\nBerks, Carbon, Delaware, Eastern Chester, Eastern Montgomery,\nLehigh, Lower Bucks, Monroe, Northampton, Philadelphia, Upper\nBucks, Western Chester and Western Montgomery.\n\n* WHEN...From Wednesday evening through Friday morning.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations.\nCreeks and streams may rise out of their banks. Flooding may occur\nin poor drainage and urban areas.\n\n* ADDITIONAL DETAILS...\n- A strong frontal system will impact the region Wednesday evening\ninto early Friday morning, bringing widespread rainfall of 2 to 4\ninches with locally heavier amounts possible.\n- http://www.weather.gov/safety/flood",
       "instruction": "You should monitor later forecasts and be alert for possible Flood\nWarnings. Those living in areas prone to flooding should be prepared\nto take action should flooding develop."
     },
     {
-      "id": "urn:oid:2.49.0.1.840.0.f13eb04654544f8242f5931f283ce49321de43e4.001.1",
-      "event": "Flood Watch",
-      "headline": "Flood Watch issued December 22 at 1:00AM EST until December 25 at 1:00AM EST by NWS State College PA",
+      "id": "urn:oid:2.49.0.1.840.0.b1f80c669beb7e22678a1cbd1fb736b1cf937a5a.001.2",
+      "event": "Winter Storm Warning",
+      "headline": "Winter Storm Warning issued December 22 at 1:35AM EST until December 25 at 1:00AM EST by NWS Marquette MI",
       "severity": "Severe",
-      "urgency": "Future",
-      "certainty": "Possible",
-      "area": "Potter; Cameron; Northern Clinton; Northern Centre; Southern Centre; Blair; Huntingdon; Mifflin; Juniata; Bedford; Fulton; Franklin; Tioga; Northern Lycoming; Sullivan; Southern Clinton; Southern Lycoming; Union; Snyder; Montour; Northumberland; Columbia; Perry; Dauphin; Schuylkill; Lebanon; Cumberland; Adams; York; Lancaster",
-      "sent": "2026-12-22T01:00:00-05:00",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "area": "Ontonagon; Gogebic",
+      "sent": "2026-12-22T01:35:00-05:00",
       "expires": "2026-12-25T01:00:00-05:00",
-      "sender": "NWS State College PA",
-      "description": "* WHAT...Flooding caused by excessive rainfall is possible.\n\n* WHERE...Much of Central Pennsylvania.\n\n* WHEN...From Wednesday evening through late Thursday night.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations.\nCreeks and streams may rise out of their banks.\n\n* ADDITIONAL DETAILS...\n- A period of moderate to heavy rain and possibly some\nthunderstorms on Wednesday into Thursday will result in rainfall\nof one to two inches in the central mountains and two to as much\nas three inches in the Endless Mountains and Poconos. This\nrainfall may be heavy enough to cause flooding, especially on\ncreeks and streams and on the larger tributaries to the\nSusquehanna River.\n- http://www.weather.gov/safety/flood",
-      "instruction": "Please monitor later forecasts and be alert for possible Flood\nWarnings. Those living in areas prone to flooding should be prepared\nto take action should flooding develop."
+      "sender": "NWS Marquette MI",
+      "description": "* WHAT...Heavy snow and blowing snow expected. Mixed precipitation\npossible. Total snow accumulations between 6 and 10 inches, with\nisolated higher amounts possible. Ice accumulations around a light\nglaze. Winds gusting as high as 40 mph.\n\n* WHERE...Gogebic and Ontonagon Counties.\n\n* WHEN...From 7 AM EST /6 AM CST/ Wednesday to 1 AM EST /midnight\nCST/ Friday.\n\n* IMPACTS...Travel could be very difficult. The hazardous conditions\nwill impact the Wednesday morning and evening commutes.",
+      "instruction": "If you must travel, keep an extra flashlight, food, and water in your\nvehicle in case of an emergency.\n\nIf you need shelter, sheltering information and other human services\nin your area can be found by dialing 211 or visiting mi211.org."
     },
     {
-      "id": "urn:oid:2.49.0.1.840.0.cf4a0317dd5bd1fd69ccf00a20ee4fcd703664a4.005.1",
-      "event": "Winter Storm Warning",
-      "headline": "Winter Storm Warning issued December 21 at 11:59PM CST until December 24 at 3:00PM CST by NWS Duluth MN",
-      "severity": "Severe",
-      "urgency": "Expected",
-      "certainty": "Likely",
-      "area": "Douglas; Bayfield; Burnett; Washburn; Sawyer",
-      "sent": "2026-12-21T23:59:00-06:00",
-      "expires": "2026-12-24T15:00:00-06:00",
-      "sender": "NWS Duluth MN",
-      "description": "* WHAT...Heavy mixed precipitation expected. Total snow accumulations\nbetween 6 and 10 inches except between 10 and 14 inches for\nnorthern Bayfield County and ice accumulations around a light\nglaze. Winds gusting as high as 40 mph.\n\n* WHERE...Bayfield, Burnett, Douglas, Sawyer, and Washburn Counties.\n\n* WHEN...From 6 AM Wednesday to 3 PM CST Thursday.\n\n* IMPACTS...Travel could be very difficult to impossible. The\nhazardous conditions will impact the Wednesday morning and evening\ncommutes. Visibilities may drop below 1/4 mile due to falling and\nblowing snow.",
-      "instruction": "If you must travel, keep an extra flashlight, food, and water in your\nvehicle in case of an emergency. Call 511 or visit www.511wi.gov for\nWisconsin road information."
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.cf4a0317dd5bd1fd69ccf00a20ee4fcd703664a4.004.1",
-      "event": "Winter Storm Warning",
-      "headline": "Winter Storm Warning issued December 21 at 11:59PM CST until December 24 at 3:00PM CST by NWS Duluth MN",
-      "severity": "Severe",
-      "urgency": "Expected",
-      "certainty": "Likely",
-      "area": "Carlton/South St. Louis; Pine",
-      "sent": "2026-12-21T23:59:00-06:00",
-      "expires": "2026-12-24T15:00:00-06:00",
-      "sender": "NWS Duluth MN",
-      "description": "* WHAT...Heavy snow expected. Total snow accumulations between 4 and\n6 inches. Winds gusting as high as 40 mph.\n\n* WHERE...Pine and Carlton and South St. Louis Counties.\n\n* WHEN...From 6 AM Wednesday to 3 PM CST Thursday.\n\n* IMPACTS...Travel could be very difficult. The hazardous conditions\nwill impact the Wednesday morning and evening commutes.\nVisibilities may drop below 1/4 mile due to falling and blowing\nsnow.",
-      "instruction": "If you must travel, keep an extra flashlight, food, and water in your\nvehicle in case of an emergency. Call 511 or visit www.511mn.org for\nMinnesota road information."
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.cf4a0317dd5bd1fd69ccf00a20ee4fcd703664a4.003.1",
-      "event": "Winter Storm Warning",
-      "headline": "Winter Storm Warning issued December 21 at 11:59PM CST until December 24 at 6:00PM CST by NWS Duluth MN",
-      "severity": "Severe",
-      "urgency": "Expected",
-      "certainty": "Likely",
-      "area": "North St. Louis; Northern Cook/Northern Lake; Central St. Louis; Southern Lake/North Shore; Southern Cook/North Shore",
-      "sent": "2026-12-21T23:59:00-06:00",
-      "expires": "2026-12-24T18:00:00-06:00",
-      "sender": "NWS Duluth MN",
-      "description": "* WHAT...Heavy mixed precipitation expected. Total snow accumulations\nbetween 5 and 8 inches except between 8 and 12 inches for the\nhigher terrain of the North Shore and light glace of ice\naccumulations. Winds gusting as high as 50 mph.\n\n* WHERE...Central St. Louis, North St. Louis, Northern Cook and Lake,\nSouthern Cook, and Southern Lake Counties.\n\n* WHEN...From 6 AM Wednesday to 6 PM CST Thursday.\n\n* IMPACTS...Travel could be very difficult. The hazardous conditions\nwill impact the Wednesday morning and evening commutes. Gusty winds\ncould bring down tree branches. Visibilities may drop below 1/4\nmile due to falling and blowing snow. The strong winds and weight\nof snow on tree limbs may down power lines and could cause sporadic\npower outages.",
-      "instruction": "If you must travel, keep an extra flashlight, food, and water in your\nvehicle in case of an emergency. Call 511 or visit www.511mn.org for\nMinnesota road information."
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.cf4a0317dd5bd1fd69ccf00a20ee4fcd703664a4.002.2",
-      "event": "Winter Storm Warning",
-      "headline": "Winter Storm Warning issued December 21 at 11:59PM CST until December 24 at 6:00PM CST by NWS Duluth MN",
-      "severity": "Severe",
-      "urgency": "Expected",
-      "certainty": "Likely",
-      "area": "Ashland; Iron",
-      "sent": "2026-12-21T23:59:00-06:00",
-      "expires": "2026-12-24T18:00:00-06:00",
-      "sender": "NWS Duluth MN",
-      "description": "* WHAT...Heavy snow possible. Total snow accumulations between 6 and\n10 inches with localized areas over 15 inches for northern Iron and\nAshland Counties possible. Winds could gust as high as 40 mph.\n\n* WHERE...Ashland and Iron Counties.\n\n* WHEN...From 6 AM Wednesday to 6 PM CST Thursday.\n\n* IMPACTS...Travel could be very difficult. The hazardous conditions\ncould impact the Wednesday morning and evening commutes as well as\nholiday travel. Gusty winds could blow snow leading to reduced\nvisibilities.",
-      "instruction": "If you must travel, keep an extra flashlight, food, and water in your\nvehicle in case of an emergency. Call 511 or visit www.511wi.gov for\nWisconsin road information."
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.9a084c04b88b06c36e2f2838cf7a5010d8c393f4.002.1",
-      "event": "Storm Watch",
-      "headline": "Storm Watch issued December 22 at 12:59AM EST until December 25 at 9:00AM EST by NWS Caribou ME",
-      "severity": "Severe",
-      "urgency": "Future",
-      "certainty": "Possible",
-      "area": "Intra Coastal Waters from Schoodic Point, ME to Stonington, ME",
-      "sent": "2026-12-22T00:59:00-05:00",
-      "expires": "2026-12-25T09:00:00-05:00",
-      "sender": "NWS Caribou ME",
-      "description": "* WHAT...South winds 30 to 40 kt with gusts up to 55 kt and seas\n10 to 15 ft possible.\n\n* WHERE...Intra Coastal Waters from Schoodic Point, ME to\nStonington, ME.\n\n* WHEN...From Thursday afternoon through Friday morning.\n\n* IMPACTS...Storm force winds and hazardous seas could capsize\nor damage vessels and reduce visibility.",
-      "instruction": "Mariners should prepare to remain in port, alter course, and/or\nsecure the vessel before the onset of severe conditions."
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.9a084c04b88b06c36e2f2838cf7a5010d8c393f4.001.2",
-      "event": "Storm Watch",
-      "headline": "Storm Watch issued December 22 at 12:59AM EST until December 25 at 9:00AM EST by NWS Caribou ME",
-      "severity": "Severe",
-      "urgency": "Future",
-      "certainty": "Possible",
-      "area": "Coastal Waters from Eastport, ME to Schoodic Point, ME out 25 NM; Coastal Waters from Schoodic Point, ME to Stonington, ME out 25 NM",
-      "sent": "2026-12-22T00:59:00-05:00",
-      "expires": "2026-12-25T09:00:00-05:00",
-      "sender": "NWS Caribou ME",
-      "description": "* WHAT...For the Small Craft Advisory, seas 4 to 6 ft. For the\nStorm Watch, south winds 35 to 45 kt with gusts up to 60 kt\nand seas 16 to 21 ft possible.\n\n* WHERE...Coastal Waters from Eastport, ME to Schoodic Point, ME\nout 25 NM and Coastal Waters from Schoodic Point, ME to\nStonington, ME out 25 NM.\n\n* WHEN...For the Small Craft Advisory, until 10 AM EST this\nmorning. For the Storm Watch, from Thursday afternoon through\nFriday morning.\n\n* IMPACTS...Storm force winds and hazardous seas could capsize or\ndamage vessels and reduce visibility.",
-      "instruction": "Mariners should prepare to remain in port, alter course, and/or\nsecure the vessel before the onset of severe conditions."
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.9a084c04b88b06c36e2f2838cf7a5010d8c393f4.003.1",
-      "event": "Storm Watch",
-      "headline": "Storm Watch issued December 22 at 12:59AM EST until December 25 at 9:00AM EST by NWS Caribou ME",
-      "severity": "Severe",
-      "urgency": "Future",
-      "certainty": "Possible",
-      "area": "Waters from Eastport ME to Schoodic Point ME from 25 to 60 NM or the Hague Line; Waters from Schoodic Point ME to Stonington ME from 25 to 60 NM",
-      "sent": "2026-12-22T00:59:00-05:00",
-      "expires": "2026-12-25T09:00:00-05:00",
-      "sender": "NWS Caribou ME",
-      "description": "* WHAT...South winds 35 to 45 kt with gusts up to 60 kt and seas\n18 to 23 ft possible.\n\n* WHERE...Waters from Eastport ME to Schoodic Point ME from 25\nto 60 NM or the Hague Line and Waters from Schoodic Point ME\nto Stonington ME from 25 to 60 NM.\n\n* WHEN...From Thursday afternoon through Friday morning.\n\n* IMPACTS...Storm force winds and hazardous seas could capsize or\ndamage vessels and reduce visibility.",
-      "instruction": "Mariners should prepare to remain in port, alter course, and/or\nsecure the vessel before the onset of severe conditions."
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.ad3d4606f50b8017ff53dcd3fbc1e06246d79f9e.002.1",
-      "event": "Winter Storm Warning",
-      "headline": "Winter Storm Warning issued December 21 at 9:47PM PST until December 22 at 4:00AM PST by NWS Pendleton OR",
-      "severity": "Severe",
-      "urgency": "Expected",
-      "certainty": "Likely",
-      "area": "East Slopes of the Oregon Cascades",
-      "sent": "2026-12-21T21:47:00-08:00",
-      "expires": "2026-12-22T04:00:00-08:00",
-      "sender": "NWS Pendleton OR",
-      "description": "* WHAT...Heavy snow. Additional snow accumulations up to two inches.\nWinds gusting as high as 20 to 30 mph.\n\n* WHERE...East Slopes of the Oregon Cascades.\n\n* WHEN...Until 4 AM PST Tuesday.\n\n* IMPACTS...Plan on slippery road conditions.",
-      "instruction": "Persons should consider delaying all travel. If travel is absolutely\nnecessary, drive with extreme caution. Consider taking a winter storm\nkit along with you, including such items as tire chains, booster\ncables, flashlight, shovel, blankets and extra clothing. Also take\nwater, a first aid kit, and anything else that would help you survive\nin case you become stranded."
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.bda01b4a49ce3b42bfa60f7f00d0ea6be9869e4c.001.1",
-      "event": "Extreme Cold Warning",
-      "headline": "Extreme Cold Warning issued December 21 at 9:43PM PST until December 22 at 9:00AM PST by NWS San Diego CA",
-      "severity": "Severe",
-      "urgency": "Expected",
-      "certainty": "Likely",
-      "area": "Apple and Lucerne Valleys",
-      "sent": "2026-12-21T21:43:00-08:00",
-      "expires": "2026-12-22T09:00:00-08:00",
-      "sender": "NWS San Diego CA",
-      "description": "* WHAT...For the Wind Advisory, west winds 20 to 30 mph with gusts up\nto 45 mph. For the Extreme Cold Warning, dangerously cold wind\nchills as low as 17 expected.\n\n* WHERE...Apple and Lucerne Valleys.\n\n* WHEN...For the Wind Advisory, until 4 AM PST Tuesday. For the\nExtreme Cold Warning, until 9 AM PST Tuesday.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Tree\nlimbs could be blown down and a few power outages may result. An\nextended period of freezing temperatures could cause ruptured water\npipes.",
-      "instruction": "Winds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.\n\nDress in layers including a hat, face mask, and gloves if you must go\noutside.\n\nTo prevent water pipes from freezing; wrap or drain or allow them to\ndrip slowly.\n\nMake frequent checks on older family, friends, and neighbors. Ensure\nportable heaters are used correctly. Do not use generators or grills\ninside."
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.80eee5c3d9e633e911d3bdcc4368ac8f9441f2cb.001.1",
-      "event": "Flood Watch",
-      "headline": "Flood Watch issued December 22 at 12:29AM EST until December 25 at 1:00AM EST by NWS Binghamton NY",
-      "severity": "Severe",
-      "urgency": "Future",
-      "certainty": "Possible",
-      "area": "Delaware; Sullivan; Bradford; Susquehanna; Northern Wayne; Wyoming; Lackawanna; Luzerne; Pike; Southern Wayne",
-      "sent": "2026-12-22T00:29:00-05:00",
-      "expires": "2026-12-25T01:00:00-05:00",
-      "sender": "NWS Binghamton NY",
-      "description": "* WHAT...Flooding caused by excessive rainfall is possible.\n\n* WHERE...Portions of central New York, including the following\nareas, Delaware and Sullivan and northeast Pennsylvania, including\nthe following areas, Bradford, Lackawanna, Luzerne, Northern Wayne,\nPike, Southern Wayne, Susquehanna and Wyoming.\n\n* WHEN...From Wednesday evening through late Thursday night.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations.\n\n* ADDITIONAL DETAILS...\n- A strong system will bring moderate to heavy rainfall across\nportions of Northeast Pennsylvania and the Catskills starting\nWednesday evening. Rainfall amounts of 1.5 to 3 inches is\nexpected, with localized amounts up to 4 inches possible for\nareas near the Poconos and the Catskills.\n- http://www.weather.gov/safety/flood",
-      "instruction": "You should monitor later forecasts and be alert for possible Flood\nWarnings. Those living in areas prone to flooding should be prepared\nto take action should flooding develop."
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.bf808d7532dcfd1de1d9de90f3ee06f8b7667085.001.1",
-      "event": "Flood Watch",
-      "headline": "Flood Watch issued December 21 at 11:27PM CST until December 24 at 12:00AM CST by NWS Mobile AL",
-      "severity": "Severe",
-      "urgency": "Future",
-      "certainty": "Possible",
-      "area": "Monroe; Conecuh; Butler; Crenshaw; Escambia; Covington; Mobile Inland; Baldwin Inland; Mobile Central; Baldwin Central; Mobile Coastal; Baldwin Coastal; Escambia Inland; Escambia Coastal; Santa Rosa Inland; Santa Rosa Coastal; Okaloosa Inland; Okaloosa Coastal",
-      "sent": "2026-12-21T23:27:00-06:00",
-      "expires": "2026-12-24T00:00:00-06:00",
-      "sender": "NWS Mobile AL",
-      "description": "* WHAT...Flooding caused by excessive rainfall is possible.\n\n* WHERE...Portions of Alabama, including the following areas, Baldwin\nCentral, Baldwin Coastal, Baldwin Inland, Butler, Conecuh,\nCovington, Crenshaw, Escambia, Mobile Central, Mobile Coastal,\nMobile Inland and Monroe and northwest Florida, including the\nfollowing areas, Escambia Coastal, Escambia Inland, Okaloosa\nCoastal, Okaloosa Inland, Santa Rosa Coastal and Santa Rosa Inland.\n\n* WHEN...From Tuesday evening through Wednesday evening.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations.\n\n* ADDITIONAL DETAILS...\n- Forecast rainfall totals of 3 to 5 inches can be expected, with\nconcern for a corridor of significantly greater totals in excess\nof 8 to 10 inches, or more, resulting in life- threatening flash\nflooding.\n- http://www.weather.gov/safety/flood",
-      "instruction": "You should monitor later forecasts and be alert for possible Flood\nWarnings. Those living in areas prone to flooding should be prepared\nto take action should flooding develop."
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.7c68cade08904c713f0f3bb7b5057f000879df33.002.1",
-      "event": "High Wind Warning",
-      "headline": "High Wind Warning issued December 21 at 10:15PM MST until December 22 at 8:00PM MST by NWS El Paso Tx/Santa Teresa NM",
-      "severity": "Severe",
-      "urgency": "Expected",
-      "certainty": "Likely",
-      "area": "Uplands of the Bootheel; West Slopes Sacramento Mountains Below 7500 Feet; East Slopes Sacramento Mountains Below 7500 Feet; West Central Tularosa Basin/White Sands",
-      "sent": "2026-12-21T22:15:00-07:00",
-      "expires": "2026-12-22T20:00:00-07:00",
-      "sender": "NWS El Paso Tx/Santa Teresa NM",
-      "description": "* WHAT...For the High Wind Warning, southwest winds 25 to 35 mph with\ngusts up to 55 mph expected. For the first Cold Weather Advisory,\nvery cold wind chills as low as 1 above zero expected. For the\nsecond Cold Weather Advisory, very cold wind chills as low as 4\nbelow zero expected.\n\n* WHERE...East Slopes Sacramento Mountains Below 7500 Feet, West\nCentral Tularosa Basin/White Sands, West Slopes Sacramento\nMountains Below 7500 Feet, and Uplands of the Bootheel Counties.\n\n* WHEN...For the High Wind Warning, until 8 PM MST Tuesday. For the\nfirst Cold Weather Advisory, from midnight Tuesday Night to 9 AM\nMST Wednesday. For the second Cold Weather Advisory, from midnight\nWednesday Night to 8 AM MST Thursday.\n\n* IMPACTS...Damaging winds will blow down trees and power lines.\nWidespread power outages are expected. Travel will be difficult,\nespecially for high profile vehicles. Frostbite and hypothermia\nwill occur if unprotected skin is exposed to these temperatures.\nWind chill values can lead to hypothermia with prolonged exposure.",
-      "instruction": "People are urged to secure loose objects that could be blown around\nor damaged by the wind.\n\nUse caution while traveling outside. Wear appropriate clothing, a\nhat, and gloves.\n\nKeep pets indoors as much as possible.\n\nMake sure outdoor animals have a warm, dry shelter, food, and\nunfrozen water."
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.7c68cade08904c713f0f3bb7b5057f000879df33.001.1",
-      "event": "High Wind Warning",
-      "headline": "High Wind Warning issued December 21 at 10:15PM MST until December 22 at 8:00PM MST by NWS El Paso Tx/Santa Teresa NM",
-      "severity": "Severe",
-      "urgency": "Expected",
-      "certainty": "Likely",
-      "area": "Sacramento Mountains Above 7500 Feet; Southern Gila Region Highlands/Black Range",
-      "sent": "2026-12-21T22:15:00-07:00",
-      "expires": "2026-12-22T20:00:00-07:00",
-      "sender": "NWS El Paso Tx/Santa Teresa NM",
-      "description": "* WHAT...For the High Wind Warning, west winds 25 to 35 mph with\ngusts up to 60 mph expected. For the Extreme Cold Warning,\ndangerously cold wind chills as low as 7 below zero expected.\n\n* WHERE...Sacramento Mountains Above 7500 Feet and Southern Gila\nRegion Highlands/Black Range Counties.\n\n* WHEN...For the High Wind Warning, until 8 PM MST Tuesday. For the\nExtreme Cold Warning, from midnight Tuesday Night to 8 AM MST\nThursday.\n\n* IMPACTS...Damaging winds will blow down trees and power lines.\nWidespread power outages are expected. Travel will be difficult,\nespecially for high profile vehicles. The cold wind chills as low\nas 5 below zero could result in hypothermia if precautions are not\ntaken. Frostbite and hypothermia will occur if unprotected skin is\nexposed to these temperatures.",
-      "instruction": "People are urged to secure loose objects that could be blown around\nor damaged by the wind.\n\nDress in layers including a hat, face mask, and gloves if you must go\noutside.\n\nTo prevent water pipes from freezing; wrap or drain or allow them to\ndrip slowly.\n\nKeep pets indoors as much as possible.\n\nMake sure outdoor animals have a warm, dry shelter, food, and\nunfrozen water."
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.7c68cade08904c713f0f3bb7b5057f000879df33.003.1",
-      "event": "High Wind Warning",
-      "headline": "High Wind Warning issued December 21 at 10:15PM MST until December 22 at 8:00PM MST by NWS El Paso Tx/Santa Teresa NM",
-      "severity": "Severe",
-      "urgency": "Expected",
-      "certainty": "Likely",
-      "area": "Eastern/Central El Paso County",
-      "sent": "2026-12-21T22:15:00-07:00",
-      "expires": "2026-12-22T20:00:00-07:00",
-      "sender": "NWS El Paso Tx/Santa Teresa NM",
-      "description": "* WHAT...Southwest winds 25 to 35 mph with gusts up to 50 mph\nexpected.\n\n* WHERE...Eastern/Central El Paso County.\n\n* WHEN...Until 8 PM MST Tuesday.\n\n* IMPACTS...Damaging winds will blow down trees and power lines.\nWidespread power outages are expected. Travel will be difficult,\nespecially for high profile vehicles.",
-      "instruction": "People are urged to secure loose objects that could be blown around\nor damaged by the wind."
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.7c68cade08904c713f0f3bb7b5057f000879df33.001.2",
-      "event": "Extreme Cold Warning",
-      "headline": "Extreme Cold Warning issued December 21 at 10:15PM MST until December 24 at 8:00AM MST by NWS El Paso Tx/Santa Teresa NM",
-      "severity": "Severe",
-      "urgency": "Expected",
-      "certainty": "Likely",
-      "area": "Sacramento Mountains Above 7500 Feet; Southern Gila Region Highlands/Black Range",
-      "sent": "2026-12-21T22:15:00-07:00",
-      "expires": "2026-12-24T08:00:00-07:00",
-      "sender": "NWS El Paso Tx/Santa Teresa NM",
-      "description": "* WHAT...For the High Wind Warning, west winds 25 to 35 mph with\ngusts up to 60 mph expected. For the Extreme Cold Warning,\ndangerously cold wind chills as low as 7 below zero expected.\n\n* WHERE...Sacramento Mountains Above 7500 Feet and Southern Gila\nRegion Highlands/Black Range Counties.\n\n* WHEN...For the High Wind Warning, until 8 PM MST Tuesday. For the\nExtreme Cold Warning, from midnight Tuesday Night to 8 AM MST\nThursday.\n\n* IMPACTS...Damaging winds will blow down trees and power lines.\nWidespread power outages are expected. Travel will be difficult,\nespecially for high profile vehicles. The cold wind chills as low\nas 5 below zero could result in hypothermia if precautions are not\ntaken. Frostbite and hypothermia will occur if unprotected skin is\nexposed to these temperatures.",
-      "instruction": "People are urged to secure loose objects that could be blown around\nor damaged by the wind.\n\nDress in layers including a hat, face mask, and gloves if you must go\noutside.\n\nTo prevent water pipes from freezing; wrap or drain or allow them to\ndrip slowly.\n\nKeep pets indoors as much as possible.\n\nMake sure outdoor animals have a warm, dry shelter, food, and\nunfrozen water."
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.5763e1283e930c1b28c4638b4ef09e3ea17298c3.001.1",
-      "event": "Flood Warning",
-      "headline": "Flood Warning issued December 22 at 12:07AM EST by NWS Charleston SC",
-      "severity": "Severe",
-      "urgency": "Immediate",
-      "certainty": "Observed",
-      "area": "Berkeley, SC; Georgetown, SC; Williamsburg, SC",
-      "sent": "2026-12-22T00:07:00-05:00",
-      "expires": "2026-12-23T00:15:00-05:00",
-      "sender": "NWS Charleston SC",
-      "description": "* WHAT...Minor flooding is occurring and minor flooding is forecast.\n\n* WHERE...Santee River near Jamestown.\n\n* WHEN...Until further notice.\n\n* IMPACTS...At 12.0 feet, several dirt logging roads are impassable.\n\n* ADDITIONAL DETAILS...\n- At 1130 PM EST Monday, the stage was 12.8 feet.\n- Forecast...The river is expected to slowly fall over the next\nseveral days.\n- Flood stage is 10.0 feet.",
-      "instruction": ""
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.635931a75fe39335e26c8dfb548016f37da33921.001.2",
-      "event": "Storm Watch",
-      "headline": "Storm Watch issued December 22 at 12:01AM EST until December 25 at 4:00AM EST by NWS Boston/Norton MA",
-      "severity": "Severe",
-      "urgency": "Future",
-      "certainty": "Possible",
-      "area": "Boston Harbor; Narragansett Bay",
-      "sent": "2026-12-22T00:01:00-05:00",
-      "expires": "2026-12-25T04:00:00-05:00",
-      "sender": "NWS Boston/Norton MA",
-      "description": "* WHAT...For the Small Craft Advisory, west winds 10 to 15 kt with\ngusts up to 25 knots and waves 1 to 3 feet. For the Storm\nWatch, south winds 25 to 35 kt with gusts up to 50 kt and waves\n2 to 4 feet possible.\n\n* WHERE...In Massachusetts coastal waters, Boston Harbor. In\nRhode Island coastal waters, Narragansett Bay.\n\n* WHEN...For the Small Craft Advisory, until 3 AM EST Tuesday.\nFor the Storm Watch, from Thursday morning through late\nThursday night.\n\n* IMPACTS...Storm force winds and hazardous waves could capsize or\ndamage vessels and reduce visibility.",
-      "instruction": "Mariners should prepare to remain in port, alter course, and/or\nsecure the vessel before the onset of severe conditions."
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.635931a75fe39335e26c8dfb548016f37da33921.002.2",
-      "event": "Storm Watch",
-      "headline": "Storm Watch issued December 22 at 12:01AM EST until December 25 at 4:00AM EST by NWS Boston/Norton MA",
-      "severity": "Severe",
-      "urgency": "Future",
-      "certainty": "Possible",
-      "area": "Cape Cod Bay; Nantucket Sound; Vineyard Sound; Buzzards Bay; Rhode Island Sound; Block Island Sound; Massachusetts Bay and Ipswich Bay",
-      "sent": "2026-12-22T00:01:00-05:00",
-      "expires": "2026-12-25T04:00:00-05:00",
-      "sender": "NWS Boston/Norton MA",
-      "description": "* WHAT...For the Small Craft Advisory, northwest winds 15 to 20\nkt with gusts up to 25 kt and seas 3 to 5 feet. For the Storm\nWatch, south winds 35 to 45 kt with gusts up to 50 kt and seas\n9 to 14 feet possible.\n\n* WHERE...Portions of Massachusetts coastal waters and Rhode\nIsland coastal waters.\n\n* WHEN...For the Small Craft Advisory, until 3 AM EST Tuesday.\nFor the Storm Watch, from Thursday morning through late\nThursday night.\n\n* IMPACTS...Storm force winds and hazardous seas could capsize or\ndamage vessels and reduce visibility.",
-      "instruction": "Mariners should prepare to remain in port, alter course, and/or\nsecure the vessel before the onset of severe conditions."
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.635931a75fe39335e26c8dfb548016f37da33921.004.1",
-      "event": "Storm Watch",
-      "headline": "Storm Watch issued December 22 at 12:01AM EST until December 25 at 4:00AM EST by NWS Boston/Norton MA",
-      "severity": "Severe",
-      "urgency": "Future",
-      "certainty": "Possible",
-      "area": "Ocean Waters from the Merrimack River to Plymouth from 40 to 60 NM; Ocean Waters from Provincetown to Nantucket from 20 to 60 NM; Ocean Waters from Marthas Vineyard to Nantucket from 25 to 60 NM; Ocean Waters from Montauk NY to Marthas Vineyard from 25 to 60 NM",
-      "sent": "2026-12-22T00:01:00-05:00",
-      "expires": "2026-12-25T04:00:00-05:00",
-      "sender": "NWS Boston/Norton MA",
-      "description": "* WHAT...South winds 35 to 45 kt with gusts up to 50 kt and seas\n19 to 24 feet possible.\n\n* WHERE...Ocean Waters from the Merrimack River to Plymouth from\n40 to 60 NM, Ocean Waters from Provincetown to Nantucket from\n20 to 60 NM, Ocean Waters from Marthas Vineyard to Nantucket\nfrom 25 to 60 NM and Ocean Waters from Montauk NY to Marthas\nVineyard from 25 to 60 NM.\n\n* WHEN...From Thursday morning through late Thursday night.\n\n* IMPACTS...Storm force winds and hazardous seas could capsize\nor damage vessels and reduce visibility.",
-      "instruction": "Mariners should prepare to remain in port, alter course, and/or\nsecure the vessel before the onset of severe conditions."
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.635931a75fe39335e26c8dfb548016f37da33921.003.2",
-      "event": "Storm Watch",
-      "headline": "Storm Watch issued December 22 at 12:01AM EST until December 25 at 4:00AM EST by NWS Boston/Norton MA",
-      "severity": "Severe",
-      "urgency": "Future",
-      "certainty": "Possible",
-      "area": "Coastal waters east of Ipswich Bay and the Stellwagen Bank National Marine Sanctuary; Coastal waters from Provincetown MA to Chatham MA to Nantucket MA out 20 NM; Coastal Waters extending out to 25 NM South of Marthas Vineyard and Nantucket; Coastal Waters from Montauk NY to Marthas Vineyard extending out to 20 NM South of Block Island",
-      "sent": "2026-12-22T00:01:00-05:00",
-      "expires": "2026-12-25T04:00:00-05:00",
-      "sender": "NWS Boston/Norton MA",
-      "description": "* WHAT...For the Small Craft Advisory, northwest winds 15 to 25\nkt with gusts up to 30 kt and seas 5 to 8 feet. For the Storm\nWatch, south winds 35 to 45 kt with gusts up to 50 kt and seas\n15 to 20 feet possible.\n\n* WHERE...In Massachusetts coastal waters, Coastal waters east\nof Ipswich Bay and the Stellwagen Bank National Marine\nSanctuary, Coastal waters from Provincetown MA to Chatham MA\nto Nantucket MA out 20 NM and Coastal Waters extending out to\n25 NM South of Marthas Vineyard and Nantucket. In Rhode Island\ncoastal waters, Coastal Waters from Montauk NY to Marthas\nVineyard extending out to 20 NM South of Block Island.\n\n* WHEN...For the Small Craft Advisory, until 11 AM EST Tuesday.\nFor the Storm Watch, from Thursday morning through late\nThursday night.\n\n* IMPACTS...Storm force winds and hazardous seas could capsize or\ndamage vessels and reduce visibility.",
-      "instruction": "Mariners should prepare to remain in port, alter course, and/or\nsecure the vessel before the onset of severe conditions."
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.de42ea5008acfaf28abd4ff985b85b7b88f553d9.001.1",
-      "event": "Flood Watch",
-      "headline": "Flood Watch issued December 22 at 12:00AM EST until December 25 at 7:00AM EST by NWS Albany NY",
-      "severity": "Severe",
-      "urgency": "Future",
-      "certainty": "Possible",
-      "area": "Northern Litchfield; Southern Litchfield; Northern Berkshire; Southern Berkshire; Western Greene; Eastern Greene; Western Columbia; Eastern Columbia; Western Ulster; Eastern Ulster; Western Dutchess; Eastern Dutchess",
-      "sent": "2026-12-22T00:00:00-05:00",
-      "expires": "2026-12-25T07:00:00-05:00",
-      "sender": "NWS Albany NY",
-      "description": "* WHAT...Flooding caused by excessive rainfall is possible.\n\n* WHERE...Portions of northwestern Connecticut, including the\nfollowing areas, Northern Litchfield and Southern Litchfield,\nwestern Massachusetts, including the following areas, Northern\nBerkshire and Southern Berkshire, and east central New York,\nincluding the following areas, Eastern Columbia, Eastern Dutchess,\nEastern Greene, Eastern Ulster, Western Columbia, Western Dutchess,\nWestern Greene and Western Ulster.\n\n* WHEN...From late Wednesday night through Friday morning.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations.\nFlooding may occur in poor drainage and urban areas.\n\n* ADDITIONAL DETAILS...\n- A strong storm system will bring significant rainfall across\nportions of eastern New York and western New England, with\nwidespread rainfall amounts of 2-4 inches. Some localized higher\nterrain areas could see rainfall amounts above 4 inches. Limited\nabsorption from dormant vegetation and cold soils will increase\nsurface runoff, enhancing the risk for river flooding and\nlocalized flooding in urban/poor drainage areas Thursday into\nChristmas morning.\n- http://www.weather.gov/safety/flood",
-      "instruction": "You should monitor later forecasts and be alert for possible Flood\nWarnings. Those living in areas prone to flooding should be prepared\nto take action should flooding develop."
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.71a10afa3875a5a3b654e681fe343c6170575d78.001.3",
-      "event": "Coastal Flood Warning",
-      "headline": "Coastal Flood Warning issued December 21 at 8:54PM PST until December 26 at 3:00PM PST by NWS San Francisco CA",
-      "severity": "Severe",
-      "urgency": "Expected",
-      "certainty": "Likely",
-      "area": "San Francisco",
-      "sent": "2026-12-21T20:54:00-08:00",
-      "expires": "2026-12-26T15:00:00-08:00",
-      "sender": "NWS San Francisco CA",
-      "description": "* WHAT...For the Coastal Flood Advisory, Up to 2 ft of inundation\nabove ground level is possible in low-lying areas near\nshorelines and tidal waterways. For the Beach Hazards Statement,\nAn increased risk for sneaker waves and strong rip currents with\nbreaking waves of 13 to 18 ft expected. For the Coastal Flood\nWarning, Significant coastal flooding with up to 2.5 feet of\ninundation above ground level is possible in low-lying areas\nnear shorelines and tidal waterways.\n\n* WHERE...San Francisco County.\n\n* WHEN...For the Coastal Flood Advisory, until noon PST\nWednesday. For the Beach Hazards Statement, through late\nWednesday night. For the Coastal Flood Warning, from noon\nWednesday to 3 PM PST Saturday.\n\n* IMPACTS...High tides will result in flooding of low-lying\ninfrastructure, numerous road closures, and coastal erosion.\nRising tides will bring water and waves farther up the beach\nthan normal, restricting escape from beaches and coastal\nareas. Waves can sweep across the shoreline without warning,\npulling people into the sea from beaches, jetties, and rocks.\n\n* ADDITIONAL DETAILS...At the San Francisco tidal gauge, high\ntide is expected to be 1.8 ft above normal (7.6 ft MLLW) at\n8:56 AM Tuesday, 1.9 ft above normal (7.7 ft MLLW) at 9:46 AM\nWednesday, 2.4 ft above normal (8.2 ft MLLW) at 10:37 AM\nThursday, 2.4 ft above normal (8.2 ft MLLW) at 11:30 AM\nFriday, 2.5 ft above normal (8.3 ft MLLW) at 12:24 PM\nSaturday, 1.3 ft above normal (7.1 ft MLLW) at 1:20 pm Sunday,\nand 1.2 ft above normal (7.0 ft MLLW) at 2:20 pm Monday. These\npredictions include between 1 and 1.5 ft of surge that will\nenhance the astronomical tide and flooding threat. High tide\nvaries up to 90 minutes earlier or later along the Pacific\nCoast and through the San Francisco Bay, respectively. This is\nstill a long range forecast and it will change as we get\ncloser to the event due to pressure, storm track, wind, etc.",
-      "instruction": "Take the necessary actions to protect flood-prone property. If\ntravel is required, do not drive around barricades or through\nwater of unknown depth.\n\nStay off of jetties, piers, rocks, and other waterside\ninfrastructure. Remain out of the water to avoid hazardous surf\nand NEVER turn your back on the ocean. Monitor local weather,\nsurf and tide forecasts at www.weather.gov/mtr."
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.71a10afa3875a5a3b654e681fe343c6170575d78.004.1",
-      "event": "Coastal Flood Warning",
-      "headline": "Coastal Flood Warning issued December 21 at 8:54PM PST until December 26 at 3:00PM PST by NWS San Francisco CA",
-      "severity": "Severe",
-      "urgency": "Expected",
-      "certainty": "Likely",
-      "area": "North Bay Interior Valleys; San Francisco Bay Shoreline",
-      "sent": "2026-12-21T20:54:00-08:00",
-      "expires": "2026-12-26T15:00:00-08:00",
-      "sender": "NWS San Francisco CA",
-      "description": "* WHAT...For the Coastal Flood Advisory, Up to 2 ft of inundation\nabove ground level is possible in low-lying areas near\nshorelines and tidal waterways. For the Coastal Flood Warning,\nSignificant coastal flooding with up to 2.5 feet of inundation\nabove ground level is possible in low- lying areas near\nshorelines and tidal waterways.\n\n* WHERE...Bayshore locations along the San Francisco Bay and San\nPablo Bay.\n\n* WHEN...For the Coastal Flood Advisory, until noon PST\nWednesday. For the Coastal Flood Warning, from noon Wednesday\nto 3 PM PST Saturday.\n\n* IMPACTS...High tides will result in flooding of low-lying\ninfrastructure, numerous road closures, and coastal erosion.\nRising tides will bring water and waves farther up the beach\nthan normal, restricting escape from beaches and coastal areas.\n\n* ADDITIONAL DETAILS...At the San Francisco tidal gauge, high\ntide is expected to be 1.8 ft above normal (7.6 ft MLLW) at\n8:56 AM Tuesday, 1.9 ft above normal (7.7 ft MLLW) at 9:46 AM\nWednesday, 2.4 ft above normal (8.2 ft MLLW) at 10:37 AM\nThursday, 2.4 ft above normal (8.2 ft MLLW) at 11:30 AM\nFriday, 2.5 ft above normal (8.3 ft MLLW) at 12:24 PM\nSaturday, 1.3 ft above normal (7.1 ft MLLW) at 1:20 pm Sunday,\nand 1.2 ft above normal (7.0 ft MLLW) at 2:20 pm Monday. These\npredictions include between 1 and 1.5 ft of surge that will\nenhance the astronomical tide and flooding threat. High tide\nvaries up to 90 minutes earlier or later along the Pacific\nCoast and through the San Francisco Bay, respectively. This is\nstill a long range forecast and it will change as we get\ncloser to the event due to pressure, storm track, wind, etc.",
-      "instruction": "Take the necessary actions to protect flood-prone property. If\ntravel is required, do not drive around barricades or through\nwater of unknown depth."
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.71a10afa3875a5a3b654e681fe343c6170575d78.002.3",
-      "event": "Coastal Flood Warning",
-      "headline": "Coastal Flood Warning issued December 21 at 8:54PM PST until December 26 at 3:00PM PST by NWS San Francisco CA",
-      "severity": "Severe",
-      "urgency": "Expected",
-      "certainty": "Likely",
-      "area": "Southern Monterey Bay and Big Sur Coast",
-      "sent": "2026-12-21T20:54:00-08:00",
-      "expires": "2026-12-26T15:00:00-08:00",
-      "sender": "NWS San Francisco CA",
-      "description": "* WHAT...For the Coastal Flood Advisory, Up to 2.2 ft of\ninundation above ground level is possible in low-lying areas\nnear shorelines and tidal waterways. For the Beach Hazards\nStatement, An increased risk for sneaker waves and strong rip\ncurrents with breaking waves of 13 to 18 ft expected. For the\nCoastal Flood Warning, Significant coastal flooding with up to\n2.7 feet of inundation above ground level is possible in low-\nlying areas near shorelines and tidal waterways.\n\n* WHERE...Southern Monterey Bay and Big Sur Coast County.\n\n* WHEN...For the Coastal Flood Advisory, until noon PST\nWednesday. For the Beach Hazards Statement, through late\nWednesday night. For the Coastal Flood Warning, from noon\nWednesday to 3 PM PST Saturday.\n\n* IMPACTS...High tides will result in flooding of low-lying\ninfrastructure, numerous road closures, and coastal erosion.\nRising tides will bring water and waves farther up the beach\nthan normal, restricting escape from beaches and coastal\nareas. Waves can sweep across the shoreline without warning,\npulling people into the sea from beaches, jetties, and rocks.\n\n* ADDITIONAL DETAILS...At the Monterey tidal gauge, high tide is\nis expected to be 2.0 ft above normal (7.4 ft MLLW) at 7:50 AM\nTuesday, 2.2 ft above normal (7.5 ft MLLW) at 8:38 AM\nWednesday, 2.7 ft above normal (8.0 ft MLLW) at 9:27 AM\nThursday, 2.6 ft above normal (8.0 ft MLLW) at 10:18 AM\nFriday, 2.7 ft above normal (8.0 ft MLLW) at 11:11 AM\nSaturday, 1.4 ft above normal (6.7 ft MLLW) at 12:06 pm\nSunday, and 1.2 ft above normal (6.6 ft MLLW) at 1:08 pm\nMonday. These predictions include between 1 and 1.5 ft of\nsurge that will enhance the astronomical tide and flooding\nthreat. This is still a long range forecast and it will change\nas we get closer to the event due to pressure, storm track,\nwind, etc.",
-      "instruction": "Take the necessary actions to protect flood-prone property. If\ntravel is required, do not drive around barricades or through\nwater of unknown depth.\n\nStay off of jetties, piers, rocks, and other waterside\ninfrastructure. Remain out of the water to avoid hazardous surf\nand NEVER turn your back on the ocean. Monitor local weather,\nsurf and tide forecasts at www.weather.gov/mtr."
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.790cb21cd0bf826009fd87834cc2f4d7317867c3.001.1",
+      "id": "urn:oid:2.49.0.1.840.0.436a19a19e9b18ee6ab82b52561cb046abd151e6.001.1",
       "event": "High Wind Watch",
-      "headline": "High Wind Watch issued December 21 at 11:51PM EST until December 25 at 1:00AM EST by NWS Boston/Norton MA",
+      "headline": "High Wind Watch issued December 22 at 1:34AM EST until December 24 at 4:00PM EST by NWS Buffalo NY",
       "severity": "Severe",
       "urgency": "Future",
       "certainty": "Possible",
-      "area": "Southern Bristol; Southern Plymouth; Barnstable; Dukes; Nantucket; Western Kent; Eastern Kent; Bristol; Washington; Newport; Block Island",
-      "sent": "2026-12-21T23:51:00-05:00",
-      "expires": "2026-12-25T01:00:00-05:00",
-      "sender": "NWS Boston/Norton MA",
-      "description": "* WHAT...South winds 25 to 35 mph with gusts up to 60 mph possible.\n\n* WHERE...Portions of southeastern Massachusetts and Rhode Island.\n\n* WHEN...From Thursday morning through late Thursday night.\n\n* IMPACTS...Damaging winds could blow down trees and power lines.\nPower outages are possible. Travel could be difficult, especially\nfor high profile vehicles.",
-      "instruction": "Monitor the latest forecasts and warnings for updates.\n\nFasten loose objects or shelter objects in a safe location prior to\nthe onset of winds."
+      "area": "Jefferson; Lewis",
+      "sent": "2026-12-22T01:34:00-05:00",
+      "expires": "2026-12-24T16:00:00-05:00",
+      "sender": "NWS Buffalo NY",
+      "description": "* WHAT...Southeast winds 30 to 40 mph with gusts up to 60 mph\npossible.\n\n* WHERE...Jefferson and Lewis Counties.\n\n* WHEN...From Wednesday afternoon through Thursday afternoon.\n\n* IMPACTS...Strong winds may blow down trees and power lines.\nScattered power outages are possible. Travel may be difficult,\nespecially for high profile vehicles.",
+      "instruction": "Monitor the latest forecasts and warnings for updates. Secure or\nshelter objects in a safe location prior to the onset of the strong\nwinds."
     },
     {
-      "id": "urn:oid:2.49.0.1.840.0.d1558bf327183989dd27a0e78133458d02287d89.001.1",
+      "id": "urn:oid:2.49.0.1.840.0.7d9d3ce0f8dbe8a26d90f2f6996d49c096fce787.001.1",
       "event": "Flood Watch",
-      "headline": "Flood Watch issued December 21 at 11:51PM EST until December 25 at 10:00AM EST by NWS Boston/Norton MA",
+      "headline": "Flood Watch issued December 22 at 1:31AM EST until December 25 at 7:00AM EST by NWS Upton NY",
       "severity": "Severe",
       "urgency": "Future",
       "certainty": "Possible",
-      "area": "Hartford; Tolland; Windham; Western Franklin; Eastern Franklin; Northern Worcester; Central Middlesex County; Western Essex; Eastern Essex; Western Hampshire; Western Hampden; Eastern Hampshire; Eastern Hampden; Southern Worcester; Northwest Middlesex County",
-      "sent": "2026-12-21T23:51:00-05:00",
-      "expires": "2026-12-25T10:00:00-05:00",
-      "sender": "NWS Boston/Norton MA",
-      "description": "* WHAT...Flooding caused by excessive rainfall continues to be\npossible.\n\n* WHERE...All of southern New England.\n\n* WHEN...From late Wednesday night through Friday morning.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations.\nCreeks and streams may rise out of their banks. Flooding may occur\nin poor drainage and urban areas.\n\n* ADDITIONAL DETAILS...\n- A widespread 2-4\" of rain with localized higher amounts up to 6\"\nare possible late Wednesday night into Friday morning. The bulk\nof that rain will likely occur in a 12-18 hour period on\nChristmas Eve. This will bring the potential for both River and\nsmall stream flooding as well as urban flooding too.\n- http://www.weather.gov/safety/flood",
+      "area": "Northern Fairfield; Northern New Haven; Northern Middlesex; Northern New London; Southern Fairfield; Southern New Haven; Southern Middlesex; Southern New London; Western Passaic; Eastern Passaic; Hudson; Western Bergen; Eastern Bergen; Western Essex; Eastern Essex; Western Union; Eastern Union; Orange; Putnam; Rockland; Northern Westchester; Southern Westchester; New York (Manhattan); Bronx; Richmond (Staten Is.); Kings (Brooklyn); Northwest Suffolk; Northeast Suffolk; Southwest Suffolk; Southea",
+      "sent": "2026-12-22T01:31:00-05:00",
+      "expires": "2026-12-25T07:00:00-05:00",
+      "sender": "NWS Upton NY",
+      "description": "* WHAT...Flooding caused by excessive rainfall is possible.\n\n* WHERE...Portions of southern Connecticut, including the following\nareas, Northern Fairfield, Northern Middlesex, Northern New Haven,\nNorthern New London, Southern Fairfield, Southern Middlesex,\nSouthern New Haven and Southern New London, northeast New Jersey,\nincluding the following areas, Eastern Bergen, Eastern Essex,\nEastern Passaic, Eastern Union, Hudson, Western Bergen, Western\nEssex, Western Passaic and Western Union, and southeast New York,\nincluding the following areas, Bronx, Kings (Brooklyn), New York\n(Manhattan), Northeast Suffolk, Northern Nassau, Northern Queens,\nNorthern Westchester, Northwest Suffolk, Orange, Putnam, Richmond\n(Staten Island), Rockland, Southeast Suffolk, Southern Nassau,\nSouthern Queens, Southern Westchester and Southwest Suffolk.\n\n* WHEN...From Wednesday evening through Friday morning.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations.\nArea rivers, creeks, and streams may rise out of their banks.\nFlooding may occur in poor drainage and urban areas.\n\n* ADDITIONAL DETAILS...\n- A widespread 2 to 4 inches of rainfall, with locally higher\namounts, is expected to fall late Wednesday through Christmas Day\nmorning. This will bring the potential for flooding.\n- http://www.weather.gov/safety/flood",
       "instruction": "You should monitor later forecasts and be alert for possible Flood\nWarnings. Those living in areas prone to flooding should be prepared\nto take action should flooding develop."
     },
     {
-      "id": "urn:oid:2.49.0.1.840.0.d1558bf327183989dd27a0e78133458d02287d89.002.1",
-      "event": "Flood Watch",
-      "headline": "Flood Watch issued December 21 at 11:51PM EST until December 25 at 10:00AM EST by NWS Boston/Norton MA",
-      "severity": "Severe",
-      "urgency": "Future",
-      "certainty": "Possible",
-      "area": "Western Norfolk; Southeast Middlesex; Suffolk; Eastern Norfolk; Northern Bristol; Western Plymouth; Eastern Plymouth; Southern Bristol; Southern Plymouth; Barnstable; Dukes; Nantucket; Northwest Providence; Southeast Providence; Western Kent; Eastern Kent; Bristol; Washington; Newport; Block Island",
-      "sent": "2026-12-21T23:51:00-05:00",
-      "expires": "2026-12-25T10:00:00-05:00",
-      "sender": "NWS Boston/Norton MA",
-      "description": "* WHAT...Flooding caused by excessive rainfall continues to be\npossible.\n\n* WHERE...A widespread 2-4\" of rain with localized higher amounts up\nto 6\" are possible late Wednesday night into Friday morning. The\nbulk of that rain will likely occur in a 12-18 hour period on\nChristmas Eve. This will bring the potential for both River and\nsmall stream flooding as well as urban type of flooding too.\n\n* WHEN...From late Wednesday night into Friday morning.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations.\nCreeks and streams may rise out of their banks. Flooding may occur\nin poor drainage and urban areas.\n\n* ADDITIONAL DETAILS...\n- A widespread 2-4\" of rain with localized higher amounts up to 6\"\nare possible late Wednesday night into Friday morning. The bulk\nof that rain will likely occur in a 12-18 hour period on\nChristmas Eve. This will bring the potential for both River and\nsmall stream flooding as well as urban type flooding too.\n- http://www.weather.gov/safety/flood",
-      "instruction": "You should monitor later forecasts and be alert for possible Flood\nWarnings. Those living in areas prone to flooding should be prepared\nto take action should flooding develop."
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.093a8373f743a1617c5af5aab209e269214c4a54.001.1",
+      "id": "urn:oid:2.49.0.1.840.0.28a288004631a4be82012c329f80345ed8a508d9.001.2",
       "event": "Winter Storm Warning",
-      "headline": "Winter Storm Warning issued December 21 at 8:49PM PST until December 22 at 9:00AM PST by NWS Los Angeles/Oxnard CA",
+      "headline": "Winter Storm Warning issued December 22 at 12:31AM CST until December 23 at 9:00AM CST by NWS Dodge City KS",
       "severity": "Severe",
       "urgency": "Expected",
       "certainty": "Likely",
-      "area": "Northern Ventura County Mountains; Interstate 5 Corridor",
-      "sent": "2026-12-21T20:49:00-08:00",
-      "expires": "2026-12-22T09:00:00-08:00",
-      "sender": "NWS Los Angeles/Oxnard CA",
-      "description": "* WHAT...Heavy snow. Additional snow accumulations up to two inches.\nAdditional snow accumulations up to three   inches at high\nelevations, with one inch possible on the Tejon Pass. Damaging\nwinds gusting as high as 60 to 70 mph. Higher mountain roads will\nhave an increased risk for icy conditions tonight through Monday\nmorning due to colder air, including Interstate 5 near the\nGrapevine.\n\n* WHERE...Interstate 5 Corridor and Northern Ventura County\nMountains.\n\n* WHEN...Until 9 AM PST Tuesday.\n\n* IMPACTS...Plan on slippery road conditions. The hazardous\nconditions will impact the Tuesday morning commute. Strong winds\ncould cause extensive damage to trees and power lines. Roads, and\nespecially bridges and overpasses, will likely become slick and\nhazardous. Visibilities may drop below 1/4 mile due to falling and\nblowing snow. Whiteout conditions are expected and will make travel\ntreacherous and potentially life-threatening.",
-      "instruction": "If you must travel, keep an extra flashlight, food, and water in your\nvehicle in case of an emergency. The latest road conditions for the\nstate you are calling from can be obtained by calling 5 1 1.\n\nPersons should delay all travel if possible. If travel is absolutely\nnecessary, drive with extreme caution and be prepared for sudden\nchanges in visibility. Leave plenty of room between you and the\nmotorist ahead of you, and allow extra time to reach your\ndestination. Avoid sudden braking or acceleration, and be especially\ncautious on hills or when making turns. Make sure your car is\nwinterized and in good working order.\n\nPersons should consider delaying all travel. Motorists should use\nextreme caution if travel is absolutely necessary."
+      "area": "Ness; Rush; Hodgeman; Pawnee; Stafford; Gray; Ford; Edwards",
+      "sent": "2026-12-22T00:31:00-06:00",
+      "expires": "2026-12-23T09:00:00-06:00",
+      "sender": "NWS Dodge City KS",
+      "description": "* WHAT...Heavy snow expected. Total snow accumulations between 4 and\n6 inches. Isolated higher amounts cannot be ruled out either.\nWinds gusting as high as 50 mph.\n\n* WHERE...Portions of central, south central, southwest, and west\ncentral Kansas.\n\n* WHEN...From noon today to 9 AM CST Wednesday.\n\n* IMPACTS...Plan on slippery road conditions. The hazardous\nconditions will impact the Tuesday evening and Wednesday morning\ncommutes.\n\n* ADDITIONAL DETAILS...Areas of blowing snow could significantly\nreduce visibility. Localized whiteout conditions will be possible\nfor a brief period of time with the worst conditions Tuesday\nevening.",
+      "instruction": "If you must travel, keep an extra flashlight, food, and water in your\nvehicle in case of an emergency. The latest road conditions for the\nstate you are calling from can be obtained by calling 5 1 1."
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.877d32decd918646ae41da1c8d55e5ee5578aae3.001.2",
+      "event": "Winter Storm Warning",
+      "headline": "Winter Storm Warning issued December 22 at 12:30AM CST until December 23 at 12:00PM CST by NWS Topeka KS",
+      "severity": "Severe",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "area": "Clay; Riley; Pottawatomie; Ottawa; Dickinson; Geary",
+      "sent": "2026-12-22T00:30:00-06:00",
+      "expires": "2026-12-23T12:00:00-06:00",
+      "sender": "NWS Topeka KS",
+      "description": "* WHAT...Heavy snow expected. Total snow accumulations between 4 and\n7 inches. Winds gusting as high as 45 mph.\n\n* WHERE...Dickinson, Geary, Clay, Ottawa, Pottawatomie, and Riley\nCounties.\n\n* WHEN...From 6 PM this evening to noon CST Wednesday.\n\n* IMPACTS...Travel could be very difficult. Areas of blowing snow\ncould significantly reduce visibility, with near blizzard\nconditions possible at times. The hazardous conditions will impact\nthe Tuesday evening and Wednesday morning commutes. Roads, and\nespecially bridges and overpasses, will likely become slick and\nhazardous.",
+      "instruction": "If you must travel, keep an extra flashlight, food, and water in your\nvehicle in case of an emergency. The latest road conditions for the\nstate you are calling from can be obtained by calling 5 1 1."
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.877d32decd918646ae41da1c8d55e5ee5578aae3.002.1",
+      "event": "Winter Storm Warning",
+      "headline": "Winter Storm Warning issued December 22 at 12:30AM CST until December 23 at 12:00PM CST by NWS Topeka KS",
+      "severity": "Severe",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "area": "Marshall; Nemaha; Brown",
+      "sent": "2026-12-22T00:30:00-06:00",
+      "expires": "2026-12-23T12:00:00-06:00",
+      "sender": "NWS Topeka KS",
+      "description": "* WHAT...Heavy snow expected. Total snow accumulations between 4 and\n7 inches. Winds gusting as high as 45 mph.\n\n* WHERE...Brown, Marshall, and Nemaha Counties.\n\n* WHEN...From 6 PM this evening to noon CST Wednesday.\n\n* IMPACTS...Travel could be very difficult. Areas of blowing snow\ncould significantly reduce visibility. The hazardous conditions\nwill impact the Tuesday evening and Wednesday morning commutes.\nGusty winds could bring down tree branches. Roads, and especially\nbridges and overpasses, will likely become slick and hazardous.",
+      "instruction": "If you must travel, keep an extra flashlight, food, and water in your\nvehicle in case of an emergency. The latest road conditions for the\nstate you are calling from can be obtained by calling 5 1 1."
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.1c9d24e07e28e9fbb137350f0304ddeae1cdc4d1.001.1",
+      "event": "Flood Watch",
+      "headline": "Flood Watch issued December 22 at 1:28AM EST until December 24 at 7:00PM EST by NWS Tallahassee FL",
+      "severity": "Severe",
+      "urgency": "Future",
+      "certainty": "Possible",
+      "area": "Coffee; Dale; Henry; Geneva; Houston; North Walton; Central Walton; Holmes; Washington; Jackson; Inland Bay; Calhoun; Inland Gulf; Inland Franklin; Gadsden; Leon; Inland Jefferson; Madison; Inland Wakulla; Inland Taylor; Lafayette; Inland Dixie; South Walton; Coastal Bay; Coastal Gulf; Coastal Franklin; Coastal Jefferson; Coastal Wakulla; Coastal Taylor; Coastal Dixie; Northern Liberty; Southern Liberty; Quitman; Clay; Randolph; Calhoun; Terrell; Dougherty; Lee; Worth; Turner; Tift; Ben Hill; Ir",
+      "sent": "2026-12-22T01:28:00-05:00",
+      "expires": "2026-12-24T19:00:00-05:00",
+      "sender": "NWS Tallahassee FL",
+      "description": "* WHAT...Flash flooding caused by excessive rainfall is possible.\n\n* WHERE...Portions of southeast Alabama, including the following\nareas, Coffee, Dale, Geneva, Henry and Houston, Florida, including\nthe following areas, Calhoun, Central Walton, Coastal Bay, Coastal\nDixie, Coastal Franklin, Coastal Gulf, Coastal Jefferson, Coastal\nTaylor, Coastal Wakulla, Gadsden, Holmes, Inland Bay, Inland Dixie,\nInland Franklin, Inland Gulf, Inland Jefferson, Inland Taylor,\nInland Wakulla, Jackson, Lafayette, Leon, Madison, North Walton,\nNorthern Liberty, South Walton, Southern Liberty and Washington,\nand Georgia, including the following areas, Baker, Ben Hill,\nBerrien, Brooks, Calhoun, Clay, Colquitt, Cook, Decatur, Dougherty,\nEarly, Grady, Irwin, Lanier, Lee, Lowndes, Miller, Mitchell,\nQuitman, Randolph, Seminole, Terrell, Thomas, Tift, Turner and\nWorth.\n\n* WHEN...From late tonight through Thursday evening.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations.\nStorm drains and ditches may become clogged with debris.\n\n* ADDITIONAL DETAILS...\n- Multiple rounds of showers and thunderstorms are forecast\nstarting this afternoon through Christmas Eve.\n\n- Rainfall totals of 2 to 4 inches are forecast across the area,\nwith concern for a corridor of significantly higher rainfall\ntotals in excess of 6 to 10 inches, resulting in life-threatening\nflash flooding.\n\n- The main time period of concern is early Wednesday morning\nthrough Wednesday evening.\n\n- Http://www.weather.gov/safety/flood",
+      "instruction": "You should monitor later forecasts and be prepared to take action\nshould Flash Flood Warnings be issued."
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.0a39cedc2346f9206ce8df133967841c637e2d23.003.3",
+      "event": "Freeze Warning",
+      "headline": "Freeze Warning issued December 21 at 11:26PM MST until December 24 at 9:00AM MST by NWS Phoenix AZ",
+      "severity": "Severe",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "area": "Palo Verde Valley",
+      "sent": "2026-12-21T23:26:00-07:00",
+      "expires": "2026-12-24T09:00:00-07:00",
+      "sender": "NWS Phoenix AZ",
+      "description": "* WHAT...Temperatures as low as 27 degrees.\n\n* WHERE...Palo Verde Valley.\n\n* WHEN...For the first Freeze Warning, from 11 PM Wednesday to 8 AM\nPST Thursday. For the second Freeze Warning, from 11 PM Thursday to\n8 AM PST Friday.\n\n* IMPACTS...Hard freeze conditions will kill sensitive plants and can\ndamage pipes. People and pets outside could suffer from frostbite\nand hypothermia.",
+      "instruction": "Take steps now to protect people, pets, plants, and pipes from the\ncold."
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.0a39cedc2346f9206ce8df133967841c637e2d23.002.5",
+      "event": "Freeze Warning",
+      "headline": "Freeze Warning issued December 21 at 11:26PM MST until December 24 at 9:00AM MST by NWS Phoenix AZ",
+      "severity": "Severe",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "area": "Aguila Valley; Dripping Springs",
+      "sent": "2026-12-21T23:26:00-07:00",
+      "expires": "2026-12-24T09:00:00-07:00",
+      "sender": "NWS Phoenix AZ",
+      "description": "* WHAT...Temperatures as low as 24 degrees.\n\n* WHERE...Aguila Valley and Dripping Springs.\n\n* WHEN...For the first Freeze Warning, from midnight Tuesday Night to\n9 AM MST Wednesday. For the second Freeze Warning, from midnight\nWednesday Night to 9 AM MST Thursday.\n\n* IMPACTS...Hard freeze conditions will kill sensitive plants and can\ndamage pipes. People and pets outside could suffer from frostbite\nand hypothermia.",
+      "instruction": "Take steps now to protect people, pets, plants, and pipes from the\ncold."
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.0a39cedc2346f9206ce8df133967841c637e2d23.006.4",
+      "event": "Freeze Warning",
+      "headline": "Freeze Warning issued December 21 at 11:26PM MST until December 24 at 9:00AM MST by NWS Phoenix AZ",
+      "severity": "Severe",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "area": "Northwest Pinal County",
+      "sent": "2026-12-21T23:26:00-07:00",
+      "expires": "2026-12-24T09:00:00-07:00",
+      "sender": "NWS Phoenix AZ",
+      "description": "* WHAT...Sub-freezing temperatures as low as 22 degrees possible.\n\n* WHERE...Northwest Pinal County.\n\n* WHEN...For the first Freeze Warning, from midnight Tuesday Night to\n9 AM MST Wednesday. For the second Freeze Warning, from midnight\nWednesday Night to 9 AM MST Thursday. For the third Freeze Warning,\nfrom midnight Thursday Night to 9 AM MST Friday.\n\n* IMPACTS...Hard freeze conditions will kill sensitive plants and can\ndamage pipes. People and pets outside could suffer from frostbite\nand hypothermia.",
+      "instruction": "Take steps now to protect people, pets, plants, and pipes from the\ncold."
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.0a39cedc2346f9206ce8df133967841c637e2d23.001.3",
+      "event": "Freeze Warning",
+      "headline": "Freeze Warning issued December 21 at 11:26PM MST until December 24 at 9:00AM MST by NWS Phoenix AZ",
+      "severity": "Severe",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "area": "Parker Valley",
+      "sent": "2026-12-21T23:26:00-07:00",
+      "expires": "2026-12-24T09:00:00-07:00",
+      "sender": "NWS Phoenix AZ",
+      "description": "* WHAT...Temperatures as low as 27 degrees.\n\n* WHERE...Parker Valley.\n\n* WHEN...For the first Freeze Warning, from midnight Wednesday Night\nto 9 AM MST Thursday. For the second Freeze Warning, from midnight\nThursday Night to 9 AM MST Friday.\n\n* IMPACTS...Hard freeze conditions will kill sensitive plants and can\ndamage pipes. People and pets outside could suffer from frostbite\nand hypothermia.",
+      "instruction": "Take steps now to protect people, pets, plants, and pipes from the\ncold."
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.0a39cedc2346f9206ce8df133967841c637e2d23.012.2",
+      "event": "Freeze Warning",
+      "headline": "Freeze Warning issued December 21 at 11:26PM MST until December 24 at 9:00AM MST by NWS Phoenix AZ",
+      "severity": "Severe",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "area": "Rio Verde/Salt River",
+      "sent": "2026-12-21T23:26:00-07:00",
+      "expires": "2026-12-24T09:00:00-07:00",
+      "sender": "NWS Phoenix AZ",
+      "description": "* WHAT...Sub-freezing temperatures as low as 26 expected.\n\n* WHERE...Rio Verde/Salt River.\n\n* WHEN...For the first Freeze Warning, from midnight Tuesday Night to\n9 AM MST Wednesday. For the second Freeze Warning, from midnight\nWednesday Night to 9 AM MST Thursday.\n\n* IMPACTS...Hard freeze conditions will kill sensitive plants and can\ndamage pipes. People and pets outside could suffer from frostbite\nand hypothermia.",
+      "instruction": "Take steps now to protect people, pets, plants, and pipes from the\ncold."
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.0a39cedc2346f9206ce8df133967841c637e2d23.014.2",
+      "event": "Freeze Warning",
+      "headline": "Freeze Warning issued December 21 at 11:26PM MST until December 24 at 9:00AM MST by NWS Phoenix AZ",
+      "severity": "Severe",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "area": "Kofa; Cave Creek/New River; New River Mesa; Fountain Hills/East Mesa",
+      "sent": "2026-12-21T23:26:00-07:00",
+      "expires": "2026-12-24T09:00:00-07:00",
+      "sender": "NWS Phoenix AZ",
+      "description": "* WHAT...Sub-freezing temperatures as low as 29 expected.\n\n* WHERE...Cave Creek/New River, Fountain Hills/East Mesa, New River\nMesa, and Kofa.\n\n* WHEN...From midnight Wednesday Night to 9 AM MST Thursday.\n\n* IMPACTS...Frost and freeze conditions could kill crops, other\nsensitive vegetation and possibly damage unprotected outdoor\nplumbing.",
+      "instruction": "Take steps now to protect people, pets, plants, and pipes from the\ncold."
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.0a39cedc2346f9206ce8df133967841c637e2d23.015.2",
+      "event": "Freeze Warning",
+      "headline": "Freeze Warning issued December 21 at 11:26PM MST until December 24 at 9:00AM MST by NWS Phoenix AZ",
+      "severity": "Severe",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "area": "Deer Valley; Central Phoenix; North Phoenix/Glendale; Scottsdale/Paradise Valley",
+      "sent": "2026-12-21T23:26:00-07:00",
+      "expires": "2026-12-24T09:00:00-07:00",
+      "sender": "NWS Phoenix AZ",
+      "description": "* WHAT...Sub-freezing temperatures as low as 30 expected.\n\n* WHERE...Central Phoenix, Deer Valley, North Phoenix/Glendale, and\nScottsdale/Paradise Valley.\n\n* WHEN...From midnight Wednesday Night to 9 AM MST Thursday.\n\n* IMPACTS...Frost and freeze conditions could kill crops, other\nsensitive vegetation and possibly damage unprotected outdoor\nplumbing.",
+      "instruction": "Take steps now to protect people, pets, plants, and pipes from the\ncold."
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.0a39cedc2346f9206ce8df133967841c637e2d23.004.4",
+      "event": "Freeze Warning",
+      "headline": "Freeze Warning issued December 21 at 11:26PM MST until December 23 at 9:00AM MST by NWS Phoenix AZ",
+      "severity": "Severe",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "area": "San Carlos; Globe/Miami",
+      "sent": "2026-12-21T23:26:00-07:00",
+      "expires": "2026-12-23T09:00:00-07:00",
+      "sender": "NWS Phoenix AZ",
+      "description": "* WHAT...Sub-freezing temperatures as low as 23 expected.\n\n* WHERE...Globe/Miami and San Carlos.\n\n* WHEN...From midnight Tuesday Night to 9 AM MST Wednesday.\n\n* IMPACTS...Hard freeze conditions will kill sensitive plants and can\ndamage pipes. People and pets outside could suffer from frostbite\nand hypothermia.",
+      "instruction": "Take steps now to protect people, pets, plants, and pipes from the\ncold."
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.0a39cedc2346f9206ce8df133967841c637e2d23.006.2",
+      "event": "Freeze Warning",
+      "headline": "Freeze Warning issued December 21 at 11:26PM MST until December 23 at 9:00AM MST by NWS Phoenix AZ",
+      "severity": "Severe",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "area": "Northwest Pinal County",
+      "sent": "2026-12-21T23:26:00-07:00",
+      "expires": "2026-12-23T09:00:00-07:00",
+      "sender": "NWS Phoenix AZ",
+      "description": "* WHAT...Sub-freezing temperatures as low as 22 degrees possible.\n\n* WHERE...Northwest Pinal County.\n\n* WHEN...For the first Freeze Warning, from midnight Tuesday Night to\n9 AM MST Wednesday. For the second Freeze Warning, from midnight\nWednesday Night to 9 AM MST Thursday. For the third Freeze Warning,\nfrom midnight Thursday Night to 9 AM MST Friday.\n\n* IMPACTS...Hard freeze conditions will kill sensitive plants and can\ndamage pipes. People and pets outside could suffer from frostbite\nand hypothermia.",
+      "instruction": "Take steps now to protect people, pets, plants, and pipes from the\ncold."
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.0a39cedc2346f9206ce8df133967841c637e2d23.012.3",
+      "event": "Freeze Warning",
+      "headline": "Freeze Warning issued December 21 at 11:26PM MST until December 23 at 9:00AM MST by NWS Phoenix AZ",
+      "severity": "Severe",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "area": "Rio Verde/Salt River",
+      "sent": "2026-12-21T23:26:00-07:00",
+      "expires": "2026-12-23T09:00:00-07:00",
+      "sender": "NWS Phoenix AZ",
+      "description": "* WHAT...Sub-freezing temperatures as low as 26 expected.\n\n* WHERE...Rio Verde/Salt River.\n\n* WHEN...For the first Freeze Warning, from midnight Tuesday Night to\n9 AM MST Wednesday. For the second Freeze Warning, from midnight\nWednesday Night to 9 AM MST Thursday.\n\n* IMPACTS...Hard freeze conditions will kill sensitive plants and can\ndamage pipes. People and pets outside could suffer from frostbite\nand hypothermia.",
+      "instruction": "Take steps now to protect people, pets, plants, and pipes from the\ncold."
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.0a39cedc2346f9206ce8df133967841c637e2d23.007.2",
+      "event": "Freeze Warning",
+      "headline": "Freeze Warning issued December 21 at 11:26PM MST until December 23 at 9:00AM MST by NWS Phoenix AZ",
+      "severity": "Severe",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "area": "Central La Paz",
+      "sent": "2026-12-21T23:26:00-07:00",
+      "expires": "2026-12-23T09:00:00-07:00",
+      "sender": "NWS Phoenix AZ",
+      "description": "* WHAT...Sub-freezing temperatures as low as 25 expected.\n\n* WHERE...Central La Paz County.\n\n* WHEN...For the first Freeze Warning, from midnight Tuesday Night to\n9 AM MST Wednesday. For the second Freeze Warning, from midnight\nWednesday Night to 9 AM MST Thursday. For the third Freeze Warning,\nfrom midnight Thursday Night to 9 AM MST Friday.\n\n* IMPACTS...Hard freeze conditions will kill sensitive plants and can\ndamage pipes. People and pets outside could suffer from frostbite\nand hypothermia.",
+      "instruction": "Take steps now to protect people, pets, plants, and pipes from the\ncold."
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.0a39cedc2346f9206ce8df133967841c637e2d23.002.3",
+      "event": "Freeze Warning",
+      "headline": "Freeze Warning issued December 21 at 11:26PM MST until December 23 at 9:00AM MST by NWS Phoenix AZ",
+      "severity": "Severe",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "area": "Aguila Valley; Dripping Springs",
+      "sent": "2026-12-21T23:26:00-07:00",
+      "expires": "2026-12-23T09:00:00-07:00",
+      "sender": "NWS Phoenix AZ",
+      "description": "* WHAT...Temperatures as low as 24 degrees.\n\n* WHERE...Aguila Valley and Dripping Springs.\n\n* WHEN...For the first Freeze Warning, from midnight Tuesday Night to\n9 AM MST Wednesday. For the second Freeze Warning, from midnight\nWednesday Night to 9 AM MST Thursday.\n\n* IMPACTS...Hard freeze conditions will kill sensitive plants and can\ndamage pipes. People and pets outside could suffer from frostbite\nand hypothermia.",
+      "instruction": "Take steps now to protect people, pets, plants, and pipes from the\ncold."
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.0a39cedc2346f9206ce8df133967841c637e2d23.013.1",
+      "event": "Freeze Warning",
+      "headline": "Freeze Warning issued December 21 at 11:26PM MST until December 23 at 9:00AM MST by NWS Phoenix AZ",
+      "severity": "Severe",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "area": "Tonto Basin",
+      "sent": "2026-12-21T23:26:00-07:00",
+      "expires": "2026-12-23T09:00:00-07:00",
+      "sender": "NWS Phoenix AZ",
+      "description": "* WHAT...Sub-freezing temperatures as low as 22 degrees possible.\n\n* WHERE...Tonto Basin.\n\n* WHEN...For the first Freeze Warning, from midnight Tuesday Night to\n9 AM MST Wednesday. For the second Freeze Warning, from midnight\nWednesday Night to 9 AM MST Thursday.\n\n* IMPACTS...Hard freeze conditions will kill sensitive plants and can\ndamage pipes. People and pets outside could suffer from frostbite\nand hypothermia.",
+      "instruction": "Take steps now to protect people, pets, plants, and pipes from the\ncold."
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.0a39cedc2346f9206ce8df133967841c637e2d23.009.2",
+      "event": "Freeze Warning",
+      "headline": "Freeze Warning issued December 21 at 11:26PM MST until December 23 at 9:00AM MST by NWS Phoenix AZ",
+      "severity": "Severe",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "area": "Apache Junction/Gold Canyon",
+      "sent": "2026-12-21T23:26:00-07:00",
+      "expires": "2026-12-23T09:00:00-07:00",
+      "sender": "NWS Phoenix AZ",
+      "description": "* WHAT...Sub-freezing temperatures as low as 28 expected.\n\n* WHERE...Apache Junction/Gold Canyon.\n\n* WHEN...For the first Freeze Warning, from midnight Tuesday Night to\n9 AM MST Wednesday. For the second Freeze Warning, from midnight\nWednesday Night to 9 AM MST Thursday.\n\n* IMPACTS...Hard freeze conditions will kill sensitive plants and can\ndamage pipes. People and pets outside could suffer from frostbite\nand hypothermia.",
+      "instruction": "Take steps now to protect people, pets, plants, and pipes from the\ncold."
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.0a39cedc2346f9206ce8df133967841c637e2d23.008.2",
+      "event": "Freeze Warning",
+      "headline": "Freeze Warning issued December 21 at 11:26PM MST until December 23 at 9:00AM MST by NWS Phoenix AZ",
+      "severity": "Severe",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "area": "Superior",
+      "sent": "2026-12-21T23:26:00-07:00",
+      "expires": "2026-12-23T09:00:00-07:00",
+      "sender": "NWS Phoenix AZ",
+      "description": "* WHAT...Sub-freezing temperatures as low as 27 expected.\n\n* WHERE...Superior.\n\n* WHEN...For the first Freeze Warning, from midnight Tuesday Night to\n9 AM MST Wednesday. For the second Freeze Warning, from midnight\nWednesday Night to 9 AM MST Thursday.\n\n* IMPACTS...Hard freeze conditions will kill sensitive plants and can\ndamage pipes. People and pets outside could suffer from frostbite\nand hypothermia.",
+      "instruction": "Take steps now to protect people, pets, plants, and pipes from the\ncold."
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.0a39cedc2346f9206ce8df133967841c637e2d23.007.5",
+      "event": "Freeze Warning",
+      "headline": "Freeze Warning issued December 21 at 11:26PM MST until December 25 at 9:00AM MST by NWS Phoenix AZ",
+      "severity": "Severe",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "area": "Central La Paz",
+      "sent": "2026-12-21T23:26:00-07:00",
+      "expires": "2026-12-25T09:00:00-07:00",
+      "sender": "NWS Phoenix AZ",
+      "description": "* WHAT...Sub-freezing temperatures as low as 25 expected.\n\n* WHERE...Central La Paz County.\n\n* WHEN...For the first Freeze Warning, from midnight Tuesday Night to\n9 AM MST Wednesday. For the second Freeze Warning, from midnight\nWednesday Night to 9 AM MST Thursday. For the third Freeze Warning,\nfrom midnight Thursday Night to 9 AM MST Friday.\n\n* IMPACTS...Hard freeze conditions will kill sensitive plants and can\ndamage pipes. People and pets outside could suffer from frostbite\nand hypothermia.",
+      "instruction": "Take steps now to protect people, pets, plants, and pipes from the\ncold."
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.0a39cedc2346f9206ce8df133967841c637e2d23.011.4",
+      "event": "Freeze Warning",
+      "headline": "Freeze Warning issued December 21 at 11:26PM MST until December 25 at 9:00AM MST by NWS Phoenix AZ",
+      "severity": "Severe",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "area": "Imperial Valley",
+      "sent": "2026-12-21T23:26:00-07:00",
+      "expires": "2026-12-25T09:00:00-07:00",
+      "sender": "NWS Phoenix AZ",
+      "description": "* WHAT...Temperatures as low as 29 degrees.\n\n* WHERE...Imperial Valley including the city of El Centro.\n\n* WHEN...For the first Freeze Warning, from 11 PM Wednesday to 8 AM\nPST Thursday. For the second Freeze Warning, from 11 PM Thursday to\n8 AM PST Friday.\n\n* IMPACTS...Frost and freeze conditions could kill crops, other\nsensitive vegetation and possibly damage unprotected outdoor\nplumbing.",
+      "instruction": "Take steps now to protect people, pets, plants, and pipes from the\ncold."
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.0a39cedc2346f9206ce8df133967841c637e2d23.001.5",
+      "event": "Freeze Warning",
+      "headline": "Freeze Warning issued December 21 at 11:26PM MST until December 25 at 9:00AM MST by NWS Phoenix AZ",
+      "severity": "Severe",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "area": "Parker Valley",
+      "sent": "2026-12-21T23:26:00-07:00",
+      "expires": "2026-12-25T09:00:00-07:00",
+      "sender": "NWS Phoenix AZ",
+      "description": "* WHAT...Temperatures as low as 27 degrees.\n\n* WHERE...Parker Valley.\n\n* WHEN...For the first Freeze Warning, from midnight Wednesday Night\nto 9 AM MST Thursday. For the second Freeze Warning, from midnight\nThursday Night to 9 AM MST Friday.\n\n* IMPACTS...Hard freeze conditions will kill sensitive plants and can\ndamage pipes. People and pets outside could suffer from frostbite\nand hypothermia.",
+      "instruction": "Take steps now to protect people, pets, plants, and pipes from the\ncold."
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.0edff3a9973be0b95e650150d523517b802cb91b.010.1",
+      "event": "Storm Watch",
+      "headline": "Storm Watch issued December 22 at 1:26AM EST until December 25 at 1:00AM EST by NWS Newport/Morehead City NC",
+      "severity": "Severe",
+      "urgency": "Future",
+      "certainty": "Possible",
+      "area": "Waters from Oregon Inlet to Cape Hatteras NC from 20 to 60 NM; Waters from Cape Hatteras to Ocracoke Inlet NC from 20 to 60 NM; Waters from Ocracoke Inlet to Cape Lookout NC from 20 to 60 NM",
+      "sent": "2026-12-22T01:26:00-05:00",
+      "expires": "2026-12-25T01:00:00-05:00",
+      "sender": "NWS Newport/Morehead City NC",
+      "description": "* WHAT...South winds 30 to 40 kt with gusts up to 55 kt and seas\n13 to 18 ft possible.\n\n* WHERE...The offshore waters from Oregon Inlet to Cape Lookout.\n\n* WHEN...From Wednesday evening through late Thursday night.\n\n* IMPACTS...Storm force winds and hazardous seas could capsize or\ndamage vessels and reduce visibility.",
+      "instruction": "Mariners should prepare to remain in port, alter course, and/or\nsecure the vessel before the onset of severe conditions."
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.0edff3a9973be0b95e650150d523517b802cb91b.009.1",
+      "event": "Storm Watch",
+      "headline": "Storm Watch issued December 22 at 1:26AM EST until December 24 at 7:00PM EST by NWS Newport/Morehead City NC",
+      "severity": "Severe",
+      "urgency": "Future",
+      "certainty": "Possible",
+      "area": "Waters from Cape Lookout  to Surf City NC from 20 to 60 NM",
+      "sent": "2026-12-22T01:26:00-05:00",
+      "expires": "2026-12-24T19:00:00-05:00",
+      "sender": "NWS Newport/Morehead City NC",
+      "description": "* WHAT...South winds 25 to 35 kt with gusts up to 50 kt and seas\n11 to 15 ft possible.\n\n* WHERE...The offshore waters from Cape Lookout to Surf City.\n\n* WHEN...From Wednesday evening through Thursday evening.\n\n* IMPACTS...Storm force winds and hazardous seas could capsize or\ndamage vessels and reduce visibility.",
+      "instruction": "Mariners should prepare to remain in port, alter course, and/or\nsecure the vessel before the onset of severe conditions."
     }
   ],
   "outages": [
@@ -17170,7 +17247,7 @@
       "code": "TN",
       "name": "Tunisia",
       "events": 2,
-      "score": 40445419211.49463,
+      "score": 40551214230.573326,
       "signals": [
         "ping-slash24",
         "bgp"
@@ -17189,7 +17266,7 @@
       "code": "BR",
       "name": "Brazil",
       "events": 1,
-      "score": 16796.95056521106,
+      "score": 16823.620858264745,
       "signals": [
         "bgp"
       ]
@@ -17198,7 +17275,7 @@
       "code": "MV",
       "name": "Maldives",
       "events": 4,
-      "score": 12304.568527918784,
+      "score": 12342.63959390863,
       "signals": [
         "bgp"
       ]
@@ -17207,7 +17284,7 @@
       "code": "KP",
       "name": "North Korea",
       "events": 4,
-      "score": 10431.81818181818,
+      "score": 10772.727272727272,
       "signals": [
         "bgp"
       ]
@@ -17216,7 +17293,7 @@
       "code": "ER",
       "name": "Eritrea",
       "events": 4,
-      "score": 9481.818181818182,
+      "score": 9800,
       "signals": [
         "bgp"
       ]
@@ -17225,7 +17302,7 @@
       "code": "PW",
       "name": "Palau",
       "events": 4,
-      "score": 8691.666666666666,
+      "score": 8983.333333333332,
       "signals": [
         "bgp"
       ]
@@ -17234,7 +17311,7 @@
       "code": "KM",
       "name": "Comoros",
       "events": 4,
-      "score": 8411.290322580644,
+      "score": 8693.548387096773,
       "signals": [
         "bgp"
       ]
@@ -17243,7 +17320,7 @@
       "code": "GW",
       "name": "Guinea-Bissau",
       "events": 4,
-      "score": 8411.290322580644,
+      "score": 8693.548387096773,
       "signals": [
         "bgp"
       ]
@@ -17252,7 +17329,7 @@
       "code": "KI",
       "name": "Kiribati",
       "events": 4,
-      "score": 8127.272727272727,
+      "score": 8400,
       "signals": [
         "bgp"
       ]
@@ -17261,7 +17338,7 @@
       "code": "NR",
       "name": "Nauru",
       "events": 4,
-      "score": 7243.055555555557,
+      "score": 7486.111111111113,
       "signals": [
         "bgp"
       ]
@@ -17279,7 +17356,7 @@
       "code": "TO",
       "name": "Tonga",
       "events": 4,
-      "score": 6438.271604938271,
+      "score": 6654.320987654321,
       "signals": [
         "bgp"
       ]
@@ -17288,7 +17365,7 @@
       "code": "TV",
       "name": "Tuvalu",
       "events": 4,
-      "score": 6283.1325301204815,
+      "score": 6493.975903614458,
       "signals": [
         "bgp"
       ]
@@ -17297,7 +17374,7 @@
       "code": "FM",
       "name": "Federated States Of Micronesia",
       "events": 4,
-      "score": 6283.1325301204815,
+      "score": 6493.975903614458,
       "signals": [
         "bgp"
       ]
@@ -18050,69 +18127,69 @@
       "url": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1",
       "hnUrl": "https://news.ycombinator.com/item?id=50999227",
       "by": "ubutler",
-      "score": 1559,
-      "comments": 469,
+      "score": 1643,
+      "comments": 493,
       "time": 1797896060000,
       "text": ""
     },
     {
-      "id": 51000839,
+      "id": 51002442,
       "rank": 2,
+      "title": "Claude won't finish an XSS audit on my own website without \"Defense Access\"",
+      "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+      "hnUrl": "https://news.ycombinator.com/item?id=51002442",
+      "by": "hoodied",
+      "score": 74,
+      "comments": 12,
+      "time": 1797919514000,
+      "text": ""
+    },
+    {
+      "id": 51000839,
+      "rank": 3,
       "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
       "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
       "hnUrl": "https://news.ycombinator.com/item?id=51000839",
       "by": "0xbadcafebee",
-      "score": 376,
-      "comments": 156,
+      "score": 415,
+      "comments": 173,
       "time": 1797905896000,
       "text": ""
     },
     {
       "id": 51000756,
-      "rank": 3,
+      "rank": 4,
       "title": "Kimi K3.2 Flash",
       "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
       "hnUrl": "https://news.ycombinator.com/item?id=51000756",
       "by": "tocariimaa",
-      "score": 392,
-      "comments": 90,
+      "score": 420,
+      "comments": 92,
       "time": 1797905443000,
       "text": ""
     },
     {
       "id": 50995718,
-      "rank": 4,
+      "rank": 5,
       "title": "Opus 5.6 and Sonnet 5.6",
       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "hnUrl": "https://news.ycombinator.com/item?id=50995718",
       "by": "_hmj",
-      "score": 1109,
-      "comments": 1245,
+      "score": 1123,
+      "comments": 1253,
       "time": 1797881762000,
       "text": "System card: https:&#x2F;&#x2F;assets.claude.com&#x2F;7996e9381a207d0a7254bfc3aa6d8a39cb..."
     },
     {
       "id": 50999634,
-      "rank": 5,
+      "rank": 6,
       "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
       "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
       "hnUrl": "https://news.ycombinator.com/item?id=50999634",
       "by": "acossta",
-      "score": 290,
-      "comments": 49,
+      "score": 305,
+      "comments": 51,
       "time": 1797898179000,
-      "text": ""
-    },
-    {
-      "id": 51002442,
-      "rank": 6,
-      "title": "Claude won't finish an XSS audit on my own website without \"Defense Access\"",
-      "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
-      "hnUrl": "https://news.ycombinator.com/item?id=51002442",
-      "by": "hoodied",
-      "score": 15,
-      "comments": 1,
-      "time": 1797919514000,
       "text": ""
     },
     {
@@ -18122,8 +18199,8 @@
       "url": "https://commontraces.org/",
       "hnUrl": "https://news.ycombinator.com/item?id=50996047",
       "by": "MonLiH",
-      "score": 625,
-      "comments": 233,
+      "score": 635,
+      "comments": 238,
       "time": 1797882757000,
       "text": "See also https:&#x2F;&#x2F;www.jonat.li&#x2F;writing&#x2F;share-your-traces"
     },
@@ -18134,34 +18211,34 @@
       "url": "https://news.ycombinator.com/item?id=51000903",
       "hnUrl": "https://news.ycombinator.com/item?id=51000903",
       "by": "epsteingpt",
-      "score": 208,
-      "comments": 28,
+      "score": 236,
+      "comments": 42,
       "time": 1797906342000,
       "text": "Ran this gist verbatim for my family tree: https:&#x2F;&#x2F;gist.github.com&#x2F;steveruizok&#x2F;9741dbc3726334adbc037f7316aa1914 \"Opus 5.6&#x27;s safeguards stopped the response above\""
     },
     {
-      "id": 50993391,
-      "rank": 9,
-      "title": "Pi Roam",
-      "url": "https://pi.dev/roam",
-      "hnUrl": "https://news.ycombinator.com/item?id=50993391",
-      "by": "warthog",
-      "score": 769,
-      "comments": 218,
-      "time": 1797872756000,
-      "text": ""
-    },
-    {
       "id": 50987780,
-      "rank": 10,
+      "rank": 9,
       "title": "Show HN: Free EU stock prices API thanks to EU reg. MiFID II",
       "url": "https://sparcero.com/apis/eu-uk-exchanges/",
       "hnUrl": "https://news.ycombinator.com/item?id=50987780",
       "by": "janmo",
-      "score": 71,
-      "comments": 11,
+      "score": 83,
+      "comments": 12,
       "time": 1797843301000,
       "text": "This is a project I started building in mid 2025 and I believe could be of interest for people building stock related apps or do backtesting on EU and UK stock market data. Under MiFIR and the older MiFID II rules stock exchanges in the EU and the UK are required to publish free of charge post-trade stock data. One example here: dmd.lseg.com&#x2F;dmd&#x2F;TurquoiseUKPost-TradeDocuments The catch is that the data is typically available only for two business days (the minimum required) and is distributed as unstandardised CSV or JSON files. This API is intended to enable easier stock price and transaction recovery, including for dates back to September 2025. ESMA, the European Securities and Markets Authority, confirmed to me that the data can be used and redistributed freely as long as no fee is charged for it. This is why the API is completely free. Gaining an indirect commercial benefit is allowed, so for example you can display the data or its derivatives freely on a website while generating revenue through ads or upsells."
+    },
+    {
+      "id": 50993391,
+      "rank": 10,
+      "title": "Pi Roam",
+      "url": "https://pi.dev/roam",
+      "hnUrl": "https://news.ycombinator.com/item?id=50993391",
+      "by": "warthog",
+      "score": 776,
+      "comments": 220,
+      "time": 1797872756000,
+      "text": ""
     },
     {
       "id": 50999318,
@@ -18170,7 +18247,7 @@
       "url": "https://github.com/apple/container",
       "hnUrl": "https://news.ycombinator.com/item?id=50999318",
       "by": "based2",
-      "score": 183,
+      "score": 190,
       "comments": 34,
       "time": 1797896562000,
       "text": ""
@@ -18182,8 +18259,8 @@
       "url": "https://mesmer.tools/free-tools/tts-generator",
       "hnUrl": "https://news.ycombinator.com/item?id=51000025",
       "by": "mesmertech",
-      "score": 109,
-      "comments": 22,
+      "score": 119,
+      "comments": 25,
       "time": 1797900533000,
       "text": ""
     },
@@ -18194,7 +18271,7 @@
       "url": "https://antigravity.google/blog/antigravity-mobile/",
       "hnUrl": "https://news.ycombinator.com/item?id=50994007",
       "by": "xnx",
-      "score": 448,
+      "score": 453,
       "comments": 148,
       "time": 1797875294000,
       "text": ""
@@ -18206,7 +18283,7 @@
       "url": "https://github.com/day50-dev/unrefuse",
       "hnUrl": "https://news.ycombinator.com/item?id=51001491",
       "by": "kristopolous",
-      "score": 32,
+      "score": 39,
       "comments": 1,
       "time": 1797910765000,
       "text": ""
@@ -18218,8 +18295,8 @@
       "url": "https://andonlabs.com/evals/vending-bench-3",
       "hnUrl": "https://news.ycombinator.com/item?id=50960488",
       "by": "lukaspetersson",
-      "score": 124,
-      "comments": 40,
+      "score": 132,
+      "comments": 41,
       "time": 1797646077000,
       "text": "Hi HN! I&#x27;m Lukas from Andon Labs. We just posted Vending-Bench 3 where teams of AI agents run a vending enterprise, buying and selling machines and writing their own business software. Vending-Bench was created to measure long-term coherence during a time when most AIs were terrible at this. The pace at which models have improved on this dimension in the last few months is staggering. The best models don&#x27;t show degrading performance after thousands of tool calls anymore. What’s new in Vending-Bench 3? > Expansion to more machines > Multi-agent collaboration > Better demand model > Real-world messiness: taxes, insurance, human employees, etc. > Scripting&#x2F;hooks to let agents automate their own work GPT-6.3 Astra is the clear #1. It&#x27;s the best negotiator, earning enough on its first machine to buy more and grow exponentially."
     }
@@ -18235,18 +18312,18 @@
     "timezone": "America/New_York",
     "tzAbbr": "GMT-5",
     "current": {
-      "time": "2026-12-22T01:15",
+      "time": "2026-12-22T01:45",
       "interval": 900,
-      "temperature_2m": 2.5,
-      "apparent_temperature": -1.9,
+      "temperature_2m": 2.4,
+      "apparent_temperature": -2.1,
       "relative_humidity_2m": 48,
       "precipitation": 0,
       "weather_code": 0,
       "cloud_cover": 0,
-      "pressure_msl": 1019.9,
-      "wind_speed_10m": 9.8,
-      "wind_direction_10m": 293,
-      "wind_gusts_10m": 25.6,
+      "pressure_msl": 1020.6,
+      "wind_speed_10m": 10.2,
+      "wind_direction_10m": 295,
+      "wind_gusts_10m": 27,
       "is_day": 0
     },
     "aq": {
@@ -18260,47 +18337,47 @@
       "uv_index": 0
     },
     "alerts": [],
-    "fetchedAt": "2026-12-22T06:24:06.276Z",
+    "fetchedAt": "2026-12-22T06:48:03.669Z",
     "hourly": [
       {
         "ms": 1797919200000,
         "local": "01:00",
-        "temp": 2.7,
+        "temp": 3.1,
         "pop": 0,
         "code": 0
       },
       {
         "ms": 1797922800000,
         "local": "02:00",
-        "temp": 2,
+        "temp": 2.1,
         "pop": 0,
         "code": 0
       },
       {
         "ms": 1797926400000,
         "local": "03:00",
-        "temp": 1.1,
+        "temp": 1.3,
         "pop": 0,
         "code": 0
       },
       {
         "ms": 1797930000000,
         "local": "04:00",
-        "temp": 0.7,
+        "temp": 0.8,
         "pop": 0,
         "code": 0
       },
       {
         "ms": 1797933600000,
         "local": "05:00",
-        "temp": 0.2,
+        "temp": 0.3,
         "pop": 0,
         "code": 0
       },
       {
         "ms": 1797937200000,
         "local": "06:00",
-        "temp": -0.2,
+        "temp": -0.1,
         "pop": 0,
         "code": 0
       },
@@ -18321,28 +18398,28 @@
       {
         "ms": 1797948000000,
         "local": "09:00",
-        "temp": 2.5,
+        "temp": 2.4,
         "pop": 0,
         "code": 0
       },
       {
         "ms": 1797951600000,
         "local": "10:00",
-        "temp": 4.2,
+        "temp": 4.1,
         "pop": 1,
         "code": 0
       },
       {
         "ms": 1797955200000,
         "local": "11:00",
-        "temp": 5.6,
+        "temp": 5.4,
         "pop": 1,
         "code": 0
       },
       {
         "ms": 1797958800000,
         "local": "12:00",
-        "temp": 6.7,
+        "temp": 6.4,
         "pop": 1,
         "code": 0
       }
@@ -18351,14 +18428,14 @@
       {
         "date": "2026-12-22",
         "code": 3,
-        "max": 7.5,
+        "max": 7.4,
         "min": -0.4,
         "pop": 1,
         "rain": 0,
         "sunrise": "07:17",
         "sunset": "16:32",
         "uv": 2.55,
-        "wind": 11.8
+        "wind": 10.8
       },
       {
         "date": "2026-12-23",
@@ -18433,5 +18510,82 @@
         "wind": 16.9
       }
     ]
+  },
+  "tv": {
+    "UCNye-wNBqNL5ZzHSJj3l8Bg": {
+      "name": "Al Jazeera English",
+      "video": "gCNeDWCI0vo",
+      "checkedAt": "2026-12-22T06:48:04.317Z"
+    },
+    "UCknLrEdhRCp1aegoMqRaCZg": {
+      "name": "DW News",
+      "video": "LuKwFajn37U",
+      "checkedAt": "2026-12-22T06:48:04.909Z"
+    },
+    "UCQfwfsi5VrQ8yKZ-UWmAEFg": {
+      "name": "France 24 English",
+      "video": "HvZt-nh9sGg",
+      "checkedAt": "2026-12-22T06:48:05.531Z"
+    },
+    "UCoMdktPbSTixAyNGwb-UYkQ": {
+      "name": "Sky News",
+      "video": "VgqvWj5fx48",
+      "checkedAt": "2026-12-22T06:48:06.343Z"
+    },
+    "UCBi2mrWuNuyYy4gbM6fU18Q": {
+      "name": "ABC News Live",
+      "video": "KQhNZQ_Uag8",
+      "checkedAt": "2026-12-22T06:48:06.993Z"
+    },
+    "UCeY0bbntWzzVIaj2z3QigXg": {
+      "name": "NBC News NOW",
+      "video": "_pHI24HBdMQ",
+      "checkedAt": "2026-12-22T06:48:07.589Z"
+    },
+    "UCIALMKvObZNtJ6AmdCLP7Lg": {
+      "name": "Bloomberg Television",
+      "video": "QB5BNdBFujE",
+      "checkedAt": "2026-12-22T06:48:08.189Z"
+    },
+    "UCSrZ3UV4jOidv8ppoVuvW9Q": {
+      "name": "Euronews English",
+      "video": "pykpO5kQJ98",
+      "checkedAt": "2026-12-22T06:48:08.802Z"
+    },
+    "UC83jt4dlz1Gjl58fzQrrKZg": {
+      "name": "CNA",
+      "video": "-PWMxjBgr0k",
+      "checkedAt": "2026-12-22T06:48:17.189Z"
+    },
+    "UCSPEjw8F2nQDtmUKPFNF7_A": {
+      "name": "NHK WORLD-JAPAN",
+      "video": "IimtbuqYIE8",
+      "checkedAt": "2026-12-22T06:48:17.816Z"
+    },
+    "UC1_E8NeF5QHY2dtdLRBCCLA": {
+      "name": "Africanews",
+      "video": "NQjabLGdP5g",
+      "checkedAt": "2026-12-22T06:48:18.428Z"
+    },
+    "UCLA_DiR1FfKNvjuUpBHmylQ": {
+      "name": "NASA Live",
+      "video": "-7rurBIgjgw",
+      "checkedAt": "2026-12-22T06:48:19.046Z"
+    },
+    "UCat6bC0Wrqq9Bcq7EkH_yQw": {
+      "name": "Iran International",
+      "video": "5JDxjsAVaGk",
+      "checkedAt": "2026-12-22T06:48:19.658Z"
+    },
+    "UCBgTP2LOFVPmq15W-RH-WXA": {
+      "name": "TRT Haber",
+      "video": "wQyRme4Sans",
+      "checkedAt": "2026-12-22T06:48:20.178Z"
+    },
+    "UCttfDeGMwUxPjnlsKagcwKw": {
+      "name": "VOA Farsi",
+      "video": "IZLNGCdqfxg",
+      "checkedAt": "2026-12-22T06:48:20.774Z"
+    }
   }
 }
