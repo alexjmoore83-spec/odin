@@ -55,6 +55,8 @@
     poly: 'https://gamma-api.polymarket.com/markets?active=true&closed=false&limit=8&order=volume24hr&ascending=false',
     euvsdisinfo: 'https://euvsdisinfo.eu/feed/',
     dfrlab: 'https://dfrlab.org/wp-json/wp/v2/posts?per_page=8&_fields=link,date,title,excerpt',
+    chinaobservers: 'https://chinaobservers.eu/wp-json/wp/v2/posts?per_page=8&_fields=link,date,title,excerpt',
+    mapinfluence: 'https://mapinfluence.eu/wp-json/wp/v2/posts?per_page=8&_fields=link,date,title,excerpt',
     eudisinfo: 'https://www.disinfo.eu/wp-json/wp/v2/posts?per_page=8&_fields=link,date,title,excerpt',
     bellingcat: RSS2JSON('https://www.bellingcat.com/feed/'),
     fmiWireGoogle: RSS2JSON(FMI_GOOGLE_NEWS_WIRE_FEED),
@@ -1577,6 +1579,8 @@
       fetchJson(APIS.dfrlab, 12000).then((raw) => parseWpLive(raw, 'DFRLab', 'dfrlab', 8)),
       fetchJson(APIS.eudisinfo, 12000).then((raw) => parseWpLive(raw, 'EU DisinfoLab', 'eudisinfo', 8)),
       fetchJson(APIS.bellingcat, 12000).then((raw) => parseRss2JsonLive(raw, 'Bellingcat', 'bellingcat', 8)),
+      fetchJson(APIS.chinaobservers, 12000).then((raw) => parseWpLive(raw, 'China Observers (CHOICE)', 'chinaobservers', 6)),
+      fetchJson(APIS.mapinfluence, 12000).then((raw) => parseWpLive(raw, 'MapInfluenCE (AMO)', 'mapinfluence', 6)),
     ];
     const settled = await Promise.allSettled(sources);
     const items = settled.flatMap((r) => (r.status === 'fulfilled' && Array.isArray(r.value) ? r.value : []));
@@ -1587,7 +1591,7 @@
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
-    }).sort((a, b) => (toMs(b.publishedAt) || 0) - (toMs(a.publishedAt) || 0)).slice(0, 28);
+    }).sort((a, b) => (toMs(b.publishedAt) || 0) - (toMs(a.publishedAt) || 0)).slice(0, 36);
   }
 
   function parseGoogleNewsWire(payload) {
@@ -3155,7 +3159,7 @@
   }
 
   /* ── FMI: dataset explorer, charts, DISARM reference, research feed ── */
-  const FMI_SOURCE_LABEL = { euvsdisinfo: 'EUvsDisinfo', dfrlab: 'DFRLab', eudisinfo: 'EU DisinfoLab', bellingcat: 'Bellingcat' };
+  const FMI_SOURCE_LABEL = { euvsdisinfo: 'EUvsDisinfo', dfrlab: 'DFRLab', eudisinfo: 'EU DisinfoLab', bellingcat: 'Bellingcat', chinaobservers: 'China Observers (CHOICE)', mapinfluence: 'MapInfluenCE (AMO)' };
   const FMI_WIRE_SOURCE_LABEL = { googlenews: 'Google News', gdelt: 'GDELT' };
   let fmiCache = null;
   let fmiControlsFor = null;
@@ -3633,7 +3637,7 @@
       const label = h.status === 'live' ? `LIVE · ${items.length} ITEMS` : h.status === 'snapshot' ? `SNAPSHOT · ${items.length} ITEMS` : h.status === 'offline' ? 'OFFLINE' : h.status === 'loading' ? 'SYNCING' : 'IDLE';
       badge.className = `badge badge--${tone}`;
       badge.textContent = label;
-      badge.title = h.error ? `Fallback active: ${h.error}` : 'Live research feeds: EUvsDisinfo, DFRLab, EU DisinfoLab and Bellingcat';
+      badge.title = h.error ? `Fallback active: ${h.error}` : 'Live research feeds: EUvsDisinfo, DFRLab, EU DisinfoLab, Bellingcat, China Observers (CHOICE) and MapInfluenCE (AMO)';
     }
     const sources = [];
     const counts = new Map();
@@ -3687,6 +3691,413 @@
       card.appendChild(foot);
       list.appendChild(card);
     });
+  }
+
+  /* ── FMI databases: fmi-db.json merges every database Odin uses (live + curated, all actors). ── */
+  const FMI_DB_PAGE = 12;
+  const fmiDb = {
+    status: 'idle', error: '', data: null, cases: [], srcById: new Map(), controlsFor: null,
+    ui: { query: '', src: '', actor: '', target: '', kind: '', year: '', europe: false, limit: FMI_DB_PAGE },
+  };
+
+  async function ensureFmiDb(force = false) {
+    if (fmiDb.status === 'loading' || (fmiDb.status === 'ready' && !force)) return;
+    fmiDb.status = 'loading';
+    renderFmiDb();
+    try {
+      const res = await fetch('fmi-db.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const fields = Array.isArray(data.fields) ? data.fields : [];
+      const ix = Object.fromEntries(fields.map((k, i) => [k, i]));
+      const arr = (v) => (Array.isArray(v) ? v : v ? [v] : []);
+      fmiDb.srcById = new Map((data.sources || []).map((s) => [s.id, s]));
+      fmiDb.cases = (data.cases || []).map((r) => {
+        const g = (k) => (ix[k] === undefined ? null : r[ix[k]]);
+        const c = {
+          id: g('id') || '', src: g('src') || '', t: g('t') || '', d: g('d') || '', q: g('q') || '', dt: g('dt') ? String(g('dt')) : '',
+          a: g('a') || '', an: g('an') || '', at: g('at') || '', tg: arr(g('tg')), eu: Boolean(g('eu')), k: g('k') || '',
+          ttp: arr(g('ttp')), pl: arr(g('pl')), u: g('u') || '', rt: g('rt') || '', pg: g('pg') ? String(g('pg')) : '',
+          cf: g('cf') || '', sc: g('sc') || '', attr: g('attr') || '', nr: arr(g('nr')), tt: g('tt') || '',
+        };
+        c.year = parseInt(c.dt, 10) || null;
+        const src = fmiDb.srcById.get(c.src);
+        c.hay = `${c.t} ${c.d} ${c.q} ${c.a} ${c.an} ${c.at} ${c.tg.join(' ')} ${c.k} ${c.ttp.join(' ')} ${c.pl.join(' ')} ${c.rt} ${c.attr} ${c.nr.join(' ')} ${c.tt} ${src ? `${src.name} ${src.publisher}` : ''}`.toLowerCase();
+        return c;
+      }).sort((x, y) => ((y.year || 0) - (x.year || 0)) || String(y.dt).localeCompare(String(x.dt)) || x.src.localeCompare(y.src));
+      fmiDb.data = data;
+      fmiDb.status = 'ready';
+      fmiDb.error = '';
+    } catch (err) {
+      fmiDb.status = fmiDb.data ? 'ready' : 'error';
+      fmiDb.error = err && err.message ? err.message : 'unavailable';
+    }
+    renderFmiDb();
+  }
+
+  function fmiDbSourceLabel(id, short = false) {
+    const s = fmiDb.srcById.get(id);
+    if (!s) return id;
+    return short ? (s.short || s.publisher || s.name) : s.name;
+  }
+
+  function fmiDbFiltered() {
+    const ui = fmiDb.ui;
+    const tokens = String(ui.query || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const fromYear = Number(ui.year) || 0;
+    return fmiDb.cases.filter((c) => {
+      if (ui.src && c.src !== ui.src) return false;
+      if (ui.actor === '__none__') { if (c.a) return false; } else if (ui.actor && c.a !== ui.actor) return false;
+      if (ui.target && !c.tg.includes(ui.target)) return false;
+      if (ui.kind && c.k !== ui.kind) return false;
+      if (fromYear && (!c.year || c.year < fromYear)) return false;
+      if (ui.europe && !c.eu) return false;
+      if (tokens.length && !tokens.every((tok) => c.hay.includes(tok))) return false;
+      return true;
+    });
+  }
+
+  function initFmiDbControls() {
+    if (fmiDb.controlsFor === fmiDb.data) return;
+    fmiDb.controlsFor = fmiDb.data;
+    const fill = (id, allLabel, entries) => {
+      const sel = $(id);
+      if (!sel) return;
+      sel.textContent = '';
+      const all = el('option', '', allLabel);
+      all.value = '';
+      sel.appendChild(all);
+      entries.forEach(([value, label]) => {
+        const opt = el('option', '', label);
+        opt.value = value;
+        sel.appendChild(opt);
+      });
+    };
+    const tally = (fn) => {
+      const m = new Map();
+      fmiDb.cases.forEach((c) => [].concat(fn(c)).forEach((k) => { if (k) m.set(k, (m.get(k) || 0) + 1); }));
+      return [...m.entries()].sort((a, b) => b[1] - a[1]);
+    };
+    fill('fmi-db-src', 'All databases', (fmiDb.data.sources || []).filter((s) => s.count && s.id !== 'china_index' && s.kind !== 'reference').map((s) => [s.id, `${s.name} (${fmtNumber(s.count)})`]));
+    fill('fmi-db-actor', 'All actors', [...tally((c) => c.a).map(([k, n]) => [k, `${k} (${fmtNumber(n)})`]), ['__none__', 'No state named']]);
+    fill('fmi-db-target', 'All targets', tally((c) => c.tg).slice(0, 150).map(([k, n]) => [k, `${k} (${fmtNumber(n)})`]));
+    fill('fmi-db-kind', 'All kinds', tally((c) => c.k).map(([k, n]) => [k, `${humanKey(k)} (${fmtNumber(n)})`]));
+    const years = [...new Set(fmiDb.cases.map((c) => c.year).filter((y) => y && y >= 1990 && y <= 2100))].sort((a, b) => b - a);
+    fill('fmi-db-year', 'Any year', years.map((y) => [String(y), `${y} or later`]));
+  }
+
+  function syncFmiDbControls() {
+    const ui = fmiDb.ui;
+    [['fmi-db-src', ui.src], ['fmi-db-actor', ui.actor], ['fmi-db-target', ui.target], ['fmi-db-kind', ui.kind], ['fmi-db-year', ui.year]].forEach(([id, v]) => {
+      const sel = $(id);
+      if (sel && sel.value !== v) sel.value = v;
+    });
+    const eu = $('fmi-db-europe');
+    if (eu) eu.checked = ui.europe;
+    const search = $('fmi-db-search');
+    if (search && document.activeElement !== search && search.value !== ui.query) search.value = ui.query;
+  }
+
+  function fmiDbHasFilter() {
+    const ui = fmiDb.ui;
+    return Boolean(ui.query.trim() || ui.src || ui.actor || ui.target || ui.kind || ui.year || ui.europe);
+  }
+
+  function renderFmiDb() {
+    const list = $('fmi-db-list');
+    if (!list) return;
+    const badge = $('fmi-db-health');
+    const note = $('fmi-db-note');
+    if (fmiDb.status !== 'ready') {
+      if (badge) {
+        badge.className = `badge badge--${fmiDb.status === 'error' ? 'red' : 'muted'}`;
+        badge.textContent = fmiDb.status === 'error' ? 'UNAVAILABLE' : 'LOADING';
+      }
+      if (note) note.textContent = fmiDb.status === 'error' ? `The database index could not be loaded (${fmiDb.error}). It is cached for offline use after the first successful load.` : 'Loading every FMI database Odin uses…';
+      list.textContent = '';
+      list.appendChild(el('div', 'empty-state', fmiDb.status === 'error' ? 'Database index unavailable right now.' : 'Loading the case index…'));
+      return;
+    }
+    const data = fmiDb.data;
+    const sources = data.sources || [];
+    const live = sources.filter((s) => s.mode === 'live');
+    const curated = sources.filter((s) => s.mode !== 'live');
+    if (badge) {
+      const stale = sources.some((s) => s.status === 'stale');
+      badge.className = `badge badge--${stale ? 'amber' : 'green'}`;
+      badge.textContent = `${sources.length} DATABASES · ${fmtNumber(fmiDb.cases.length)} RECORDS`;
+      badge.title = `${live.length} live (refreshed automatically every 2 hours) · ${curated.length} curated from published reports${fmiDb.error ? ` · last refresh failed: ${fmiDb.error}` : ''}`;
+    }
+    if (note) {
+      note.textContent = `One searchable index across ${sources.length} databases and reports: ${live.length} live open datasets refreshed automatically every 2 hours, and ${curated.length} curated sources (official, platform and research reports, every actor) shown as short summaries with a short quote and a link to the original. Attribution is always the publisher's finding, not Odin's. Index last changed ${data.builtAt ? fmtEtShort(data.builtAt) : 'recently'}.`;
+    }
+    initFmiDbControls();
+    syncFmiDbControls();
+    renderFmiDbSources();
+
+    const filtered = fmiDbFiltered();
+    const shown = filtered.slice(0, fmiDb.ui.limit);
+    list.textContent = '';
+    if (!shown.length) {
+      list.appendChild(el('div', 'empty-state', 'No records match these filters. Try clearing a filter.'));
+    } else {
+      const frag = document.createDocumentFragment();
+      shown.forEach((c) => frag.appendChild(buildFmiDbCard(c)));
+      list.appendChild(frag);
+    }
+    const count = $('fmi-db-count');
+    if (count) count.textContent = filtered.length ? `Showing ${shown.length} of ${fmtNumber(filtered.length)} match${filtered.length === 1 ? '' : 'es'} · ${fmtNumber(fmiDb.cases.length)} records` : `No matches · ${fmtNumber(fmiDb.cases.length)} records`;
+    const reset = $('fmi-db-reset');
+    if (reset) reset.hidden = !fmiDbHasFilter();
+    const more = $('fmi-db-more');
+    if (more) {
+      const left = filtered.length - shown.length;
+      more.hidden = left <= 0;
+      if (left > 0) more.textContent = `Load ${Math.min(FMI_DB_PAGE, left)} more (${fmtNumber(left)} remaining)`;
+    }
+    renderFmiDbReference();
+  }
+
+  function renderFmiDbSources() {
+    const box = $('fmi-db-sources');
+    if (!box) return;
+    box.textContent = '';
+    (fmiDb.data.sources || []).forEach((s) => {
+      const isTable = s.id === 'china_index' || s.kind === 'reference';
+      const isLink = s.kind === 'link';
+      const btn = el('button', `fmi-db-src${fmiDb.ui.src === s.id ? ' is-active' : ''}${isTable || isLink ? ' fmi-db-src--ref' : ''}`);
+      btn.type = 'button';
+      btn.dataset.dbSrc = isTable || isLink ? '' : s.id;
+      if (isTable) btn.dataset.dbRef = s.id;
+      if (isLink) btn.dataset.dbLink = s.id;
+      btn.setAttribute('aria-pressed', fmiDb.ui.src === s.id ? 'true' : 'false');
+      const top = el('span', 'fmi-db-src__top');
+      top.append(
+        el('span', `fmi-source-tag ${s.mode === 'live' ? 'fmi-source-tag--tool' : isLink ? 'fmi-source-tag--bellingcat' : 'fmi-source-tag--eudisinfo'}`, s.mode === 'live' ? (s.status === 'stale' ? 'Live · stale' : 'Live') : isLink ? 'Link' : 'Curated'),
+        el('span', 'fmi-db-src__count mono', isLink ? 'open tracker ↗' : isTable ? `${fmtNumber(s.count || 0)} rows` : `${fmtNumber(s.count || 0)}${s.europe ? ` · ${fmtNumber(s.europe)} EU` : ''}`),
+      );
+      btn.append(top, el('span', 'fmi-db-src__name', s.name), el('span', 'fmi-db-src__pub', `${s.publisher || ''}${s.licence ? ` · ${s.licence}` : ''}`));
+      btn.title = `${s.name}${s.note ? ` — ${s.note}` : ''}`;
+      box.appendChild(btn);
+    });
+  }
+
+  function buildFmiDbCard(c) {
+    const card = el('article', 'fmi-inc fmi-db-case');
+    card.dataset.caseId = c.id;
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', `Open in-app details for ${c.t || 'record'}`);
+    const top = el('div', 'fmi-inc__top');
+    top.appendChild(el('span', 'fmi-inc__year mono', c.dt ? String(c.dt).slice(0, 10) : 'n.d.'));
+    top.appendChild(el('span', 'fmi-source-tag', fmiDbSourceLabel(c.src, true)));
+    top.appendChild(el('span', `fmi-badge ${c.a ? 'fmi-badge--actor' : 'fmi-badge--none'}`, c.a || (c.an ? humanKey(c.an) : 'Actor not named')));
+    if (c.tg.length) {
+      top.appendChild(el('span', 'fmi-inc__arrow', '→'));
+      top.appendChild(el('span', 'fmi-badge fmi-badge--target', c.tg.slice(0, 2).join(', ') + (c.tg.length > 2 ? ` +${c.tg.length - 2}` : '')));
+    }
+    if (c.cf) top.appendChild(el('span', `fmi-badge fmi-badge--conf fmi-conf--${String(c.cf).toLowerCase()}`, `${c.cf} confidence`));
+    card.appendChild(top);
+    card.appendChild(el('h3', 'fmi-inc__title', c.t || 'Untitled record'));
+    if (c.d) card.appendChild(el('p', 'fmi-inc__desc', c.d));
+    else if (c.q) card.appendChild(el('p', 'fmi-inc__desc', `“${c.q}”`));
+    const meta = el('div', 'fmi-inc__meta');
+    const srcLine = el('span', 'fmi-inc__source');
+    srcLine.append(el('span', 'fmi-inc__meta-key', c.attr ? 'REPORTED BY ' : 'SOURCE '), document.createTextNode(c.attr || c.rt || fmiDbSourceLabel(c.src)));
+    meta.appendChild(srcLine);
+    const flags = el('span', 'fmi-inc__flags');
+    if (c.k) flags.appendChild(el('span', 'fmi-flag', humanKey(c.k)));
+    if (c.an && c.a) flags.appendChild(el('span', 'fmi-flag', humanKey(c.an)));
+    if (/alleged/i.test(c.attr)) flags.appendChild(el('span', 'fmi-flag', 'Alleged'));
+    if (c.eu) flags.appendChild(el('span', 'fmi-flag fmi-flag--resp', 'Europe'));
+    meta.appendChild(flags);
+    card.appendChild(meta);
+    return card;
+  }
+
+  function detailFmiCase(c) {
+    const src = fmiDb.srcById.get(c.src) || { name: c.src };
+    const model = getFmiModel();
+    const techRows = c.ttp.map((code) => {
+      const meta = model && model.techByCode.get(code);
+      return meta ? `${code} · ${meta.name}` : code;
+    });
+    const policyNote = src.policy === 'open-licence'
+      ? `Openly licensed data (${src.licence || 'see source'}).`
+      : src.policy === 'title+link-only'
+        ? 'Title and link only — read the full item at the publisher.'
+        : 'Summary written for Odin from the published source; the quote is a short verbatim excerpt. Findings belong to the publisher.';
+    const allegation = /isd|authoritarian interference/i.test(`${src.id} ${src.name}`) ? ' Entries from this tracker are allegations as reported, not proven facts.' : '';
+    return {
+      badge: `FMI DATABASE · ${String(src.name || c.src).toUpperCase().slice(0, 48)}`, tone: 'cyan', accent: '#5cecff',
+      title: c.t || 'Untitled record',
+      meta: `${c.a || c.an || 'Actor not named'}${c.tg.length ? ` → ${c.tg.join(', ')}` : ''}${c.dt ? ` · ${c.dt}` : ''}`,
+      desc: c.d || (c.q ? '' : 'No summary is stored for this record. Open the original for full details.'),
+      facts: [
+        ['Database', src.name],
+        ['Publisher', src.publisher || '—'],
+        ['Attributed state', c.a || 'Not named'],
+        ['Actor', c.an ? (c.an.includes('_') ? humanKey(c.an) : c.an) : '—'],
+        ['Actor type', c.at ? humanKey(c.at) : '—'],
+        ['Targets', c.tg.join(', ') || '—'],
+        ['Date', c.dt || '—'],
+        ['Kind', c.k ? humanKey(c.k) : '—'],
+        ['Confidence', c.cf || '—'],
+        ['Scale / scope', c.sc || '—'],
+        ['Platforms', c.pl.join(', ') || '—'],
+        ['Reported by / attribution', c.attr || '—'],
+        ['Report', c.rt || '—'],
+        ['Page', c.pg || '—'],
+        ['Europe relevant', c.eu ? 'Yes' : 'No'],
+        ['Record ID', c.id],
+        ['Licence / terms', src.licence || 'See publisher'],
+      ],
+      sections: [
+        c.q ? { heading: 'Short quote from the source', text: `“${c.q}”` } : null,
+        c.tt ? { heading: 'Methods', text: c.tt } : null,
+        c.nr.length ? { heading: 'Narratives', text: c.nr.join('  ·  ') } : null,
+        techRows.length ? { heading: `DISARM techniques (${techRows.length})`, text: techRows.join('  ·  ') } : null,
+        src.note ? { heading: 'About this database', text: src.note } : null,
+      ].filter(Boolean),
+      note: `${policyNote}${allegation} Attribution reflects the publisher's finding — not real-time detection and not Odin's own conclusion.`,
+      source: `${src.name} · ${src.mode === 'live' ? 'live database' : 'curated from published reports'}`,
+      link: safeHref(c.u, '') || src.url,
+      linkLabel: 'Open original source ↗',
+    };
+  }
+
+  function renderFmiDbReference() {
+    const box = $('fmi-db-ref');
+    if (!box || !fmiDb.data) return;
+    const ref = fmiDb.data.reference || {};
+    box.textContent = '';
+    const euOnly = fmiDb.ui.europe;
+    const block = (id, title, sub, onCsv) => {
+      const det = el('details', 'fmi-db-refblock');
+      det.id = `fmi-ref-${id}`;
+      const sum = el('summary', 'fmi-db-refblock__sum');
+      sum.append(el('span', 'fmi-db-refblock__title', title), el('span', 'fmi-db-refblock__sub mono', sub));
+      det.appendChild(sum);
+      const bar = el('div', 'fmi-result-bar');
+      bar.appendChild(el('span', 'muted-xs', euOnly ? 'Showing Europe only (toggle above)' : 'All countries'));
+      const csv = el('button', 'fmi-csv', 'Export CSV');
+      csv.type = 'button';
+      csv.addEventListener('click', onCsv);
+      bar.appendChild(csv);
+      det.appendChild(bar);
+      box.appendChild(det);
+      return det;
+    };
+
+    const ci = ref.chinaIndex;
+    if (ci && Array.isArray(ci.rows) && ci.rows.length) {
+      const rows = ci.rows.filter((r) => !euOnly || r.eu);
+      const det = block('china-index', 'China Index 2024 · PRC influence by country', `${rows.length} COUNTRIES · DOUBLETHINK LAB · CC BY-SA 4.0`, () => {
+        downloadCsv('odin-china-index-2024.csv', ['rank', 'country', 'region', 'overall_pct', 'raw_score', 'top_domains', ...ci.domains.map((d) => `${d}_pct`), 'europe', 'url'],
+          rows.map((r) => [r.rank, r.country, r.region, r.overall, r.raw, (r.top || []).join('; '), ...ci.domains.map((d) => r.domains[d]), r.eu ? 'yes' : 'no', r.url]));
+      });
+      const wrap = el('div', 'fmi-bars');
+      const max = rows.length ? rows[0].overall : 100;
+      rows.slice(0, 20).forEach((r) => {
+        const rowEl = fmiBarRow(`${r.country} · #${r.rank}`, r.overall, max, { tone: 'magenta' });
+        rowEl.title = `${r.country}: ${r.overall}% overall · strongest domains: ${(r.top || []).join(', ')}`;
+        const val = rowEl.querySelector('.fmi-bar-val');
+        if (val) val.textContent = `${r.overall}%`;
+        wrap.appendChild(rowEl);
+      });
+      det.appendChild(wrap);
+      det.appendChild(el('p', 'fmi-note', 'Share of China Index indicators showing PRC influence (exposure, pressure and alignment). Survey-based expert assessment, not an incident count. Source: Doublethink Lab, china-index.io.'));
+    }
+
+    (ref.tables || []).forEach((tbl) => {
+      if (!tbl || !Array.isArray(tbl.rows) || !tbl.rows.length) return;
+      const cols = tbl.columns || [];
+      const ci2 = cols.indexOf(tbl.countBy || 'country');
+      const euIx = cols.indexOf('europe');
+      const rows = tbl.rows.filter((r) => !euOnly || (euIx >= 0 ? r[euIx] : true));
+      const det = block(tbl.id, tbl.title, `${rows.length} ROWS · ${String(tbl.publisher || '').toUpperCase()}${tbl.licence ? ` · ${String(tbl.licence).toUpperCase()}` : ''}`, () => {
+        downloadCsv(`odin-${tbl.id}.csv`, cols, rows);
+      });
+      if (ci2 >= 0) {
+        const m = new Map();
+        rows.forEach((r) => { const k = r[ci2] || 'Unknown'; m.set(k, (m.get(k) || 0) + 1); });
+        const top = [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 15);
+        const wrap = el('div', 'fmi-bars');
+        top.forEach(([k, n]) => wrap.appendChild(fmiBarRow(k, n, top[0][1], { tone: 'cyan' })));
+        det.appendChild(wrap);
+      }
+      if (tbl.note) det.appendChild(el('p', 'fmi-note', tbl.note));
+    });
+  }
+
+  function csvCell(v) {
+    const s = Array.isArray(v) ? v.join('; ') : v == null ? '' : String(v);
+    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  }
+
+  function downloadCsv(filename, headers, rows) {
+    const text = `\uFEFF${[headers, ...rows].map((r) => r.map(csvCell).join(',')).join('\r\n')}\r\n`;
+    const bridge = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.odinSave;
+    if (bridge) {
+      bridge.postMessage({ filename, text });
+      return;
+    }
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast(`Downloaded ${filename} (${fmtNumber(rows.length)} rows)`);
+  }
+
+  const FMI_DB_CSV_HEADERS = ['id', 'database', 'publisher', 'date', 'title', 'summary', 'quote', 'attributed_state', 'actor', 'actor_type', 'targets',
+    'europe_relevant', 'kind', 'disarm_techniques', 'methods', 'narratives', 'platforms', 'confidence', 'scale_or_scope', 'reported_by_or_attribution', 'report', 'page', 'url', 'licence_or_terms'];
+  function fmiDbCsvRow(c) {
+    const s = fmiDb.srcById.get(c.src) || {};
+    return [c.id, s.name || c.src, s.publisher || '', c.dt, c.t, c.d, c.q, c.a, c.an, c.at, c.tg, c.eu ? 'yes' : 'no', c.k, c.ttp, c.tt, c.nr, c.pl, c.cf, c.sc, c.attr, c.rt, c.pg, c.u, s.licence || ''];
+  }
+
+  function exportFmiDbCsv() {
+    if (fmiDb.status !== 'ready') { toast('The database index is still loading'); return; }
+    const rows = fmiDbFiltered();
+    const stamp = new Date().toISOString().slice(0, 10);
+    downloadCsv(`odin-fmi-databases-${stamp}.csv`, FMI_DB_CSV_HEADERS, rows.map(fmiDbCsvRow));
+  }
+
+  function exportFmiExplorerCsv() {
+    const ui = state.fmiUi;
+    const tokens = String(ui.query || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const stamp = new Date().toISOString().slice(0, 10);
+    if (fmiDb.status === 'ready') {
+      const rows = fmiDb.cases.filter((c) => {
+        if (c.src !== 'deconspirator') return false;
+        if (ui.actor === '__none__') { if (c.a) return false; } else if (ui.actor && c.a !== ui.actor) return false;
+        if (ui.technique && !c.ttp.includes(ui.technique)) return false;
+        if (tokens.length && !tokens.every((tok) => c.hay.includes(tok))) return false;
+        return true;
+      });
+      downloadCsv(`odin-fmi-incidents-${stamp}.csv`, FMI_DB_CSV_HEADERS, rows.map(fmiDbCsvRow));
+      return;
+    }
+    const model = getFmiModel();
+    if (!model) { toast('FMI dataset unavailable'); return; }
+    const rows = model.incidents.filter((inc) => {
+      if (ui.actor === '__none__') { if (inc.a) return false; } else if (ui.actor && inc.a !== ui.actor) return false;
+      if (ui.technique && !inc.ttp.includes(ui.technique)) return false;
+      if (tokens.length && !tokens.every((tok) => inc.hay.includes(tok))) return false;
+      return true;
+    });
+    downloadCsv(`odin-fmi-incidents-recent-${stamp}.csv`,
+      ['id', 'title', 'description', 'incident_year', 'published_year', 'attributed_state', 'actor_type', 'actor_category', 'target', 'target_type', 'reported_by', 'confidence', 'scope', 'disarm_techniques', 'corroborated', 'official_response', 'data_type', 'source_document'],
+      rows.map((i) => [i.id, i.t, i.d, i.y, i.p, i.a, i.at, i.an, i.c, i.it, i.si, i.cf, i.sc, i.ttp, i.corr ? 'yes' : 'no', i.resp ? 'yes' : 'no', i.dt, i.doc]));
+  }
+
+  function resetFmiDbFilters() {
+    Object.assign(fmiDb.ui, { query: '', src: '', actor: '', target: '', kind: '', year: '', europe: false, limit: FMI_DB_PAGE });
+    renderFmiDb();
   }
 
   function buildWireItems() {
@@ -4351,6 +4762,7 @@
       sec.classList.toggle('is-active', active);
     });
     window.scrollTo(0, 0);
+    if (next === 'fmi') ensureFmiDb();
   }
 
   function renderAll() {
@@ -4426,6 +4838,60 @@
         openIncidentCard(card);
       });
     }
+
+    // FMI databases: unified case index, filters, CSV export and source cards.
+    const dbList = $('fmi-db-list');
+    if (dbList) {
+      const openCase = (card) => {
+        const c = card && fmiDb.cases.find((x) => x.id === card.dataset.caseId);
+        if (c) openReader(detailFmiCase(c));
+      };
+      dbList.addEventListener('click', (e) => openCase(e.target.closest('.fmi-db-case')));
+      dbList.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const card = e.target.closest('.fmi-db-case');
+        if (!card) return;
+        e.preventDefault();
+        openCase(card);
+      });
+      const dbSet = (key, value) => {
+        fmiDb.ui[key] = value;
+        fmiDb.ui.limit = FMI_DB_PAGE;
+        renderFmiDb();
+      };
+      $('fmi-db-search').addEventListener('input', (e) => dbSet('query', e.target.value || ''));
+      [['fmi-db-src', 'src'], ['fmi-db-actor', 'actor'], ['fmi-db-target', 'target'], ['fmi-db-kind', 'kind'], ['fmi-db-year', 'year']].forEach(([id, key]) => {
+        $(id).addEventListener('change', (e) => dbSet(key, e.target.value || ''));
+      });
+      $('fmi-db-europe').addEventListener('change', (e) => dbSet('europe', e.target.checked));
+      $('fmi-db-more').addEventListener('click', () => { fmiDb.ui.limit += FMI_DB_PAGE; renderFmiDb(); });
+      $('fmi-db-reset').addEventListener('click', resetFmiDbFilters);
+      $('fmi-db-csv').addEventListener('click', exportFmiDbCsv);
+      $('fmi-db-sources').addEventListener('click', (e) => {
+        const btn = e.target.closest('.fmi-db-src');
+        if (!btn) return;
+        if (btn.dataset.dbLink) {
+          const src = fmiDb.srcById.get(btn.dataset.dbLink);
+          if (src) {
+            openReader({
+              badge: 'FMI DATABASE · EXTERNAL', tone: 'cyan', accent: '#5cecff', title: src.name, meta: `${src.publisher || ''} · ${hostOf(src.url)}`,
+              desc: src.note, facts: [['Publisher', src.publisher || '—'], ['Licence / terms', src.licence || '—'], ['In Odin', 'Link only — entries are not mirrored']],
+              note: 'Odin links to this database rather than copying it. The external site opens only if you press “Open original”.',
+              link: src.url, linkLabel: 'Open the tracker ↗',
+            });
+          }
+          return;
+        }
+        if (btn.dataset.dbRef) {
+          const det = $(btn.dataset.dbRef === 'china_index' ? 'fmi-ref-china-index' : `fmi-ref-${btn.dataset.dbRef}`);
+          if (det) { det.open = true; det.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' }); }
+          return;
+        }
+        dbSet('src', fmiDb.ui.src === btn.dataset.dbSrc ? '' : btn.dataset.dbSrc);
+      });
+    }
+    const explorerCsv = $('fmi-csv-btn');
+    if (explorerCsv) explorerCsv.addEventListener('click', exportFmiExplorerCsv);
 
     document.addEventListener('click', (e) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

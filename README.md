@@ -181,6 +181,15 @@ Every clickable card and link opens inside Odin rather than spawning a browser t
 - Tactics, technique names and descriptions: [DISARM Foundation DISARMframeworks](https://github.com/DISARMFoundation/DISARMframeworks), licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - The snapshot builder joins the 77 DISARM technique codes used in the dataset to the public 16-tactic / 391-technique index; if GitHub is unreachable it falls back to the DISARM map bundled in the DE-CONSPIRATOR portal.
 
+### FMI databases & case index (all actors, live + curated)
+
+**FMI → FMI databases & case index** searches one merged index (`fmi-db.json`, ~7,600 records from 27 sources) with filters for database, actor, target, kind, year and Europe/EU/NATO, opens every record in the in-app reader and exports any filtered view to **CSV** (the incident explorer has an Export CSV button too).
+
+- **Live (rebuilt every 2 hours by `scripts/update-fmi-db.mjs`; the file is only rewritten when content changes):** DE-CONSPIRATOR (all 3,029 incidents, CC BY 4.0), DISARM Foundation incident list (CC BY-SA 4.0), China Index 2024 by Doublethink Lab (CC BY-SA 4.0). China Observers (CHOICE) and MapInfluenCE (AMO) were added to the live research feed.
+- **Curated (`data/fmi-curated.json`, refreshed with `scripts/import-fmi-curated.mjs`):** EEAS FIMI threat reports, Meta adversarial threat reports, OpenAI, Microsoft MTAC, Google TAG / Mandiant, Graphika, Citizen Lab, ASPI, IRSEM, Recorded Future, DFRLab, EU DisinfoLab, CheckFirst, VIGINUM, Alliance for Securing Democracy tracker, Princeton ESOC influence-efforts data, Alliance4Europe, AMO, CEPA, Safeguard Defenders, and EUvsDisinfo (titles + links only). Reference tables: Confucius Institutes (Wikipedia, CC BY-SA 4.0) and alleged PRC overseas police stations (Safeguard Defenders).
+- **Copyright policy:** report-derived records are short own-words summaries (≤ ~60 words) with at most one short verbatim quote (≤ ~40 words) and a link to the original; findings and attribution belong to the publisher. ISD's Authoritarian Interference Tracker is shown as a link only (its terms restrict re-publishing substantial copies).
+- **Not detection:** every record is a publicly reported attribution or allegation, not Odin's own conclusion.
+
 ### Realtime FMI wire (free, keyless)
 
 The **FMI → Influence & disinformation wire** adds current coverage beyond the static research watch:
@@ -295,4 +304,4 @@ It loads `https://alexjmoore83-spec.github.io/odin/`, and if that is unreachable
 
 ## Credits
 
-Odin — Global Watch · **Alex @ 2026™**. Data belongs to its publishers and is shown with attribution: USGS, NASA EONET, GDACS, WHO, NOAA SWPC, NWS, Open-Meteo (CC BY 4.0), The Space Devs, Spaceflight News API, CoinGecko, Alternative.me, Frankfurter/ECB, Polymarket, BBC, Google News, NYT, DW, ABC News, Fox News, Al Jazeera, France 24, Sky News, CBS News, GDELT, EUvsDisinfo, DFRLab, EU DisinfoLab, Bellingcat, DE-CONSPIRATOR (CC BY 4.0), DISARM Foundation (CC BY-SA 4.0), OSoMe, IODA (Georgia Tech), NIST NVD, CISA, Wikimedia/Wikipedia (CC BY-SA 4.0) and Hacker News. Odin is independent and not endorsed by any of them.
+Odin — Global Watch · **Alex @ 2026™**. Data belongs to its publishers and is shown with attribution: USGS, NASA EONET, GDACS, WHO, NOAA SWPC, NWS, Open-Meteo (CC BY 4.0), The Space Devs, Spaceflight News API, CoinGecko, Alternative.me, Frankfurter/ECB, Polymarket, BBC, Google News, NYT, DW, ABC News, Fox News, Al Jazeera, France 24, Sky News, CBS News, GDELT, EUvsDisinfo, DFRLab, EU DisinfoLab, Bellingcat, DE-CONSPIRATOR (CC BY 4.0), DISARM Foundation (CC BY-SA 4.0), Doublethink Lab China Index (CC BY-SA 4.0), China Observers (CHOICE), MapInfluenCE (AMO), and the FMI report publishers listed in the FMI databases section, OSoMe, IODA (Georgia Tech), NIST NVD, CISA, Wikimedia/Wikipedia (CC BY-SA 4.0) and Hacker News. Odin is independent and not endorsed by any of them.

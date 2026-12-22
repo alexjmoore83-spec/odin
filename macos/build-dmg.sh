@@ -12,7 +12,7 @@ swiftc -O -target arm64-apple-macos12.0 -framework Cocoa -framework WebKit \
   "$ROOT/macos/main.swift" -o "$APP/Contents/MacOS/Odin"
 
 # Bundled offline copy of the web app (used only when there is no internet).
-for f in index.html styles.css app.js world-map.js data.js config.js manifest.json snapshot.json icon.svg icon-192.png icon-512.png apple-touch-icon.png; do
+for f in index.html styles.css app.js world-map.js data.js config.js manifest.json snapshot.json fmi-db.json icon.svg icon-192.png icon-512.png apple-touch-icon.png; do
   cp "$ROOT/$f" "$APP/Contents/Resources/web/"
 done
 cp -R "$ROOT/assets" "$APP/Contents/Resources/web/"

@@ -52,6 +52,8 @@ const FMI = {
   portal: 'https://fimi-event-dataset.deconspirator.eu/',
   euvsdisinfo: 'https://euvsdisinfo.eu/feed/',
   dfrlab: 'https://dfrlab.org/wp-json/wp/v2/posts?per_page=8&_fields=link,date,title,excerpt',
+  chinaobservers: 'https://chinaobservers.eu/wp-json/wp/v2/posts?per_page=8&_fields=link,date,title,excerpt',
+  mapinfluence: 'https://mapinfluence.eu/wp-json/wp/v2/posts?per_page=8&_fields=link,date,title,excerpt',
   eudisinfo: 'https://www.disinfo.eu/wp-json/wp/v2/posts?per_page=8&_fields=link,date,title,excerpt',
   bellingcat: 'https://www.bellingcat.com/feed/',
   disarmTactics: 'https://raw.githubusercontent.com/DISARMFoundation/DISARMframeworks/main/generated_pages/tactics_index.md',
@@ -706,6 +708,8 @@ const results = await Promise.allSettled([
     fetchJson(FMI.dfrlab, 20000, 1),
     fetchJson(FMI.eudisinfo, 20000, 1),
     fetchText(FMI.bellingcat, 20000, 1),
+    fetchJson(FMI.chinaobservers, 20000, 1),
+    fetchJson(FMI.mapinfluence, 20000, 1),
   ]),
   // real-time FMI wire
   fetchText(FMI.googleNews, 25000, 1),
@@ -804,7 +808,7 @@ if (rFmiPortal.status === 'fulfilled') {
 }
 
 if (rFmiFeeds.status === 'fulfilled') {
-  const [eu, dfr, eud, bell] = rFmiFeeds.value;
+  const [eu, dfr, eud, bell, cho, mapi] = rFmiFeeds.value;
   const items = [];
   const status = {};
   if (eu.status === 'fulfilled') { const a = parseRssItems(eu.value, 'EUvsDisinfo', 'euvsdisinfo', 8); items.push(...a); status.euvsdisinfo = a.length; }
@@ -815,6 +819,10 @@ if (rFmiFeeds.status === 'fulfilled') {
   else status.eudisinfo = 0;
   if (bell.status === 'fulfilled') { const a = parseRssItems(bell.value, 'Bellingcat', 'bellingcat', 8); items.push(...a); status.bellingcat = a.length; }
   else status.bellingcat = 0;
+  if (cho.status === 'fulfilled') { const a = normalizeWpItems(cho.value, 'China Observers (CHOICE)', 'chinaobservers', 6); items.push(...a); status.chinaobservers = a.length; }
+  else status.chinaobservers = 0;
+  if (mapi.status === 'fulfilled') { const a = normalizeWpItems(mapi.value, 'MapInfluenCE (AMO)', 'mapinfluence', 6); items.push(...a); status.mapinfluence = a.length; }
+  else status.mapinfluence = 0;
   if (items.length) {
     const seen = new Set();
     const dedup = items.filter((it) => {
@@ -823,12 +831,14 @@ if (rFmiFeeds.status === 'fulfilled') {
       seen.add(key);
       return true;
     }).sort((a, b) => (toMs(b.publishedAt) || 0) - (toMs(a.publishedAt) || 0));
-    fmi.news = dedup.slice(0, 28);
+    fmi.news = dedup.slice(0, 36);
     fmi.newsSources = [
       { key: 'euvsdisinfo', label: 'EUvsDisinfo', count: status.euvsdisinfo },
       { key: 'dfrlab', label: 'DFRLab', count: status.dfrlab },
       { key: 'eudisinfo', label: 'EU DisinfoLab', count: status.eudisinfo },
       { key: 'bellingcat', label: 'Bellingcat', count: status.bellingcat },
+      { key: 'chinaobservers', label: 'China Observers (CHOICE)', count: status.chinaobservers },
+      { key: 'mapinfluence', label: 'MapInfluenCE (AMO)', count: status.mapinfluence },
     ];
     console.log(`  ✓ FMI news (${fmi.news.length} items: EUvsDisinfo ${status.euvsdisinfo}, DFRLab ${status.dfrlab}, EU DisinfoLab ${status.eudisinfo}, Bellingcat ${status.bellingcat})`);
   } else {

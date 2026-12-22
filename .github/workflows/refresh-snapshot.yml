@@ -23,11 +23,13 @@ jobs:
           node-version: '20'
       - name: Rebuild snapshot.json from the free live feeds
         run: node scripts/update-snapshot.mjs
+      - name: Rebuild fmi-db.json (all FMI databases; only rewritten when content changes)
+        run: node scripts/update-fmi-db.mjs || echo "fmi-db refresh failed — keeping previous file"
       - name: Commit if changed
         run: |
-          if git diff --quiet -- snapshot.json; then echo "No changes"; exit 0; fi
+          if git diff --quiet -- snapshot.json fmi-db.json; then echo "No changes"; exit 0; fi
           git config user.name "odin-snapshot-bot"
           git config user.email "odin-snapshot-bot@users.noreply.github.com"
-          git add snapshot.json
+          git add snapshot.json fmi-db.json
           git commit -m "Refresh offline snapshot"
           git push

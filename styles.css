@@ -1247,6 +1247,8 @@ body.reader-open { overflow: hidden; }
 .fmi-source-tag--dfrlab { color: var(--cyan); border-color: rgba(92, 236, 255, 0.26); background: rgba(92, 236, 255, 0.08); }
 .fmi-source-tag--eudisinfo { color: var(--violet); border-color: rgba(157, 125, 255, 0.28); background: rgba(157, 125, 255, 0.1); }
 .fmi-source-tag--bellingcat { color: var(--amber); border-color: rgba(255, 200, 87, 0.26); background: rgba(255, 200, 87, 0.08); }
+.fmi-source-tag--chinaobservers { color: var(--red, #ff6b6b); border-color: rgba(255, 107, 107, 0.28); background: rgba(255, 107, 107, 0.08); }
+.fmi-source-tag--mapinfluence { color: var(--green); border-color: rgba(110, 242, 180, 0.28); background: rgba(110, 242, 180, 0.08); }
 .fmi-news-card__date { flex-shrink: 0; font-size: 8.5px; color: var(--dim); white-space: nowrap; }
 .fmi-news-card__title { margin: 0 0 5px; font-size: 13px; font-weight: 600; line-height: 1.36; letter-spacing: -0.01em; overflow-wrap: anywhere; }
 .fmi-news-card__summary { margin: 0; font-size: 11px; line-height: 1.5; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -1346,4 +1348,46 @@ body.reader-open { overflow: hidden; }
   .fmi-banner { flex-direction: column; gap: 6px; }
   .fmi-news-card__date { display: none; }
   .fmi-tactic__count { display: none; }
+}
+
+/* ── FMI databases & case index ── */
+.fmi-result-actions { display: inline-flex; align-items: center; gap: 12px; }
+.fmi-csv {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 8px; border: 1px solid rgba(92, 236, 255, 0.32);
+  background: rgba(92, 236, 255, 0.08); color: var(--cyan); font-family: var(--font-mono); font-size: 9.5px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; cursor: pointer; transition: background 0.16s ease, border-color 0.16s ease;
+}
+.fmi-csv::before { content: '↓'; font-size: 11px; }
+.fmi-csv:hover, .fmi-csv:focus-visible { background: rgba(92, 236, 255, 0.16); border-color: rgba(92, 236, 255, 0.55); }
+.fmi-db-sources { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin: 4px 0 14px; }
+.fmi-db-src {
+  display: flex; flex-direction: column; gap: 5px; padding: 10px 11px; border-radius: 13px; border: 1px solid var(--border);
+  background: rgba(125, 160, 255, 0.03); text-align: left; color: var(--text); cursor: pointer; transition: border-color 0.16s ease, background 0.16s ease;
+}
+.fmi-db-src:hover, .fmi-db-src:focus-visible { border-color: rgba(92, 236, 255, 0.45); background: rgba(92, 236, 255, 0.05); }
+.fmi-db-src.is-active { border-color: var(--cyan); background: rgba(92, 236, 255, 0.1); box-shadow: 0 0 0 1px rgba(92, 236, 255, 0.25) inset; }
+.fmi-db-src--ref { border-style: dashed; }
+.fmi-db-src__top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.fmi-db-src__count { font-size: 9.5px; color: var(--muted); }
+.fmi-db-src__name { font-size: 12px; font-weight: 600; line-height: 1.3; }
+.fmi-db-src__pub { font-size: 10px; color: var(--dim); line-height: 1.35; }
+.fmi-db-filters { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px 10px; margin: 10px 0 12px; align-items: end; }
+.fmi-db-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.fmi-db-field .fmi-select { flex: none; width: 100%; }
+.fmi-db-check { display: inline-flex; align-items: center; gap: 7px; height: 38px; font-size: 11.5px; color: var(--muted); cursor: pointer; }
+.fmi-db-check input { accent-color: var(--cyan); width: 15px; height: 15px; }
+.fmi-db-case .fmi-source-tag { max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+.fmi-db-ref { display: flex; flex-direction: column; gap: 9px; margin-top: 18px; }
+.fmi-db-refblock { border: 1px solid var(--border); border-radius: 14px; background: rgba(125, 160, 255, 0.03); padding: 0 13px; }
+.fmi-db-refblock[open] { padding-bottom: 12px; }
+.fmi-db-refblock__sum { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; cursor: pointer; list-style: none; }
+.fmi-db-refblock__sum::-webkit-details-marker { display: none; }
+.fmi-db-refblock__title { font-size: 12.5px; font-weight: 600; }
+.fmi-db-refblock__title::before { content: '▸ '; color: var(--cyan); }
+.fmi-db-refblock[open] .fmi-db-refblock__title::before { content: '▾ '; }
+.fmi-db-refblock__sub { font-size: 9px; color: var(--dim); text-align: right; }
+@media (max-width: 480px) {
+  .fmi-db-sources { grid-template-columns: minmax(0, 1fr); }
+  .fmi-db-refblock__sub { display: none; }
+  .fmi-result-bar { flex-wrap: wrap; }
 }

@@ -595,7 +595,10 @@
             </div>
             <div class="fmi-result-bar">
               <span id="fmi-result-count" class="muted-xs mono">—</span>
-              <button id="fmi-reset-btn" class="fmi-reset" type="button" hidden>Reset filters</button>
+              <span class="fmi-result-actions">
+                <button id="fmi-reset-btn" class="fmi-reset" type="button" hidden>Reset filters</button>
+                <button id="fmi-csv-btn" class="fmi-csv" type="button" title="Download the incidents matching these filters as CSV (full DE-CONSPIRATOR release when the database index is loaded)">Export CSV</button>
+              </span>
             </div>
             <div id="fmi-incident-list" class="fmi-incident-list">
               <div class="empty-state">Loading attributed incidents…</div>
@@ -638,6 +641,46 @@
           </div>
         </div>
 
+        <section class="section-block panel fmi-db" id="fmi-db" aria-label="FMI databases and case index">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow eyebrow--cyan">ALL DATABASES · LIVE + CURATED · ALL ACTORS</div>
+              <h2 class="section-title">FMI databases &amp; case index</h2>
+            </div>
+            <span id="fmi-db-health" class="badge badge--muted">LOADING</span>
+          </div>
+          <p class="fmi-note" id="fmi-db-note">Loading every FMI database Odin uses…</p>
+          <div id="fmi-db-sources" class="fmi-db-sources" role="group" aria-label="Filter the case index by database"></div>
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+            </svg>
+            <input id="fmi-db-search" type="search" placeholder="Search all databases: operation, actor, country, technique, platform…" autocomplete="off" aria-label="Search all FMI databases" />
+          </div>
+          <div class="fmi-db-filters">
+            <label class="fmi-db-field"><span class="fmi-select-label">Database</span><select id="fmi-db-src" class="fmi-select"><option value="">All databases</option></select></label>
+            <label class="fmi-db-field"><span class="fmi-select-label">Actor</span><select id="fmi-db-actor" class="fmi-select"><option value="">All actors</option></select></label>
+            <label class="fmi-db-field"><span class="fmi-select-label">Target</span><select id="fmi-db-target" class="fmi-select"><option value="">All targets</option></select></label>
+            <label class="fmi-db-field"><span class="fmi-select-label">Kind</span><select id="fmi-db-kind" class="fmi-select"><option value="">All kinds</option></select></label>
+            <label class="fmi-db-field"><span class="fmi-select-label">From year</span><select id="fmi-db-year" class="fmi-select"><option value="">Any year</option></select></label>
+            <label class="fmi-db-check"><input id="fmi-db-europe" type="checkbox" /> <span>Europe / EU / NATO only</span></label>
+          </div>
+          <div class="fmi-result-bar">
+            <span id="fmi-db-count" class="muted-xs mono">—</span>
+            <span class="fmi-result-actions">
+              <button id="fmi-db-reset" class="fmi-reset" type="button" hidden>Reset filters</button>
+              <button id="fmi-db-csv" class="fmi-csv" type="button" title="Download every case matching these filters as CSV">Export CSV</button>
+            </span>
+          </div>
+          <div id="fmi-db-list" class="fmi-incident-list">
+            <div class="empty-state">Loading the case index…</div>
+          </div>
+          <div class="fmi-more-wrap">
+            <button id="fmi-db-more" class="btn btn--ghost" type="button" hidden>Load more cases</button>
+          </div>
+          <div id="fmi-db-ref" class="fmi-db-ref"></div>
+        </section>
+
         <section class="section-block panel fmi-watch">
           <div class="section-head">
             <div>
@@ -646,7 +689,7 @@
             </div>
             <span id="fmi-news-health" class="badge badge--muted">SYNC</span>
           </div>
-          <p class="fmi-note">Latest articles and case updates from EUvsDisinfo, DFRLab, EU DisinfoLab and Bellingcat via their public RSS / WordPress feeds. Headlines link to the original publishers.</p>
+          <p class="fmi-note">Latest articles and case updates from EUvsDisinfo, DFRLab, EU DisinfoLab, Bellingcat, China Observers in Central and Eastern Europe (CHOICE) and MapInfluenCE (AMO) via their public RSS / WordPress feeds. Headlines link to the original publishers.</p>
           <div class="chip-row" id="fmi-news-filters" role="group" aria-label="Filter research feed by publisher"></div>
           <div id="fmi-news-list" class="fmi-news-list">
             <div class="empty-state">Loading research feeds…</div>
