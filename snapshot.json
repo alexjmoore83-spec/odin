@@ -1,6 +1,17 @@
 {
-  "generatedAt": "2026-12-22T06:14:29.735Z",
+  "generatedAt": "2026-12-22T06:23:58.258Z",
   "quakes": [
+    {
+      "id": "us7000u7uc",
+      "mag": 4.9,
+      "place": "41 km WSW of Carahue, Chile",
+      "time": 1797918170246,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7uc",
+      "lat": -38.9123,
+      "lon": -73.5616,
+      "depth": 34.867,
+      "tsunami": false
+    },
     {
       "id": "us7000u7u1",
       "mag": 4.7,
@@ -373,17 +384,6 @@
       "lat": 36.2748,
       "lon": 70.8368,
       "depth": 103.507,
-      "tsunami": false
-    },
-    {
-      "id": "aka2026zeigur",
-      "mag": 2.5,
-      "place": "58 km NW of Eureka Roadhouse, Alaska",
-      "time": 1797833731825,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zeigur",
-      "lat": 62.338,
-      "lon": -147.885,
-      "depth": 1,
       "tsunami": false
     }
   ],
@@ -1803,6 +1803,22 @@
       "source": "GDO"
     },
     {
+      "id": "EQ15838021753842",
+      "type": "EQ",
+      "typeLabel": "Earthquake",
+      "name": "Earthquake in Chile",
+      "country": "Chile",
+      "alertLevel": "Green",
+      "alertScore": 1,
+      "lat": -38.9123,
+      "lon": -73.5616,
+      "fromDate": "2026-12-22T05:42:50",
+      "toDate": "2026-12-22T05:42:50",
+      "description": "Green M 4.9 Earthquake in Chile at: 22 Dec 2026 05:42:50.",
+      "url": "https://www.gdacs.org/report.aspx?eventid=1583802&episodeid=1753842&eventtype=EQ",
+      "source": "NEIC"
+    },
+    {
       "id": "EQ15837931753829",
       "type": "EQ",
       "typeLabel": "Earthquake",
@@ -2683,22 +2699,6 @@
       "source": "GWIS"
     },
     {
-      "id": "WF10346199",
-      "type": "WF",
-      "typeLabel": "Wildfire",
-      "name": "Forest fires in Central African Republic",
-      "country": "Central African Republic",
-      "alertLevel": "Green",
-      "alertScore": 1,
-      "lat": 8.4717,
-      "lon": 19.4475,
-      "fromDate": "2026-12-13T00:00:00",
-      "toDate": "2026-12-21T00:00:00",
-      "description": "Green Forest fires in Central African Republic from: 13 Dec 2026 to: 21 Dec 2026.",
-      "url": "https://www.gdacs.org/report.aspx?eventid=1034619&episodeid=9&eventtype=WF",
-      "source": "GWIS"
-    },
-    {
       "id": "WF103446623",
       "type": "WF",
       "typeLabel": "Wildfire",
@@ -3486,16 +3486,16 @@
     }
   ],
   "iss": {
-    "lat": -27.734460780834,
-    "lon": 109.39951952587,
-    "alt": 422.70138973645,
-    "vel": 27572.263714853,
+    "lat": -48.910449568169,
+    "lon": 147.02928907036,
+    "alt": 434.17796696713,
+    "vel": 27542.321762666,
     "vis": "daylight"
   },
   "spaceWeather": {
     "current": {
       "dateStamp": "2026-12-22",
-      "timeStamp": "06:12:00",
+      "timeStamp": "06:21:00",
       "R": {
         "scale": "0",
         "text": "none"
@@ -3570,7 +3570,7 @@
     ],
     "kp": {
       "value": 0,
-      "timeTag": "2026-12-22T06:10:00"
+      "timeTag": "2026-12-22T06:18:00"
     },
     "alerts": [
       {
@@ -3604,11 +3604,12 @@
         "issuedAt": "2026-12-12 02:25:36.583"
       }
     ],
-    "updatedAt": "2026-12-22T06:14:29.738Z"
+    "updatedAt": "2026-12-22T06:23:58.264Z"
   },
   "launches": [
     {
       "id": "22e117bf-041c-49d5-9d09-7b180036e143",
+      "slug": "ariane-62-metop-sg-b1",
       "name": "Ariane 62 | Metop-SG B1",
       "net": "2026-12-23T00:36:00Z",
       "status": "Go",
@@ -3622,12 +3623,12 @@
       "missionDesc": "Second of EUMETSAT's second generation of Metop weather satellites.",
       "orbit": "SSO",
       "url": "https://spacelaunchnow.app/launch/ariane-62-metop-sg-b1/",
-      "webcastLive": false,
-      "slug": "ariane-62-metop-sg-b1",
-      "goUrl": "https://go4liftoff.com/launches?search=Ariane%2062%20%7C%20Metop-SG%20B1"
+      "goUrl": "https://go4liftoff.com/launches?search=Ariane%2062%20%7C%20Metop-SG%20B1",
+      "webcastLive": false
     },
     {
       "id": "599ba2df-7483-4b2f-a083-2b5ddc06e069",
+      "slug": "electron-loxd-loaded-loxsat-1",
       "name": "Electron | LOX'd & Loaded (LOXSAT 1)",
       "net": "2026-12-23T01:45:00Z",
       "status": "Go",
@@ -3641,12 +3642,12 @@
       "missionDesc": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9 months, demonstrating capabilities of in-space cryogenic storage and transferal. Eta Space plans to use technology developed for this mission to develop a truly commercial depot intende",
       "orbit": "LEO",
       "url": "https://spacelaunchnow.app/launch/electron-loxd-loaded-loxsat-1/",
-      "webcastLive": false,
-      "slug": "electron-loxd-loaded-loxsat-1",
-      "goUrl": "https://go4liftoff.com/launches?search=Electron%20%7C%20LOX'd%20%26%20Loaded%20(LOXSAT%201)"
+      "goUrl": "https://go4liftoff.com/launches?search=Electron%20%7C%20LOX'd%20%26%20Loaded%20(LOXSAT%201)",
+      "webcastLive": false
     },
     {
       "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
+      "slug": "falcon-9-block-5-starlink-group-15-21",
       "name": "Falcon 9 Block 5 | Starlink Group 15-21",
       "net": "2026-12-23T20:02:00Z",
       "status": "Go",
@@ -3660,12 +3661,12 @@
       "missionDesc": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
       "orbit": "LEO",
       "url": "https://spacelaunchnow.app/launch/falcon-9-block-5-starlink-group-15-21/",
-      "webcastLive": false,
-      "slug": "falcon-9-block-5-starlink-group-15-21",
-      "goUrl": "https://go4liftoff.com/launches?search=Falcon%209%20Block%205%20%7C%20Starlink%20Group%2015-21"
+      "goUrl": "https://go4liftoff.com/launches?search=Falcon%209%20Block%205%20%7C%20Starlink%20Group%2015-21",
+      "webcastLive": false
     },
     {
       "id": "113d7d42-1e9d-4431-87a7-ccdf61580f4e",
+      "slug": "long-march-2c-unknown-payload",
       "name": "Long March 2C | Unknown Payload",
       "net": "2026-12-24T14:25:00Z",
       "status": "Go",
@@ -3679,12 +3680,12 @@
       "missionDesc": "Details TBD.",
       "orbit": "N/A",
       "url": "https://spacelaunchnow.app/launch/long-march-2c-unknown-payload/",
-      "webcastLive": false,
-      "slug": "long-march-2c-unknown-payload",
-      "goUrl": "https://go4liftoff.com/launches?search=Long%20March%202C%20%7C%20Unknown%20Payload"
+      "goUrl": "https://go4liftoff.com/launches?search=Long%20March%202C%20%7C%20Unknown%20Payload",
+      "webcastLive": false
     },
     {
       "id": "5aa3575e-f3ff-48ec-969f-e7e4c669f866",
+      "slug": "electron-blacksky-gen-3-7",
       "name": "Electron | BlackSky Gen-3 7",
       "net": "2026-12-26T05:15:00Z",
       "status": "TBC",
@@ -3698,12 +3699,12 @@
       "missionDesc": "Note: Payload and customer identities uncertain and is per launch drop zones locations, TBC.\r\n\r\n\r\n7th of the BlackSky Gen-3 high resolution Earth-imaging satellites.",
       "orbit": "LEO",
       "url": "https://spacelaunchnow.app/launch/electron-blacksky-gen-3-7/",
-      "webcastLive": false,
-      "slug": "electron-blacksky-gen-3-7",
-      "goUrl": "https://go4liftoff.com/launches?search=Electron%20%7C%20BlackSky%20Gen-3%207"
+      "goUrl": "https://go4liftoff.com/launches?search=Electron%20%7C%20BlackSky%20Gen-3%207",
+      "webcastLive": false
     },
     {
       "id": "912a8aee-8fc2-47b4-81a5-040fa0e0a36f",
+      "slug": "vega-c-iride-1",
       "name": "Vega-C | IRIDE 1",
       "net": "2026-12-26T09:44:25Z",
       "status": "TBC",
@@ -3717,9 +3718,8 @@
       "missionDesc": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard.",
       "orbit": "LEO",
       "url": "https://spacelaunchnow.app/launch/vega-c-iride-1/",
-      "webcastLive": false,
-      "slug": "vega-c-iride-1",
-      "goUrl": "https://go4liftoff.com/launches?search=Vega-C%20%7C%20IRIDE%201"
+      "goUrl": "https://go4liftoff.com/launches?search=Vega-C%20%7C%20IRIDE%201",
+      "webcastLive": false
     }
   ],
   "fng": {
@@ -3771,24 +3771,24 @@
   },
   "crypto": {
     "bitcoin": {
-      "usd": 44750,
-      "usd_24h_change": -2.038175280741208
+      "usd": 44921,
+      "usd_24h_change": -1.9518765999545953
     },
     "ethereum": {
-      "usd": 1459.41,
-      "usd_24h_change": -3.4225761192207376
+      "usd": 1464.85,
+      "usd_24h_change": -3.4132475160061597
     },
     "solana": {
-      "usd": 56.59,
-      "usd_24h_change": -4.337990986250121
+      "usd": 56.93,
+      "usd_24h_change": -3.928119501469697
     },
     "ripple": {
-      "usd": 0.740685,
-      "usd_24h_change": -3.6125950042531967
+      "usd": 0.74388,
+      "usd_24h_change": -3.305856886570678
     },
     "chainlink": {
-      "usd": 7.5,
-      "usd_24h_change": -4.352285738156915
+      "usd": 7.54,
+      "usd_24h_change": -4.005935113840296
     }
   },
   "fx": {
@@ -3805,6 +3805,39 @@
     }
   },
   "news": [
+    {
+      "title": "Mykonos celebrates the enduring legacy of Petros the Pelican",
+      "url": "https://abcnews.com/International/wireStory/mykonos-celebrates-enduring-legacy-petros-pelican-famous-resident-139113313",
+      "publishedAt": "2026-12-22T06:19:13.000Z",
+      "source": "ABC News",
+      "outlet": "ABC News",
+      "outletKey": "abc",
+      "kind": "world",
+      "summary": "For about 70 years, Petros the Pelican and his namesakes have been the beloved mascots of Mykonos as the Greek island transformed from a quiet fishing port into an international tourist destination",
+      "excerpt": "For about 70 years, Petros the Pelican and his namesakes have been the beloved mascots of Mykonos as the Greek island transformed from a quiet fishing port into an international tourist destination"
+    },
+    {
+      "title": "‘We joke about dying while dancing’: How Kyiv’s techno scene helps Daryna live with war",
+      "url": "https://www.france24.com/en/europe/20261222-kyiv-techno-scene-dancing-war-daryna",
+      "publishedAt": "2026-12-22T06:16:48.000Z",
+      "source": "France 24",
+      "outlet": "France 24",
+      "outletKey": "france24",
+      "kind": "world",
+      "summary": "Daryna, 25, is a cybersecurity journalist. A music lover, she discovered techno after Russia's full-scale invasion of Ukraine. Music helps her process her emotions and feel part of a community, especially at Kyiv's legendary K41 club. FRANCE 24 met her at the Laboratorium festival in Kyiv. Portraits of Ukrainian ravers 2/3.",
+      "excerpt": "Daryna, 25, is a cybersecurity journalist. A music lover, she discovered techno after Russia's full-scale invasion of Ukraine. Music helps her process her emotions and feel part of a community, especially at Kyiv's legendary K41 club. FRANCE 24 met her at the Laboratorium festival in Kyiv. Portraits of Ukrainian ravers 2/3."
+    },
+    {
+      "title": "Why cleaning human waste in Pakistan is a question of caste",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/why-cleaning-human-waste-in-pakistan-is-a-question-of-caste?traffic_source=rss",
+      "publishedAt": "2026-12-22T06:01:05.000Z",
+      "source": "Al Jazeera",
+      "outlet": "Al Jazeera",
+      "outletKey": "aljazeera",
+      "kind": "world",
+      "summary": "They descend into sewers, clear human waste with their bare hands and risk dying from toxic gases.",
+      "excerpt": "They descend into sewers, clear human waste with their bare hands and risk dying from toxic gases."
+    },
     {
       "title": "Palestine Weekly: New Israeli government talks change, but attacks continue",
       "url": "https://www.aljazeera.com/news/2026/12/22/palestine-weekly-new-israeli-government-talks-change-continue-attacks?traffic_source=rss",
@@ -3850,15 +3883,15 @@
       "excerpt": "The death toll from flash floods in Ecuador has more than doubled to 19."
     },
     {
-      "title": "Trump to meet Israel’s Eisenkot in Florida: What to expect",
-      "url": "https://www.aljazeera.com/news/2026/12/22/trump-to-meet-israels-eisenkot-in-florida-what-to-expect?traffic_source=rss",
-      "publishedAt": "2026-12-22T05:00:41.000Z",
-      "source": "Al Jazeera",
-      "outlet": "Al Jazeera",
-      "outletKey": "aljazeera",
+      "title": "Live: Macron to meet with Lebanese president in Beirut",
+      "url": "https://www.france24.com/en/europe/20261222-live-macron-to-meet-with-lebanese-president-in-beirut",
+      "publishedAt": "2026-12-22T04:33:21.000Z",
+      "source": "France 24",
+      "outlet": "France 24",
+      "outletKey": "france24",
       "kind": "world",
-      "summary": "Israel's new prime minister faces the challenge of repairing a relationship strained by US political divisions.",
-      "excerpt": "Israel's new prime minister faces the challenge of repairing a relationship strained by US political divisions."
+      "summary": "French President Emmanuel Macron is expected in Beirut on Tuesday to prepare for the post-UNIFIL era and offer his support to President Joseph Aoun, who is under pressure from Hezbollah, which refuses to be disarmed. This comes after a highly symbolic visit to French peacekeepers stationed in the country. Follow our live blog for the late",
+      "excerpt": "French President Emmanuel Macron is expected in Beirut on Tuesday to prepare for the post-UNIFIL era and offer his support to President Joseph Aoun, who is under pressure from Hezbollah, which refuses to be disarmed. This comes after a highly symbolic visit to French peacekeepers stationed in the country. Follow our live blog for the latest developments."
     },
     {
       "title": "Hundreds of thousands lose power in US as winter storm threatens Christmas travel",
@@ -3960,10 +3993,10 @@
       "excerpt": "The US House of Representatives has approved legislation designed to prevent foreign adversaries from gaining access to US companies' most advanced computer chips."
     },
     {
-      "title": "Scoop: Trump \"attaboy\" call for former aide Johnny McEntee amid 2028 buzz",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1XU0lpYW5CMXZUejNzNms4TVJKQl84SWhnTWVGRlVvMnV3Y2ZsLWZpNkk3a016S0R1X0haMWc4c2pJRFJrV3Bmc0JHbjJQYkE4OWtsdVdCUjUwY0NReWpaUER0TjVLY1U?oc=5",
-      "publishedAt": "2026-12-22T00:53:22.000Z",
-      "source": "Axios",
+      "title": "President Trump Watched John McEntee’s Speech At Turning Point. Then He Called Him.",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOcnJsa2ZEemFXN1oyMVF3M2VyUThxUkJqdG1Cem1KdUFCaFZTZU9RbnZFTGctbmhEbDJmNUw2WGhtTXZuZm1CS0NzemlfMGRBWU4yS0pBTE56QzAybUpIUzRiblRYMEhZYUxFeEpDQWMyb0U5NmowMlFVYWNmdVRBU3dDRnZSdEtSOEE?oc=5",
+      "publishedAt": "2026-12-22T01:26:43.000Z",
+      "source": "The New York Times",
       "outlet": "Google News",
       "outletKey": "google",
       "kind": "world",
@@ -4015,17 +4048,6 @@
       "excerpt": "Tehran ordered a third nationwide shutdown as gas shortages and rolling blackouts darken Iran, with Scott Bessent blasting the regime's priorities."
     },
     {
-      "title": "US lawmakers pass bill tightening AI chip exports to China",
-      "url": "https://www.france24.com/en/americas/20261222-us-lawmakers-pass-bill-tightening-ai-chip-exports-to-china",
-      "publishedAt": "2026-12-22T00:22:19.000Z",
-      "source": "France 24",
-      "outlet": "France 24",
-      "outletKey": "france24",
-      "kind": "world",
-      "summary": "The US House of Representatives has unanimously passed legislation tightening controls on exports of advanced semiconductor chips to China, prompting Beijing to threaten retaliatory measures and the European Union to warn against restrictions on US allies.",
-      "excerpt": "The US House of Representatives has unanimously passed legislation tightening controls on exports of advanced semiconductor chips to China, prompting Beijing to threaten retaliatory measures and the European Union to warn against restrictions on US allies."
-    },
-    {
       "title": "Iran claims missile, drone barrage targeted US air base, Patriot defenses in Kuwait",
       "url": "https://www.foxnews.com/world/iran-claims-missile-drone-barrage-targeting-us-air-base-patriot-defenses-kuwait",
       "publishedAt": "2026-12-22T00:18:08.000Z",
@@ -4048,17 +4070,6 @@
       "excerpt": ""
     },
     {
-      "title": "Homicides in Jamaica on pace to fall below 500 for 1st time since 1989",
-      "url": "https://abcnews.com/International/wireStory/jamaica-nears-milestone-homicides-pace-fall-below-500-139106491",
-      "publishedAt": "2026-12-21T23:37:59.000Z",
-      "source": "ABC News",
-      "outlet": "ABC News",
-      "outletKey": "abc",
-      "kind": "world",
-      "summary": "Jamaica is seeing a significant drop in its homicide rate, potentially falling below 500 for the first time since 1989",
-      "excerpt": "Jamaica is seeing a significant drop in its homicide rate, potentially falling below 500 for the first time since 1989"
-    },
-    {
       "title": "12/21: CBS Evening News",
       "url": "https://www.cbsnews.com/video/122126-cbs-evening-news/",
       "publishedAt": "2026-12-21T23:30:00.000Z",
@@ -4079,17 +4090,6 @@
       "kind": "world",
       "summary": "The selection process for a secretary general to lead the world body has been long and fraught, prompting the Security Council to recommend an interim chief.",
       "excerpt": "The selection process for a secretary general to lead the world body has been long and fraught, prompting the Security Council to recommend an interim chief."
-    },
-    {
-      "title": "Security Council picks top official Pollard as interim UN chief",
-      "url": "https://www.france24.com/en/video/20261221-security-council-picks-top-official-pollard-as-interim-un-chief",
-      "publishedAt": "2026-12-21T22:46:40.000Z",
-      "source": "France 24",
-      "outlet": "France 24",
-      "outletKey": "france24",
-      "kind": "world",
-      "summary": "The United Nations Security Council voted Monday to name Catherine Pollard, a top UN official, as the world body's interim leader after the Council was unable to select a new permanent chief.",
-      "excerpt": "The United Nations Security Council voted Monday to name Catherine Pollard, a top UN official, as the world body's interim leader after the Council was unable to select a new permanent chief."
     },
     {
       "title": "Israeli strikes in Gaza kill seven, health officials say, after Eisenkot meets Board of Peace",
@@ -4191,17 +4191,6 @@
       "excerpt": "Greece's culture minister says the discovery is \"one of the most beautiful\" mosaics from the Classical era."
     },
     {
-      "title": "Greenland government prepared for the US to capture its prime minister like Venezuela's Maduro",
-      "url": "https://abcnews.com/International/wireStory/greenland-government-prepared-us-capture-prime-minister-venezuelas-139095556",
-      "publishedAt": "2026-12-21T17:11:01.000Z",
-      "source": "ABC News",
-      "outlet": "ABC News",
-      "outletKey": "abc",
-      "kind": "world",
-      "summary": "Greenland's prime minister says he feared the United States would capture him earlier this year, similar to Venezuela's President Nicol&aacute;s Maduro",
-      "excerpt": "Greenland's prime minister says he feared the United States would capture him earlier this year, similar to Venezuela's President Nicol&aacute;s Maduro"
-    },
-    {
       "title": "Lawmakers in Libya appoint general's son to replace him as chief of self-styled army",
       "url": "https://abcnews.com/International/wireStory/lawmakers-east-libya-appoint-powerful-generals-son-replace-139095071",
       "publishedAt": "2026-12-21T16:58:43.000Z",
@@ -4224,17 +4213,6 @@
       "excerpt": "Former Israeli prime minister Benjamin Netanyahu says the new government's decision to cancel a strike on Iran has \"serious and dire ramifications\" for the country."
     },
     {
-      "title": "At least 20 people die in landslides caused by torrential rain in Congo's capital",
-      "url": "https://abcnews.com/International/wireStory/20-people-die-landslides-caused-torrential-rain-congos-139092582",
-      "publishedAt": "2026-12-21T15:25:01.000Z",
-      "source": "ABC News",
-      "outlet": "ABC News",
-      "outletKey": "abc",
-      "kind": "world",
-      "summary": "Torrential rain has caused a landslide in Congo&rsquo;s capital, killing at least 20 people",
-      "excerpt": "Torrential rain has caused a landslide in Congo&rsquo;s capital, killing at least 20 people"
-    },
-    {
       "title": "Parts of South Sudan face imminent threat of famine as peace deal falters",
       "url": "https://abcnews.com/International/wireStory/parts-south-sudan-face-imminent-threat-famine-peace-139093251",
       "publishedAt": "2026-12-21T15:22:53.000Z",
@@ -4244,6 +4222,28 @@
       "kind": "world",
       "summary": "Famine is expected to occur in parts of South Sudan between now and the end of March, a U",
       "excerpt": "Famine is expected to occur in parts of South Sudan between now and the end of March, a U"
+    },
+    {
+      "title": "Pope Leo XIV meets with F1 champion Kimi Antonelli at the Vatican",
+      "url": "https://abcnews.com/International/wireStory/pope-leo-xiv-lover-things-automotive-meets-f1-139092074",
+      "publishedAt": "2026-12-21T14:45:25.000Z",
+      "source": "ABC News",
+      "outlet": "ABC News",
+      "outletKey": "abc",
+      "kind": "world",
+      "summary": "Pope Leo XIV has met with Formula 1 champion Kimi Antonelli to congratulate him on his recent success",
+      "excerpt": "Pope Leo XIV has met with Formula 1 champion Kimi Antonelli to congratulate him on his recent success"
+    },
+    {
+      "title": "Why Asia continues to struggle with deadly mining accidents",
+      "url": "https://www.dw.com/en/why-asia-continues-to-struggle-with-deadly-mining-accidents/a-80270270?maca=en-rss-en-world-4025-rdf",
+      "publishedAt": "2026-12-21T13:44:00.000Z",
+      "source": "Deutsche Welle",
+      "outlet": "Deutsche Welle",
+      "outletKey": "dw",
+      "kind": "world",
+      "summary": "From India and Pakistan to Indonesia, being a miner often means putting your life on the line. DW looks into safety and oversight issues contributing to the human cost of resource extraction.",
+      "excerpt": "From India and Pakistan to Indonesia, being a miner often means putting your life on the line. DW looks into safety and oversight issues contributing to the human cost of resource extraction."
     }
   ],
   "newsSources": [
@@ -4263,9 +4263,14 @@
       "count": 2
     },
     {
+      "key": "dw",
+      "label": "Deutsche Welle",
+      "count": 1
+    },
+    {
       "key": "abc",
       "label": "ABC News",
-      "count": 5
+      "count": 4
     },
     {
       "key": "fox",
@@ -4293,7 +4298,7 @@
       "count": 5
     }
   ],
-  "newsUpdatedAt": "2026-12-22T06:14:29.739Z",
+  "newsUpdatedAt": "2026-12-22T06:23:58.265Z",
   "space": [
     {
       "title": "UK Government Confirms It Has No Plans to Join EU’s IRIS2 Programme",
@@ -4362,60 +4367,60 @@
   ],
   "poly": [
     {
-      "question": "Nuggets vs. Clippers",
-      "yes": 0.9995,
-      "volume": 725391.630056,
-      "endDate": "2026-12-22",
-      "url": "https://polymarket.com/market/nba-den-lac-2026-12-21"
-    },
-    {
       "question": "Trump out as President before 2027?",
       "yes": 0.0045,
-      "volume": 465142.635291,
+      "volume": 465290.635291,
       "endDate": "2027-01-01",
       "url": "https://polymarket.com/market/trump-out-as-president-before-2027"
     },
     {
       "question": "Boxing: Jake Paul vs. Cédric Doumbé",
-      "yes": 0.68,
-      "volume": 412455.769652,
+      "yes": 0.685,
+      "volume": 412923.120906,
       "endDate": "2026-12-25",
       "url": "https://polymarket.com/market/boxing-jake-paul-vs-cedric-doumbe"
     },
     {
-      "question": "Spread: Nuggets (-10.5)",
-      "yes": 0.9995,
-      "volume": 351345.018524,
-      "endDate": "2026-12-22",
-      "url": "https://polymarket.com/market/nba-den-lac-2026-12-21-spread-away-10pt5"
-    },
-    {
-      "question": "Nuggets vs. Clippers: O/U 231.5",
-      "yes": 0.0005,
-      "volume": 315494.568536,
-      "endDate": "2026-12-22",
-      "url": "https://polymarket.com/market/nba-den-lac-2026-12-21-total-231pt5"
-    },
-    {
       "question": "Will Satoshi move any Bitcoin in 2026?",
       "yes": 0.0185,
-      "volume": 240601.504867,
+      "volume": 240802.681337,
       "endDate": "2027-01-01",
       "url": "https://polymarket.com/market/will-satoshi-move-any-bitcoin-in-2026"
     },
     {
       "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
       "yes": 0.145,
-      "volume": 240201.628715,
+      "volume": 240260.448715,
       "endDate": "2027-01-28",
       "url": "https://polymarket.com/market/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505"
     },
     {
       "question": "Will Spider-Man die in Avengers: Doomsday?",
       "yes": 0.0005,
-      "volume": 228988.732425,
+      "volume": 228958.732425,
       "endDate": "2026-12-19",
       "url": "https://polymarket.com/market/will-spider-man-die-in-avengers-doomsday-20260701214259199"
+    },
+    {
+      "question": "Will the Fear & Greed Index be between 35 and 44 on December 18?",
+      "yes": 0.9995,
+      "volume": 209060.670197,
+      "endDate": "2026-12-19",
+      "url": "https://polymarket.com/market/will-the-fear-greed-index-be-35-44-on-december-18-2026"
+    },
+    {
+      "question": "Will Nicolás Maduro be the leader of Venezuela end of 2026?",
+      "yes": 0.895,
+      "volume": 182778.276376,
+      "endDate": "2027-01-01",
+      "url": "https://polymarket.com/market/will-nicols-maduro-be-the-leader-of-venezuela-end-of-2026"
+    },
+    {
+      "question": "Will Russia announce a new forced mobilization by December 31, 2026?",
+      "yes": 0.0165,
+      "volume": 180196.256866,
+      "endDate": "2027-01-01",
+      "url": "https://polymarket.com/market/will-russia-announce-a-new-forced-mobilization-by-december-31-2026"
     }
   ],
   "fmi": {
@@ -4452,7 +4457,7 @@
       }
     },
     "artifact": {
-      "generatedAt": "2026-12-22T06:14:29.804Z",
+      "generatedAt": "2026-12-22T06:23:58.337Z",
       "incidentCount": 360,
       "total": 3029
     },
@@ -16437,38 +16442,6 @@
         "summary": ""
       },
       {
-        "title": "Report : $455 million in public funds went to groups that backed terror or praised violence * WorldNetDaily * by Morgan Sweeney , The Center Square",
-        "url": "https://www.wnd.com/2026/12/report-455-million-public-funds-went-groups-that/",
-        "publishedAt": "2026-12-22T04:00:00.000Z",
-        "source": "wnd.com",
-        "sourceKey": "gdelt",
-        "summary": "United States · English"
-      },
-      {
-        "title": "Trump Says Super Intelligence , Globalists Scream Apocalypse ... And Ordinary People Shrug",
-        "url": "https://www.zerohedge.com/ai/trump-says-super-intelligence-globalists-scream-apocalypse-and-ordinary-people-shrug",
-        "publishedAt": "2026-12-22T04:00:00.000Z",
-        "source": "zerohedge.com",
-        "sourceKey": "gdelt",
-        "summary": "United States · English"
-      },
-      {
-        "title": "Assaults On Tibetan Activists At G20 Raise Concerns Over China Global Reach",
-        "url": "https://www.eurasiareview.com/22122026-assaults-on-tibetan-activists-at-g20-raise-concerns-over-chinas-global-reach/",
-        "publishedAt": "2026-12-22T04:00:00.000Z",
-        "source": "eurasiareview.com",
-        "sourceKey": "gdelt",
-        "summary": "United States · English"
-      },
-      {
-        "title": "Report : $455M In Public Funds Went To Groups That Backed Terror Or Praised Violence",
-        "url": "https://www.eurasiareview.com/22122026-report-455m-in-public-funds-went-to-groups-that-backed-terror-or-praised-violence/",
-        "publishedAt": "2026-12-22T04:00:00.000Z",
-        "source": "eurasiareview.com",
-        "sourceKey": "gdelt",
-        "summary": "United States · English"
-      },
-      {
         "title": "Trump DOJ fails to erase its defeat in Alaska election interference case",
         "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOeGw3bF9TVU5JS2hUVzhXRXNXd3FkMVdfa1FXWFZhRjhoTzZBLWNmaGFuU3lZbmNoQTBvOExYT3FHN193OHVwTElVRHZmd21mSi1OWHprYXF3QkhfSFNuSnlwT044VlNNZFdLVFMzZkJOc3Zra2JSUmJwZzhSaG4tTzZ0MDQxTVYyMy1qbWVFdzEtcDZoQ25IZ2dxaFl0S2tWWXFBQWM3TWJ4YmdwVklkeDBBei12c0xB?oc=5",
         "publishedAt": "2026-12-22T01:55:22.000Z",
@@ -16491,38 +16464,6 @@
         "source": "MS NOW",
         "sourceKey": "googlenews",
         "summary": ""
-      },
-      {
-        "title": "ECC Approves Sugar Export , Procurement to Support Growers",
-        "url": "https://arynews.tv/ecc-approves-measures-to-ensure-fair-and-timely-payments-to-sugarcane-growers",
-        "publishedAt": "2026-12-21T23:30:00.000Z",
-        "source": "arynews.tv",
-        "sourceKey": "gdelt",
-        "summary": "Pakistan · English"
-      },
-      {
-        "title": "Netanyahu Calls for Toppling the New Israeli Government",
-        "url": "https://thenewamerican.com/world-news/middle-east/netanyahu-is-trying-to-topple-the-israeli-government/",
-        "publishedAt": "2026-12-21T23:30:00.000Z",
-        "source": "thenewamerican.com",
-        "sourceKey": "gdelt",
-        "summary": "United States · English"
-      },
-      {
-        "title": "The FBI Worked All Weekend to Redact a Bunch of Trump - Related Documents",
-        "url": "https://www.jezebel.com/the-fbi-worked-all-weekend-to-redact-a-bunch-of-trump-related-documents",
-        "publishedAt": "2026-12-21T23:30:00.000Z",
-        "source": "jezebel.com",
-        "sourceKey": "gdelt",
-        "summary": "United States · English"
-      },
-      {
-        "title": "AI giants target deceptive Russian recruitment campaign",
-        "url": "https://theweek.com/world-news/ai-giants-target-deceptive-russian-recruitment-campaign",
-        "publishedAt": "2026-12-21T23:15:00.000Z",
-        "source": "theweek.com",
-        "sourceKey": "gdelt",
-        "summary": "United States · English"
       },
       {
         "title": "Trump says DNI submitted election fraud, foreign election interference report",
@@ -16573,14 +16514,6 @@
         "summary": ""
       },
       {
-        "title": "Google DeepMind Researcher Becomes Second Exit in Days With Dire Warning Over AI Deception Risks",
-        "url": "https://www.ibtimes.co.uk/google-deepmind-researcher-resigns-ai-deception-warning-1840031",
-        "publishedAt": "2026-12-21T13:15:00.000Z",
-        "source": "ibtimes.co.uk",
-        "sourceKey": "gdelt",
-        "summary": "United Kingdom · English"
-      },
-      {
         "title": "Trump submits report alleging election fraud and foreign interference in 2026 midterms",
         "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPbFVpT0ROMng2ODQ0NHFuc3pUVm9TRS1oQ3RqaDR6S0c2Nlc4cm9QbExVNGNLVk00VFV4V1U4NWpaSWxDcW4zVENMMVc0UkRKQS12TEVreUI5OEM4TEZtU2FEZFhYUm9qbF85RE9OeGJTOVpwc2xnOTMxUnVWckdLZFVaaGw5cmZqREdWTUV6WnhGaGxRZXpjOUFVa0JoSjlVeFhLcDk0MGtMOWctdWg3Tlg4a1YzMFRnNUJyZEFvRi1pMkdoNXE3d1E4VzJrRVo5Z2szT0hDMDZQa2lvMXRR0gHkAUFVX3lxTFBsRTdfbDZfdWktNWxtY0h2Q2VWbVY0LUlDdlpMNzFRMWUzRHp3dG5LV1Q4ZW1YdHdqUlV4cFY3V0FRM2xheVpCamowYlNWMG9JN3F1amQ5ZmV4ZU1ET0YxTHpTNkcxaTh6YTE2Ymo3VGhYSkNsaVVLLVQtVzVUNFJ4WTYzZkhSYjdSZTAzbmhoUldCazBRQ2UzN2N6Q0c3emE5YzhWV0wtYzFBNG9iZmVyTUJEQ25mUFNlMFd0SFY0cW5lQkdXQXl2T2kwbHd1dzVyQzlWZVJxX2lnS2dUYmVfeXNnaQ?oc=5",
         "publishedAt": "2026-12-21T06:50:30.000Z",
@@ -16597,22 +16530,6 @@
         "summary": ""
       },
       {
-        "title": "Nigeria : 2027 Politics Watch - APC Vote Pledges , NDC Challenge , CDD Security Warning",
-        "url": "https://allafrica.com/stories/202612210150.html",
-        "publishedAt": "2026-12-21T06:15:00.000Z",
-        "source": "allafrica.com",
-        "sourceKey": "gdelt",
-        "summary": "Nigeria · English"
-      },
-      {
-        "title": "The War of the Machines : 20262075 . The Industrialization of Death",
-        "url": "http://www.bangladeshsun.com/news/279515855/the-war-of-the-machines-20262075-the-industrialization-of-death",
-        "publishedAt": "2026-12-21T06:15:00.000Z",
-        "source": "bangladeshsun.com",
-        "sourceKey": "gdelt",
-        "summary": "Bangladesh · English"
-      },
-      {
         "title": "Climate science disinformation: How universities are developing strategies to counter falsehoods before they spread",
         "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPTFlGbjk4UVBHU1ZKTWduSHVBbHRTZm03NTBCVnFVT0lvVm5BRnZXeDhaZ2JpTHVmWFNONlMzRzlNSFRpZW9lZ2ZZMkhDVkVFalR6TVVSc0ZpeUg1bTFvYjVHZ21nbXVKbDRrT0JWZ2FOaHVtT1MzYlRQajNjQTRuRkhqZHhZNG1Xd2N2UHVWSmMyVEYyVXgwbjY0TDhYMkQxZml3bVZPT092Slp0Vnl0dGVER0RhZ1hUZU1oZmVTZlpoRDBhNkQzeV96U1RPNlVYNEo0U2I1QUpidnRsSzBTVk5yUlR5bW5ldWRTOEdtTl9WRkk?oc=5",
         "publishedAt": "2026-12-21T05:05:38.000Z",
@@ -16621,12 +16538,12 @@
         "summary": ""
       },
       {
-        "title": "Trump : Election fraud and foreign interference report submitted , to be declassified at the appropriate time",
-        "url": "https://www.oann.com/newsroom/trump-election-fraud-and-foreign-interference-report-submitted-to-be-declassified-at-the-appropriate-time/",
-        "publishedAt": "2026-12-20T17:45:00.000Z",
-        "source": "oann.com",
-        "sourceKey": "gdelt",
-        "summary": "United States · English"
+        "title": "Trump Says Classified Election Fraud and Interference Report Submitted",
+        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNV3JEZFhzVzJnUkVXSGJ4dzdod18wazRVdTFhQVR4OE9xOGs3VnRtaW05MGIwbmc3d3dqcHJlbWdiTGhhSjBKdTU2ZFRvMUM2LURFVGc2bmJ5bC1FTDJESXFBMm1iZEtrSWtjblZ2YWZqZWU2MTJ2MXFOVS1hN0hLNTJiNnV1aG96U0FaS0ttdm4zOWdBaUZZc19DcGRlVjdIcXdfRXZqUi1VQ0JRZFZUdG5CZHg0V1A1dFZzWGVOUUxWdw?oc=5",
+        "publishedAt": "2026-12-21T04:52:00.000Z",
+        "source": "ClashReport",
+        "sourceKey": "googlenews",
+        "summary": ""
       },
       {
         "title": "Trump said that the report on election fraud and foreign interference has already been submitted",
@@ -16681,15 +16598,10 @@
       {
         "key": "googlenews",
         "label": "Google News",
-        "count": 19
-      },
-      {
-        "key": "gdelt",
-        "label": "GDELT",
-        "count": 12
+        "count": 20
       }
     ],
-    "wireUpdatedAt": "2026-12-22T06:14:29.809Z"
+    "wireUpdatedAt": "2026-12-22T06:23:58.342Z"
   },
   "nws": [
     {
@@ -16791,6 +16703,34 @@
       "instruction": "Travel should be restricted to emergencies only. If you must travel,\nhave a winter survival kit with you. If you get stranded, stay with\nyour vehicle."
     },
     {
+      "id": "urn:oid:2.49.0.1.840.0.b1aad1e3f2e82fbdca98954de24e3108423df8bb.001.1",
+      "event": "Winter Storm Warning",
+      "headline": "Winter Storm Warning issued December 22 at 12:18AM CST until December 24 at 12:00PM CST by NWS La Crosse WI",
+      "severity": "Severe",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "area": "Mitchell; Floyd; Wabasha; Dodge; Olmsted; Mower; Buffalo",
+      "sent": "2026-12-22T00:18:00-06:00",
+      "expires": "2026-12-24T12:00:00-06:00",
+      "sender": "NWS La Crosse WI",
+      "description": "...WINTER STORM MOVES INTO THE REGION TUESDAY NIGHT THROUGH THURSDAY\nMORNING...\n\n.A winter storm will move into the Upper Midwest tonight and impacts\nthe region through Thursday morning. A heavy, though narrow, band of\nsnow is expected to develop across portions of northeast Iowa,\nsoutheast Minnesota and west-central Wisconsin with snowfall totals\nin excess of 4 inches likely (40-80% chance). While some uncertainty\nremains on exactly where the heaviest totals will occur, snowfall\ntotals of 8 inches or greater will be possible in the axis of\nheaviest snow. Dangerous travel conditions will be likely where the\nheaviest snow falls as both heavy snow and increasing wind gusts will\nmake travel very difficult.\n\n* WHAT...Heavy mixed precipitation expected. Total snow accumulations\nbetween 5 and 8 inches and ice accumulations around a light glaze.\nWinds gusting as high as 35 mph.\n\n* WHERE...Portions of north central Iowa, southeast Minnesota, and\nwest central Wisconsin.\n\n* WHEN...From midnight tonight to noon CST Thursday.\n\n* IMPACTS...Travel could be very difficult. The hazardous conditions\nwill impact the Wednesday morning and evening commutes.",
+      "instruction": "If you must travel, keep an extra flashlight, food, and water in your\nvehicle in case of an emergency. In Iowa, visit 511ia.org for road\nconditions. In Minnesota, visit 511mn.org for road conditions. In\nWisconsin, visit 511wi.gov for road conditions."
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.ad28a8effc91fbbb181326ef0a0c3960f1081e03.001.1",
+      "event": "High Wind Watch",
+      "headline": "High Wind Watch issued December 22 at 1:16AM EST until December 24 at 4:00PM EST by NWS Burlington VT",
+      "severity": "Severe",
+      "urgency": "Future",
+      "certainty": "Possible",
+      "area": "Northern St. Lawrence; Northern Franklin; Southeastern St. Lawrence; Southern Franklin; Western Clinton; Western Essex; Southwestern St. Lawrence; Lamoille; Eastern Franklin; Eastern Chittenden; Eastern Addison; Eastern Rutland",
+      "sent": "2026-12-22T01:16:00-05:00",
+      "expires": "2026-12-24T16:00:00-05:00",
+      "sender": "NWS Burlington VT",
+      "description": "* WHAT...Southeast winds 20 to 30 mph with gusts up to 65 mph\npossible.\n\n* WHERE...Portions of northern New York and western slopes of the\nGreen Mountains.\n\n* WHEN...From Wednesday afternoon through the afternoon on Christmas\nEve.\n\n* IMPACTS...Damaging winds could blow down trees and power lines.\nWidespread power outages are possible. Travel could be difficult,\nespecially for high profile vehicles.\n\n* ADDITIONAL DETAILS...Strongest winds will be localized along the\nnorthwestern slopes of the higher terrain. The greatest potential\nfor damaging winds to extend farther downslope will be across the\nnorthern Green Mountains. The timing of damaging winds is most\nlikely during the morning on Christmas Eve, although a long\nduration of gusty winds is possible.",
+      "instruction": "Monitor the latest forecasts and warnings for updates.\n\nFasten loose objects or shelter objects in a safe location prior to\nthe onset of winds."
+    },
+    {
       "id": "urn:oid:2.49.0.1.840.0.6ef5aabc96c31790e61041a77783629859a4e0a0.001.1",
       "event": "Fire Weather Watch",
       "headline": "Fire Weather Watch issued December 22 at 12:11AM CST until December 23 at 6:00PM CST by NWS Corpus Christi TX",
@@ -16847,6 +16787,20 @@
       "instruction": "If you must travel, keep an extra flashlight, food, and water in your\nvehicle in case of an emergency. Call 511 or visit www.511wi.gov for\nWisconsin road information."
     },
     {
+      "id": "urn:oid:2.49.0.1.840.0.cf4a0317dd5bd1fd69ccf00a20ee4fcd703664a4.004.1",
+      "event": "Winter Storm Warning",
+      "headline": "Winter Storm Warning issued December 21 at 11:59PM CST until December 24 at 3:00PM CST by NWS Duluth MN",
+      "severity": "Severe",
+      "urgency": "Expected",
+      "certainty": "Likely",
+      "area": "Carlton/South St. Louis; Pine",
+      "sent": "2026-12-21T23:59:00-06:00",
+      "expires": "2026-12-24T15:00:00-06:00",
+      "sender": "NWS Duluth MN",
+      "description": "* WHAT...Heavy snow expected. Total snow accumulations between 4 and\n6 inches. Winds gusting as high as 40 mph.\n\n* WHERE...Pine and Carlton and South St. Louis Counties.\n\n* WHEN...From 6 AM Wednesday to 3 PM CST Thursday.\n\n* IMPACTS...Travel could be very difficult. The hazardous conditions\nwill impact the Wednesday morning and evening commutes.\nVisibilities may drop below 1/4 mile due to falling and blowing\nsnow.",
+      "instruction": "If you must travel, keep an extra flashlight, food, and water in your\nvehicle in case of an emergency. Call 511 or visit www.511mn.org for\nMinnesota road information."
+    },
+    {
       "id": "urn:oid:2.49.0.1.840.0.cf4a0317dd5bd1fd69ccf00a20ee4fcd703664a4.003.1",
       "event": "Winter Storm Warning",
       "headline": "Winter Storm Warning issued December 21 at 11:59PM CST until December 24 at 6:00PM CST by NWS Duluth MN",
@@ -16887,20 +16841,6 @@
       "sender": "NWS Caribou ME",
       "description": "* WHAT...South winds 30 to 40 kt with gusts up to 55 kt and seas\n10 to 15 ft possible.\n\n* WHERE...Intra Coastal Waters from Schoodic Point, ME to\nStonington, ME.\n\n* WHEN...From Thursday afternoon through Friday morning.\n\n* IMPACTS...Storm force winds and hazardous seas could capsize\nor damage vessels and reduce visibility.",
       "instruction": "Mariners should prepare to remain in port, alter course, and/or\nsecure the vessel before the onset of severe conditions."
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.cf4a0317dd5bd1fd69ccf00a20ee4fcd703664a4.004.1",
-      "event": "Winter Storm Warning",
-      "headline": "Winter Storm Warning issued December 21 at 11:59PM CST until December 24 at 3:00PM CST by NWS Duluth MN",
-      "severity": "Severe",
-      "urgency": "Expected",
-      "certainty": "Likely",
-      "area": "Carlton/South St. Louis; Pine",
-      "sent": "2026-12-21T23:59:00-06:00",
-      "expires": "2026-12-24T15:00:00-06:00",
-      "sender": "NWS Duluth MN",
-      "description": "* WHAT...Heavy snow expected. Total snow accumulations between 4 and\n6 inches. Winds gusting as high as 40 mph.\n\n* WHERE...Pine and Carlton and South St. Louis Counties.\n\n* WHEN...From 6 AM Wednesday to 3 PM CST Thursday.\n\n* IMPACTS...Travel could be very difficult. The hazardous conditions\nwill impact the Wednesday morning and evening commutes.\nVisibilities may drop below 1/4 mile due to falling and blowing\nsnow.",
-      "instruction": "If you must travel, keep an extra flashlight, food, and water in your\nvehicle in case of an emergency. Call 511 or visit www.511mn.org for\nMinnesota road information."
     },
     {
       "id": "urn:oid:2.49.0.1.840.0.9a084c04b88b06c36e2f2838cf7a5010d8c393f4.001.2",
@@ -17057,20 +16997,6 @@
       "instruction": ""
     },
     {
-      "id": "urn:oid:2.49.0.1.840.0.635931a75fe39335e26c8dfb548016f37da33921.002.2",
-      "event": "Storm Watch",
-      "headline": "Storm Watch issued December 22 at 12:01AM EST until December 25 at 4:00AM EST by NWS Boston/Norton MA",
-      "severity": "Severe",
-      "urgency": "Future",
-      "certainty": "Possible",
-      "area": "Cape Cod Bay; Nantucket Sound; Vineyard Sound; Buzzards Bay; Rhode Island Sound; Block Island Sound; Massachusetts Bay and Ipswich Bay",
-      "sent": "2026-12-22T00:01:00-05:00",
-      "expires": "2026-12-25T04:00:00-05:00",
-      "sender": "NWS Boston/Norton MA",
-      "description": "* WHAT...For the Small Craft Advisory, northwest winds 15 to 20\nkt with gusts up to 25 kt and seas 3 to 5 feet. For the Storm\nWatch, south winds 35 to 45 kt with gusts up to 50 kt and seas\n9 to 14 feet possible.\n\n* WHERE...Portions of Massachusetts coastal waters and Rhode\nIsland coastal waters.\n\n* WHEN...For the Small Craft Advisory, until 3 AM EST Tuesday.\nFor the Storm Watch, from Thursday morning through late\nThursday night.\n\n* IMPACTS...Storm force winds and hazardous seas could capsize or\ndamage vessels and reduce visibility.",
-      "instruction": "Mariners should prepare to remain in port, alter course, and/or\nsecure the vessel before the onset of severe conditions."
-    },
-    {
       "id": "urn:oid:2.49.0.1.840.0.635931a75fe39335e26c8dfb548016f37da33921.001.2",
       "event": "Storm Watch",
       "headline": "Storm Watch issued December 22 at 12:01AM EST until December 25 at 4:00AM EST by NWS Boston/Norton MA",
@@ -17082,6 +17008,20 @@
       "expires": "2026-12-25T04:00:00-05:00",
       "sender": "NWS Boston/Norton MA",
       "description": "* WHAT...For the Small Craft Advisory, west winds 10 to 15 kt with\ngusts up to 25 knots and waves 1 to 3 feet. For the Storm\nWatch, south winds 25 to 35 kt with gusts up to 50 kt and waves\n2 to 4 feet possible.\n\n* WHERE...In Massachusetts coastal waters, Boston Harbor. In\nRhode Island coastal waters, Narragansett Bay.\n\n* WHEN...For the Small Craft Advisory, until 3 AM EST Tuesday.\nFor the Storm Watch, from Thursday morning through late\nThursday night.\n\n* IMPACTS...Storm force winds and hazardous waves could capsize or\ndamage vessels and reduce visibility.",
+      "instruction": "Mariners should prepare to remain in port, alter course, and/or\nsecure the vessel before the onset of severe conditions."
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.635931a75fe39335e26c8dfb548016f37da33921.002.2",
+      "event": "Storm Watch",
+      "headline": "Storm Watch issued December 22 at 12:01AM EST until December 25 at 4:00AM EST by NWS Boston/Norton MA",
+      "severity": "Severe",
+      "urgency": "Future",
+      "certainty": "Possible",
+      "area": "Cape Cod Bay; Nantucket Sound; Vineyard Sound; Buzzards Bay; Rhode Island Sound; Block Island Sound; Massachusetts Bay and Ipswich Bay",
+      "sent": "2026-12-22T00:01:00-05:00",
+      "expires": "2026-12-25T04:00:00-05:00",
+      "sender": "NWS Boston/Norton MA",
+      "description": "* WHAT...For the Small Craft Advisory, northwest winds 15 to 20\nkt with gusts up to 25 kt and seas 3 to 5 feet. For the Storm\nWatch, south winds 35 to 45 kt with gusts up to 50 kt and seas\n9 to 14 feet possible.\n\n* WHERE...Portions of Massachusetts coastal waters and Rhode\nIsland coastal waters.\n\n* WHEN...For the Small Craft Advisory, until 3 AM EST Tuesday.\nFor the Storm Watch, from Thursday morning through late\nThursday night.\n\n* IMPACTS...Storm force winds and hazardous seas could capsize or\ndamage vessels and reduce visibility.",
       "instruction": "Mariners should prepare to remain in port, alter course, and/or\nsecure the vessel before the onset of severe conditions."
     },
     {
@@ -17183,20 +17123,6 @@
       "instruction": "Monitor the latest forecasts and warnings for updates.\n\nFasten loose objects or shelter objects in a safe location prior to\nthe onset of winds."
     },
     {
-      "id": "urn:oid:2.49.0.1.840.0.d1558bf327183989dd27a0e78133458d02287d89.002.1",
-      "event": "Flood Watch",
-      "headline": "Flood Watch issued December 21 at 11:51PM EST until December 25 at 10:00AM EST by NWS Boston/Norton MA",
-      "severity": "Severe",
-      "urgency": "Future",
-      "certainty": "Possible",
-      "area": "Western Norfolk; Southeast Middlesex; Suffolk; Eastern Norfolk; Northern Bristol; Western Plymouth; Eastern Plymouth; Southern Bristol; Southern Plymouth; Barnstable; Dukes; Nantucket; Northwest Providence; Southeast Providence; Western Kent; Eastern Kent; Bristol; Washington; Newport; Block Island",
-      "sent": "2026-12-21T23:51:00-05:00",
-      "expires": "2026-12-25T10:00:00-05:00",
-      "sender": "NWS Boston/Norton MA",
-      "description": "* WHAT...Flooding caused by excessive rainfall continues to be\npossible.\n\n* WHERE...A widespread 2-4\" of rain with localized higher amounts up\nto 6\" are possible late Wednesday night into Friday morning. The\nbulk of that rain will likely occur in a 12-18 hour period on\nChristmas Eve. This will bring the potential for both River and\nsmall stream flooding as well as urban type of flooding too.\n\n* WHEN...From late Wednesday night into Friday morning.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations.\nCreeks and streams may rise out of their banks. Flooding may occur\nin poor drainage and urban areas.\n\n* ADDITIONAL DETAILS...\n- A widespread 2-4\" of rain with localized higher amounts up to 6\"\nare possible late Wednesday night into Friday morning. The bulk\nof that rain will likely occur in a 12-18 hour period on\nChristmas Eve. This will bring the potential for both River and\nsmall stream flooding as well as urban type flooding too.\n- http://www.weather.gov/safety/flood",
-      "instruction": "You should monitor later forecasts and be alert for possible Flood\nWarnings. Those living in areas prone to flooding should be prepared\nto take action should flooding develop."
-    },
-    {
       "id": "urn:oid:2.49.0.1.840.0.d1558bf327183989dd27a0e78133458d02287d89.001.1",
       "event": "Flood Watch",
       "headline": "Flood Watch issued December 21 at 11:51PM EST until December 25 at 10:00AM EST by NWS Boston/Norton MA",
@@ -17208,6 +17134,20 @@
       "expires": "2026-12-25T10:00:00-05:00",
       "sender": "NWS Boston/Norton MA",
       "description": "* WHAT...Flooding caused by excessive rainfall continues to be\npossible.\n\n* WHERE...All of southern New England.\n\n* WHEN...From late Wednesday night through Friday morning.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations.\nCreeks and streams may rise out of their banks. Flooding may occur\nin poor drainage and urban areas.\n\n* ADDITIONAL DETAILS...\n- A widespread 2-4\" of rain with localized higher amounts up to 6\"\nare possible late Wednesday night into Friday morning. The bulk\nof that rain will likely occur in a 12-18 hour period on\nChristmas Eve. This will bring the potential for both River and\nsmall stream flooding as well as urban flooding too.\n- http://www.weather.gov/safety/flood",
+      "instruction": "You should monitor later forecasts and be alert for possible Flood\nWarnings. Those living in areas prone to flooding should be prepared\nto take action should flooding develop."
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.d1558bf327183989dd27a0e78133458d02287d89.002.1",
+      "event": "Flood Watch",
+      "headline": "Flood Watch issued December 21 at 11:51PM EST until December 25 at 10:00AM EST by NWS Boston/Norton MA",
+      "severity": "Severe",
+      "urgency": "Future",
+      "certainty": "Possible",
+      "area": "Western Norfolk; Southeast Middlesex; Suffolk; Eastern Norfolk; Northern Bristol; Western Plymouth; Eastern Plymouth; Southern Bristol; Southern Plymouth; Barnstable; Dukes; Nantucket; Northwest Providence; Southeast Providence; Western Kent; Eastern Kent; Bristol; Washington; Newport; Block Island",
+      "sent": "2026-12-21T23:51:00-05:00",
+      "expires": "2026-12-25T10:00:00-05:00",
+      "sender": "NWS Boston/Norton MA",
+      "description": "* WHAT...Flooding caused by excessive rainfall continues to be\npossible.\n\n* WHERE...A widespread 2-4\" of rain with localized higher amounts up\nto 6\" are possible late Wednesday night into Friday morning. The\nbulk of that rain will likely occur in a 12-18 hour period on\nChristmas Eve. This will bring the potential for both River and\nsmall stream flooding as well as urban type of flooding too.\n\n* WHEN...From late Wednesday night into Friday morning.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations.\nCreeks and streams may rise out of their banks. Flooding may occur\nin poor drainage and urban areas.\n\n* ADDITIONAL DETAILS...\n- A widespread 2-4\" of rain with localized higher amounts up to 6\"\nare possible late Wednesday night into Friday morning. The bulk\nof that rain will likely occur in a 12-18 hour period on\nChristmas Eve. This will bring the potential for both River and\nsmall stream flooding as well as urban type flooding too.\n- http://www.weather.gov/safety/flood",
       "instruction": "You should monitor later forecasts and be alert for possible Flood\nWarnings. Those living in areas prone to flooding should be prepared\nto take action should flooding develop."
     },
     {
@@ -17223,34 +17163,6 @@
       "sender": "NWS Los Angeles/Oxnard CA",
       "description": "* WHAT...Heavy snow. Additional snow accumulations up to two inches.\nAdditional snow accumulations up to three   inches at high\nelevations, with one inch possible on the Tejon Pass. Damaging\nwinds gusting as high as 60 to 70 mph. Higher mountain roads will\nhave an increased risk for icy conditions tonight through Monday\nmorning due to colder air, including Interstate 5 near the\nGrapevine.\n\n* WHERE...Interstate 5 Corridor and Northern Ventura County\nMountains.\n\n* WHEN...Until 9 AM PST Tuesday.\n\n* IMPACTS...Plan on slippery road conditions. The hazardous\nconditions will impact the Tuesday morning commute. Strong winds\ncould cause extensive damage to trees and power lines. Roads, and\nespecially bridges and overpasses, will likely become slick and\nhazardous. Visibilities may drop below 1/4 mile due to falling and\nblowing snow. Whiteout conditions are expected and will make travel\ntreacherous and potentially life-threatening.",
       "instruction": "If you must travel, keep an extra flashlight, food, and water in your\nvehicle in case of an emergency. The latest road conditions for the\nstate you are calling from can be obtained by calling 5 1 1.\n\nPersons should delay all travel if possible. If travel is absolutely\nnecessary, drive with extreme caution and be prepared for sudden\nchanges in visibility. Leave plenty of room between you and the\nmotorist ahead of you, and allow extra time to reach your\ndestination. Avoid sudden braking or acceleration, and be especially\ncautious on hills or when making turns. Make sure your car is\nwinterized and in good working order.\n\nPersons should consider delaying all travel. Motorists should use\nextreme caution if travel is absolutely necessary."
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.026d276b7bff568ce02ce0f524471177d5034a9b.002.1",
-      "event": "High Wind Warning",
-      "headline": "High Wind Warning issued December 21 at 8:47PM PST until December 22 at 10:00AM PST by NWS Hanford CA",
-      "severity": "Severe",
-      "urgency": "Expected",
-      "certainty": "Likely",
-      "area": "Mojave Desert Slopes",
-      "sent": "2026-12-21T20:47:00-08:00",
-      "expires": "2026-12-22T10:00:00-08:00",
-      "sender": "NWS Hanford CA",
-      "description": "* WHAT...West to Northwest winds 30 to 40 mph with gusts up to 65 mph\nexpected.\n\n* WHERE...Mojave Desert Slopes, including the city of Mojave.\n\n* WHEN...Until 10 AM PST Tuesday.\n\n* IMPACTS...Travel will be difficult, especially for high profile\nvehicles.\n\n* ADDITIONAL DETAILS...Impacted highways include US Highway 395 and\nCalifornia State Routes 14, 58, and 178.",
-      "instruction": "People are urged to secure loose objects that could be blown around\nor damaged by the wind."
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.026d276b7bff568ce02ce0f524471177d5034a9b.001.1",
-      "event": "Freeze Warning",
-      "headline": "Freeze Warning issued December 21 at 8:47PM PST until December 23 at 9:00AM PST by NWS Hanford CA",
-      "severity": "Severe",
-      "urgency": "Expected",
-      "certainty": "Likely",
-      "area": "Los Banos - Dos Palos; Merced - Madera - Mendota; Planada - Le Grand - Snelling; Coalinga - Avenal; West Side of Fresno and Kings Counties; Caruthers - San Joaquin - Selma; Fresno-Clovis; Buttonwillow - Lost Hills - I5; Delano-Wasco-Shafter; Hanford - Corcoran - Lemoore; Visalia - Porterville - Reedley; Bakersfield; Southeast San Joaquin Valley; South End San Joaquin Valley",
-      "sent": "2026-12-21T20:47:00-08:00",
-      "expires": "2026-12-23T09:00:00-08:00",
-      "sender": "NWS Hanford CA",
-      "description": "* WHAT...Sub-freezing temperatures as low as 28 expected.\n\n* WHERE...Across the San Joaquin Valley\n\n* WHEN...From 2 AM to 9 AM PST Wednesday.\n\n* IMPACTS...Frost and freeze conditions could kill crops, other\nsensitive vegetation and possibly damage unprotected outdoor\nplumbing.",
-      "instruction": "Take steps now to protect tender plants from the cold."
     }
   ],
   "outages": [
@@ -17258,7 +17170,7 @@
       "code": "TN",
       "name": "Tunisia",
       "events": 2,
-      "score": 40403139895.876396,
+      "score": 40445419211.49463,
       "signals": [
         "ping-slash24",
         "bgp"
@@ -17277,7 +17189,7 @@
       "code": "BR",
       "name": "Brazil",
       "events": 1,
-      "score": 16786.282447989586,
+      "score": 16796.95056521106,
       "signals": [
         "bgp"
       ]
@@ -17286,7 +17198,7 @@
       "code": "MV",
       "name": "Maldives",
       "events": 4,
-      "score": 12289.340101522845,
+      "score": 12304.568527918784,
       "signals": [
         "bgp"
       ]
@@ -17295,7 +17207,7 @@
       "code": "KP",
       "name": "North Korea",
       "events": 4,
-      "score": 10295.454545454544,
+      "score": 10431.81818181818,
       "signals": [
         "bgp"
       ]
@@ -17304,7 +17216,7 @@
       "code": "ER",
       "name": "Eritrea",
       "events": 4,
-      "score": 9354.545454545454,
+      "score": 9481.818181818182,
       "signals": [
         "bgp"
       ]
@@ -17313,7 +17225,7 @@
       "code": "PW",
       "name": "Palau",
       "events": 4,
-      "score": 8575,
+      "score": 8691.666666666666,
       "signals": [
         "bgp"
       ]
@@ -17322,7 +17234,7 @@
       "code": "KM",
       "name": "Comoros",
       "events": 4,
-      "score": 8298.387096774191,
+      "score": 8411.290322580644,
       "signals": [
         "bgp"
       ]
@@ -17331,7 +17243,7 @@
       "code": "GW",
       "name": "Guinea-Bissau",
       "events": 4,
-      "score": 8298.387096774191,
+      "score": 8411.290322580644,
       "signals": [
         "bgp"
       ]
@@ -17340,7 +17252,7 @@
       "code": "KI",
       "name": "Kiribati",
       "events": 4,
-      "score": 8018.181818181818,
+      "score": 8127.272727272727,
       "signals": [
         "bgp"
       ]
@@ -17349,7 +17261,7 @@
       "code": "NR",
       "name": "Nauru",
       "events": 4,
-      "score": 7145.833333333335,
+      "score": 7243.055555555557,
       "signals": [
         "bgp"
       ]
@@ -17367,7 +17279,7 @@
       "code": "TO",
       "name": "Tonga",
       "events": 4,
-      "score": 6351.851851851851,
+      "score": 6438.271604938271,
       "signals": [
         "bgp"
       ]
@@ -17376,7 +17288,7 @@
       "code": "TV",
       "name": "Tuvalu",
       "events": 4,
-      "score": 6198.795180722891,
+      "score": 6283.1325301204815,
       "signals": [
         "bgp"
       ]
@@ -17385,7 +17297,7 @@
       "code": "FM",
       "name": "Federated States Of Micronesia",
       "events": 4,
-      "score": 6198.795180722891,
+      "score": 6283.1325301204815,
       "signals": [
         "bgp"
       ]
@@ -18138,8 +18050,8 @@
       "url": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1",
       "hnUrl": "https://news.ycombinator.com/item?id=50999227",
       "by": "ubutler",
-      "score": 1527,
-      "comments": 465,
+      "score": 1559,
+      "comments": 469,
       "time": 1797896060000,
       "text": ""
     },
@@ -18150,8 +18062,8 @@
       "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
       "hnUrl": "https://news.ycombinator.com/item?id=51000839",
       "by": "0xbadcafebee",
-      "score": 357,
-      "comments": 146,
+      "score": 376,
+      "comments": 156,
       "time": 1797905896000,
       "text": ""
     },
@@ -18162,8 +18074,8 @@
       "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
       "hnUrl": "https://news.ycombinator.com/item?id=51000756",
       "by": "tocariimaa",
-      "score": 382,
-      "comments": 88,
+      "score": 392,
+      "comments": 90,
       "time": 1797905443000,
       "text": ""
     },
@@ -18174,8 +18086,8 @@
       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "hnUrl": "https://news.ycombinator.com/item?id=50995718",
       "by": "_hmj",
-      "score": 1107,
-      "comments": 1243,
+      "score": 1109,
+      "comments": 1245,
       "time": 1797881762000,
       "text": "System card: https:&#x2F;&#x2F;assets.claude.com&#x2F;7996e9381a207d0a7254bfc3aa6d8a39cb..."
     },
@@ -18186,81 +18098,81 @@
       "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
       "hnUrl": "https://news.ycombinator.com/item?id=50999634",
       "by": "acossta",
-      "score": 279,
+      "score": 290,
       "comments": 49,
       "time": 1797898179000,
       "text": ""
     },
     {
-      "id": 50996047,
+      "id": 51002442,
       "rank": 6,
+      "title": "Claude won't finish an XSS audit on my own website without \"Defense Access\"",
+      "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+      "hnUrl": "https://news.ycombinator.com/item?id=51002442",
+      "by": "hoodied",
+      "score": 15,
+      "comments": 1,
+      "time": 1797919514000,
+      "text": ""
+    },
+    {
+      "id": 50996047,
+      "rank": 7,
       "title": "Upload your agent logs to accelerate open-source LLM research",
       "url": "https://commontraces.org/",
       "hnUrl": "https://news.ycombinator.com/item?id=50996047",
       "by": "MonLiH",
-      "score": 615,
-      "comments": 232,
+      "score": 625,
+      "comments": 233,
       "time": 1797882757000,
       "text": "See also https:&#x2F;&#x2F;www.jonat.li&#x2F;writing&#x2F;share-your-traces"
     },
     {
       "id": 51000903,
-      "rank": 7,
+      "rank": 8,
       "title": "Anthropic and Opus 5.6 safeguards block researching your own family tree",
       "url": "https://news.ycombinator.com/item?id=51000903",
       "hnUrl": "https://news.ycombinator.com/item?id=51000903",
       "by": "epsteingpt",
-      "score": 196,
-      "comments": 26,
+      "score": 208,
+      "comments": 28,
       "time": 1797906342000,
       "text": "Ran this gist verbatim for my family tree: https:&#x2F;&#x2F;gist.github.com&#x2F;steveruizok&#x2F;9741dbc3726334adbc037f7316aa1914 \"Opus 5.6&#x27;s safeguards stopped the response above\""
     },
     {
       "id": 50993391,
-      "rank": 8,
+      "rank": 9,
       "title": "Pi Roam",
       "url": "https://pi.dev/roam",
       "hnUrl": "https://news.ycombinator.com/item?id=50993391",
       "by": "warthog",
-      "score": 768,
+      "score": 769,
       "comments": 218,
       "time": 1797872756000,
       "text": ""
     },
     {
       "id": 50987780,
-      "rank": 9,
+      "rank": 10,
       "title": "Show HN: Free EU stock prices API thanks to EU reg. MiFID II",
       "url": "https://sparcero.com/apis/eu-uk-exchanges/",
       "hnUrl": "https://news.ycombinator.com/item?id=50987780",
       "by": "janmo",
-      "score": 70,
-      "comments": 10,
+      "score": 71,
+      "comments": 11,
       "time": 1797843301000,
       "text": "This is a project I started building in mid 2025 and I believe could be of interest for people building stock related apps or do backtesting on EU and UK stock market data. Under MiFIR and the older MiFID II rules stock exchanges in the EU and the UK are required to publish free of charge post-trade stock data. One example here: dmd.lseg.com&#x2F;dmd&#x2F;TurquoiseUKPost-TradeDocuments The catch is that the data is typically available only for two business days (the minimum required) and is distributed as unstandardised CSV or JSON files. This API is intended to enable easier stock price and transaction recovery, including for dates back to September 2025. ESMA, the European Securities and Markets Authority, confirmed to me that the data can be used and redistributed freely as long as no fee is charged for it. This is why the API is completely free. Gaining an indirect commercial benefit is allowed, so for example you can display the data or its derivatives freely on a website while generating revenue through ads or upsells."
     },
     {
       "id": 50999318,
-      "rank": 10,
+      "rank": 11,
       "title": "Apple Container (2025)",
       "url": "https://github.com/apple/container",
       "hnUrl": "https://news.ycombinator.com/item?id=50999318",
       "by": "based2",
-      "score": 180,
+      "score": 183,
       "comments": 34,
       "time": 1797896562000,
-      "text": ""
-    },
-    {
-      "id": 50994007,
-      "rank": 11,
-      "title": "Google Antigravity on Android and iOS",
-      "url": "https://antigravity.google/blog/antigravity-mobile/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50994007",
-      "by": "xnx",
-      "score": 446,
-      "comments": 148,
-      "time": 1797875294000,
       "text": ""
     },
     {
@@ -18270,26 +18182,38 @@
       "url": "https://mesmer.tools/free-tools/tts-generator",
       "hnUrl": "https://news.ycombinator.com/item?id=51000025",
       "by": "mesmertech",
-      "score": 103,
+      "score": 109,
       "comments": 22,
       "time": 1797900533000,
       "text": ""
     },
     {
-      "id": 51001491,
+      "id": 50994007,
       "rank": 13,
+      "title": "Google Antigravity on Android and iOS",
+      "url": "https://antigravity.google/blog/antigravity-mobile/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50994007",
+      "by": "xnx",
+      "score": 448,
+      "comments": 148,
+      "time": 1797875294000,
+      "text": ""
+    },
+    {
+      "id": 51001491,
+      "rank": 14,
       "title": "Show HN: Pi, Claude Code and OpenCode plugin that switches when you hit refusals",
       "url": "https://github.com/day50-dev/unrefuse",
       "hnUrl": "https://news.ycombinator.com/item?id=51001491",
       "by": "kristopolous",
-      "score": 27,
+      "score": 32,
       "comments": 1,
       "time": 1797910765000,
       "text": ""
     },
     {
       "id": 50960488,
-      "rank": 14,
+      "rank": 15,
       "title": "Vending-Bench 3",
       "url": "https://andonlabs.com/evals/vending-bench-3",
       "hnUrl": "https://news.ycombinator.com/item?id=50960488",
@@ -18298,18 +18222,6 @@
       "comments": 40,
       "time": 1797646077000,
       "text": "Hi HN! I&#x27;m Lukas from Andon Labs. We just posted Vending-Bench 3 where teams of AI agents run a vending enterprise, buying and selling machines and writing their own business software. Vending-Bench was created to measure long-term coherence during a time when most AIs were terrible at this. The pace at which models have improved on this dimension in the last few months is staggering. The best models don&#x27;t show degrading performance after thousands of tool calls anymore. What’s new in Vending-Bench 3? > Expansion to more machines > Multi-agent collaboration > Better demand model > Real-world messiness: taxes, insurance, human employees, etc. > Scripting&#x2F;hooks to let agents automate their own work GPT-6.3 Astra is the clear #1. It&#x27;s the best negotiator, earning enough on its first machine to buy more and grow exponentially."
-    },
-    {
-      "id": 50999499,
-      "rank": 15,
-      "title": "Opus 5.6 blocks any research in number theory and algebraic geometry",
-      "url": "https://twitter.com/littmath/status/2135122318204526837",
-      "hnUrl": "https://news.ycombinator.com/item?id=50999499",
-      "by": "yearoftherabbit",
-      "score": 358,
-      "comments": 74,
-      "time": 1797897540000,
-      "text": ""
     }
   ],
   "local": {
@@ -18323,18 +18235,18 @@
     "timezone": "America/New_York",
     "tzAbbr": "GMT-5",
     "current": {
-      "time": "2026-12-22T01:00",
+      "time": "2026-12-22T01:15",
       "interval": 900,
-      "temperature_2m": 2.7,
-      "apparent_temperature": -1.7,
-      "relative_humidity_2m": 47,
+      "temperature_2m": 2.5,
+      "apparent_temperature": -1.9,
+      "relative_humidity_2m": 48,
       "precipitation": 0,
       "weather_code": 0,
       "cloud_cover": 0,
-      "pressure_msl": 1019.6,
-      "wind_speed_10m": 9.4,
-      "wind_direction_10m": 291,
-      "wind_gusts_10m": 25.9,
+      "pressure_msl": 1019.9,
+      "wind_speed_10m": 9.8,
+      "wind_direction_10m": 293,
+      "wind_gusts_10m": 25.6,
       "is_day": 0
     },
     "aq": {
@@ -18348,7 +18260,7 @@
       "uv_index": 0
     },
     "alerts": [],
-    "fetchedAt": "2026-12-22T06:14:39.690Z",
+    "fetchedAt": "2026-12-22T06:24:06.276Z",
     "hourly": [
       {
         "ms": 1797919200000,
