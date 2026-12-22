@@ -1,0 +1,7 @@
+name = "odin-adsb-mil"
+main = "adsb-mil-proxy.js"
+compatibility_date = "2026-12-01"
+
+# Optional: lock the relay to your own Odin origin.
+# [vars]
+# ALLOWED_ORIGIN = "https://your-odin-site.pages.dev"

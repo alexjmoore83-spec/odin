@@ -1,0 +1,117 @@
+{
+  "name": "Odin — Global Watch",
+  "short_name": "Odin",
+  "description": "Neon deep-space global watch: earthquakes, disasters, outbreaks, space weather, launches, markets, in-app live TV, military aircraft, foreign influence attribution and geopolitical overlays in one command deck.",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#04050e",
+  "theme_color": "#05060f",
+  "categories": [
+    "news",
+    "utilities",
+    "productivity"
+  ],
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Command Map",
+      "short_name": "Map",
+      "description": "Open the orbital command map",
+      "url": "./index.html#map",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Intel Desk",
+      "short_name": "Intel",
+      "description": "Outbreaks, disasters and live desks",
+      "url": "./index.html#intel",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Space Watch",
+      "short_name": "Space",
+      "description": "Space weather, launches and ISS",
+      "url": "./index.html#space",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Market Pulse",
+      "short_name": "Markets",
+      "description": "Fear & Greed, crypto, FX and prediction markets",
+      "url": "./index.html#markets",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "FMI Watch",
+      "short_name": "FMI",
+      "description": "Attributed foreign influence incidents and research feeds",
+      "url": "./index.html#fmi",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

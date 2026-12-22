@@ -1,0 +1,33 @@
+name: Refresh offline snapshot
+
+on:
+  schedule:
+    - cron: '17 */2 * * *'   # every 2 hours
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-snapshot
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Rebuild snapshot.json from the free live feeds
+        run: node scripts/update-snapshot.mjs
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- snapshot.json; then echo "No changes"; exit 0; fi
+          git config user.name "odin-snapshot-bot"
+          git config user.email "odin-snapshot-bot@users.noreply.github.com"
+          git add snapshot.json
+          git commit -m "Refresh offline snapshot"
+          git push

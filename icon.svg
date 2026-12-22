@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Odin">
+  <defs>
+    <clipPath id="squircle">
+      <rect width="512" height="512" rx="116" />
+    </clipPath>
+    <radialGradient id="bg" cx="50%" cy="42%" r="72%">
+      <stop offset="0" stop-color="#1a174d" />
+      <stop offset="0.48" stop-color="#0a0d28" />
+      <stop offset="1" stop-color="#04050f" />
+    </radialGradient>
+    <linearGradient id="ring" x1="64" y1="96" x2="448" y2="416" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5cf3ff" />
+      <stop offset="0.34" stop-color="#6f8cff" />
+      <stop offset="0.64" stop-color="#ff5ecb" />
+      <stop offset="0.84" stop-color="#ffb455" />
+      <stop offset="1" stop-color="#5cf3ff" />
+    </linearGradient>
+    <linearGradient id="wing" x1="64" y1="180" x2="262" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4fe9ff" />
+      <stop offset="0.42" stop-color="#637dff" />
+      <stop offset="0.76" stop-color="#b565ff" />
+      <stop offset="1" stop-color="#ff63c8" />
+    </linearGradient>
+    <linearGradient id="eye" x1="112" y1="214" x2="400" y2="314" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6af4ff" />
+      <stop offset="0.45" stop-color="#b6a4ff" />
+      <stop offset="0.75" stop-color="#ff77d2" />
+      <stop offset="1" stop-color="#ffd166" />
+    </linearGradient>
+    <radialGradient id="iris" cx="42%" cy="36%" r="70%">
+      <stop offset="0" stop-color="#fff0a8" />
+      <stop offset="0.3" stop-color="#ffbf4d" />
+      <stop offset="0.58" stop-color="#ff5fae" />
+      <stop offset="0.82" stop-color="#8b6cff" />
+      <stop offset="1" stop-color="#2e2a8f" />
+    </radialGradient>
+    <linearGradient id="orbit" x1="52" y1="132" x2="462" y2="372" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7df4ff" stop-opacity="0.1" />
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.75" />
+      <stop offset="1" stop-color="#ff7fd9" stop-opacity="0.18" />
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="16" />
+    </filter>
+    <filter id="wide" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3.2" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#squircle)">
+    <rect width="512" height="512" fill="url(#bg)" />
+    <circle cx="128" cy="128" r="128" fill="#2b6bff" opacity="0.26" filter="url(#soft)" />
+    <circle cx="404" cy="148" r="118" fill="#ff4fc4" opacity="0.2" filter="url(#soft)" />
+    <circle cx="286" cy="430" r="150" fill="#5a3dff" opacity="0.24" filter="url(#soft)" />
+
+    <!-- starfield -->
+    <g fill="#ffffff">
+      <circle cx="96" cy="214" r="2.2" opacity="0.7" />
+      <circle cx="154" cy="82" r="1.7" opacity="0.55" />
+      <circle cx="382" cy="74" r="2.4" opacity="0.8" />
+      <circle cx="434" cy="256" r="1.6" opacity="0.5" />
+      <circle cx="112" cy="372" r="2.1" opacity="0.65" />
+      <circle cx="364" cy="418" r="1.8" opacity="0.6" />
+      <circle cx="422" cy="396" r="1.4" opacity="0.5" />
+      <circle cx="72" cy="300" r="1.4" opacity="0.45" />
+      <circle cx="200" cy="428" r="1.5" opacity="0.5" />
+    </g>
+
+    <!-- orbit -->
+    <g transform="rotate(-27 256 256)">
+      <ellipse cx="256" cy="256" rx="208" ry="70" fill="none" stroke="url(#orbit)" stroke-width="3" />
+      <circle cx="464" cy="256" r="7" fill="#ffd166" filter="url(#wide)" />
+      <circle cx="48" cy="256" r="4.6" fill="#5cf3ff" filter="url(#wide)" />
+    </g>
+
+    <!-- raven wings -->
+    <g filter="url(#glow)">
+      <path d="M252 232 C210 174 150 126 66 100 C80 136 96 156 116 168 L88 172 C106 198 128 212 152 218 L130 228 C152 246 178 254 204 256 L188 266 C214 274 240 274 264 264 Z" fill="url(#wing)" stroke="#e8f6ff" stroke-opacity="0.3" stroke-width="2" />
+      <path d="M252 232 C210 174 150 126 66 100 C80 136 96 156 116 168 L88 172 C106 198 128 212 152 218 L130 228 C152 246 178 254 204 256 L188 266 C214 274 240 274 264 264 Z" fill="url(#wing)" stroke="#e8f6ff" stroke-opacity="0.3" stroke-width="2" transform="translate(512 0) scale(-1 1)" />
+    </g>
+
+    <!-- aurora ring -->
+    <circle cx="256" cy="256" r="184" fill="none" stroke="url(#ring)" stroke-width="26" opacity="0.32" filter="url(#glow)" />
+    <circle cx="256" cy="256" r="184" fill="none" stroke="url(#ring)" stroke-width="9" filter="url(#wide)" />
+    <circle cx="256" cy="256" r="158" fill="none" stroke="#9bd8ff" stroke-opacity="0.24" stroke-width="2" stroke-dasharray="2 11" stroke-linecap="round" />
+
+    <!-- all-seeing eye -->
+    <g filter="url(#glow)">
+      <path d="M116 260 C172 192 340 192 396 260 C340 328 172 328 116 260 Z" fill="#060a1e" fill-opacity="0.92" stroke="url(#eye)" stroke-width="9" stroke-linejoin="round" />
+      <circle cx="256" cy="260" r="48" fill="url(#iris)" stroke="#ffe9c9" stroke-opacity="0.55" stroke-width="2" />
+      <g stroke="#160d3d" stroke-opacity="0.35" stroke-width="3">
+        <line x1="256" y1="212" x2="256" y2="222" />
+        <line x1="256" y1="298" x2="256" y2="308" />
+        <line x1="208" y1="260" x2="218" y2="260" />
+        <line x1="294" y1="260" x2="304" y2="260" />
+        <line x1="222" y1="226" x2="229" y2="233" />
+        <line x1="283" y1="287" x2="290" y2="294" />
+        <line x1="290" y1="226" x2="283" y2="233" />
+        <line x1="229" y1="287" x2="222" y2="294" />
+      </g>
+      <circle cx="256" cy="260" r="19" fill="#050612" />
+      <circle cx="243" cy="246" r="7.5" fill="#ffffff" />
+      <circle cx="268" cy="273" r="3" fill="#ffffff" opacity="0.75" />
+    </g>
+
+    <!-- rune ticks -->
+    <g stroke="#a8ddff" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round">
+      <line x1="256" y1="58" x2="256" y2="72" />
+      <line x1="256" y1="440" x2="256" y2="454" />
+      <line x1="58" y1="256" x2="72" y2="256" />
+      <line x1="440" y1="256" x2="454" y2="256" />
+    </g>
+  </g>
+</svg>
