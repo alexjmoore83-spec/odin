@@ -2101,7 +2101,7 @@
   function drawFmiLayer(group) {
     const fmi = fmiDataset();
     if (!fmi) return;
-    const top = (fmi.targets || []).filter((t) => Number.isFinite(t.lat) && Number.isFinite(t.lon)).slice(0, 24);
+    const top = (fmi.targets || []).filter((t) => Number.isFinite(t.lat) && Number.isFinite(t.lon));
     const max = Math.max(1, ...top.map((t) => t.count));
     top.forEach((t) => {
       const p = MAP.project(t.lat, t.lon);
@@ -2947,15 +2947,16 @@
       stateEl.className = `badge ${m.liveError ? 'badge--gold' : 'badge--green'}`;
       stateEl.textContent = m.liveError ? 'STALE' : 'LIVE';
     }
+    const newest = items.slice(0, 10);
     if (meta) {
-      meta.textContent = `From Iran Alert's public API · refreshed ${timeAgo(m.liveUpdated)} · ${items.length} loaded${m.liveHasMore ? ' of newest' : ''} · click any item to read it and its linked posts inside Odin.`;
+      meta.textContent = `Latest ${newest.length} of ${items.length} loaded from Iran Alert's public API · refreshed ${timeAgo(m.liveUpdated)} · click any item to read it and its linked posts inside Odin.`;
     }
     list.textContent = '';
     if (!items.length) {
       list.appendChild(el('li', 'empty-state', 'No recent Iran Alert items right now.'));
       return;
     }
-    items.slice(0, 16).forEach((item, idx) => {
+    newest.forEach((item, idx) => {
       const group = m.liveNewUntil && m.liveNewUntil.get(mahsaLiveId(item)) > Date.now() ? 'alert' : mahsaGroupById(item.layerId);
       const label = mahsaLabelById(item.layerId);
       const li = el('li');
@@ -3755,7 +3756,7 @@
     $('count-hazards').textContent = String(c('hazard'));
     $('count-outbreaks').textContent = String(c('outbreak'));
     const fmi = fmiDataset();
-    const fmiCount = fmi ? (fmi.targets || []).filter((t) => Number.isFinite(t.lat) && Number.isFinite(t.lon)).slice(0, 24).length : 0;
+    const fmiCount = fmi ? (fmi.targets || []).filter((t) => Number.isFinite(t.lat) && Number.isFinite(t.lon)).length : 0;
     $('count-fmi').textContent = String(fmiCount);
     const countIran = $('count-iran');
     if (countIran) {
