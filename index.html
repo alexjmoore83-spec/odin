@@ -590,7 +590,7 @@
             </div>
 
             <div class="iran-layout">
-              <aside class="panel iran-layers" aria-label="Iran Alert map layers and place results">
+              <aside class="panel iran-layers" aria-label="Iran Alert map layers">
                 <div class="section-head">
                   <div>
                     <div class="eyebrow eyebrow--red">LAYER CHOOSER</div>
@@ -604,13 +604,6 @@
                 <div id="iran-layer-list" class="iran-layer-list">
                   <p class="empty-state">Loading layers…</p>
                 </div>
-                <div class="iran-results-head">
-                  <span class="eyebrow">PLACES</span>
-                  <span id="iran-results-count" class="count-tag mono">—</span>
-                </div>
-                <ul id="iran-results" class="iran-results">
-                  <li class="empty-state">Loading places…</li>
-                </ul>
               </aside>
 
               <div class="iran-map-wrap">
@@ -651,6 +644,18 @@
                   <span><i class="legend-dot iran-dot--site"></i>Sites</span>
                   <span class="iran-legend__hint">Drag to pan · double-click or +/− to zoom · click any dot to open in-app</span>
                 </div>
+                <section class="panel iran-places" aria-label="Iran Alert place results">
+                  <div class="iran-results-head">
+                    <div>
+                      <div class="eyebrow eyebrow--red">PLACES</div>
+                      <h2 class="section-title">Places on the map</h2>
+                    </div>
+                    <span id="iran-results-count" class="count-tag mono">—</span>
+                  </div>
+                  <ul id="iran-results" class="iran-results">
+                    <li class="empty-state">Loading places…</li>
+                  </ul>
+                </section>
               </div>
             </div>
           </div>
