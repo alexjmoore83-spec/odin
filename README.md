@@ -3,7 +3,7 @@
 <h1 align="center">Odin — Global Watch</h1>
 
 <p align="center"><b>Live world monitoring in one free app.</b><br>
-News, disasters, weather, outbreaks, space, markets, internet outages, cyber threats and influence operations — updated automatically, readable without leaving the app.</p>
+News, disasters, weather, outbreaks, space, markets, Iran Alert map & live feed, internet outages, cyber threats and influence operations — updated automatically, readable without leaving the app.</p>
 
 <p align="center">
   <a href="https://alexjmoore83-spec.github.io/odin/"><b>▶ Open Odin in your browser</b></a> ·
@@ -23,7 +23,7 @@ News, disasters, weather, outbreaks, space, markets, internet outages, cyber thr
 | **iPhone / iPad** | Open the link in Safari → **Share** → **Add to Home Screen**. Odin opens full-screen like an app. |
 | **Android** | Open the link in Chrome → **⋮** → **Install app** / **Add to Home screen**. |
 | **Windows / Linux / ChromeOS** | Open the link in Chrome or Edge → click the **install** icon in the address bar. |
-| **Mac (Apple Silicon: M1–M4 and later)** | Download **`Odin-1.0.0-AppleSilicon.dmg`** from [Releases](https://github.com/alexjmoore83-spec/odin/releases/latest), open it and drag **Odin** into **Applications**. |
+| **Mac (Apple Silicon: M1–M4 and later)** | Download the latest **`Odin-<version>-AppleSilicon.dmg`** from [Releases](https://github.com/alexjmoore83-spec/odin/releases/latest), open it and drag **Odin** into **Applications**. |
 
 ### Mac app: first launch
 
