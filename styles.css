@@ -790,6 +790,10 @@ h1, h2, h3, p, ul, ol { margin-top: 0; }
   .top-actions { gap: 5px; }
   .icon-btn { width: 36px; height: 36px; border-radius: 11px; }
 }
+@media (min-width: 620px) {
+  #mahsa-panel .event-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #mahsa-panel .event-list > .empty-state { grid-column: 1 / -1; }
+}
 @media (min-width: 680px) {
   .intel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tv-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1418,6 +1422,8 @@ body.reader-open { overflow: hidden; }
 .iran-dot--notice { fill: var(--map-gold); color: var(--map-gold); }
 .iran-dot--site { fill: var(--map-cyan); opacity: 0.6; color: var(--map-cyan); }
 .mahsa-panel { --panel-accent: rgba(255, 95, 122, 0.65); padding: 15px 13px 13px; }
+.map-primary > .mahsa-panel { margin-top: 12px; padding: 15px 14px 14px; }
+#mahsa-panel .event-list { gap: 8px 9px; }
 .mahsa-panel .section-head { padding: 0 2px; }
 .mahsa-panel__head-right { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
 .mahsa-panel__head-right .text-link { font-size: 10px; }
