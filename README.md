@@ -68,7 +68,7 @@ Deep links open a specific tab: `#map`, `#intel`, `#space`, `#markets`, `#fmi`, 
 
 | Tab | Signals |
 | --- | --- |
-| **Map** | A running **world news ticker** under the map and a **Top headlines** media-monitor panel (10 free outlets, live), plus an orbital map with USGS earthquakes, GDACS + NASA EONET hazards, WHO outbreak pins, live ISS position, toggleable Chokepoints, Conflict Zone and FMI target overlays, plus an optional live adsb.lol military-aircraft layer. Region presets for Global, Americas, Europe, MENA and Asia-Pac. Click any marker for details and a primary-source link. |
+| **Map** | A running **world news ticker** under the map and a **Top headlines** media-monitor panel (10 free outlets, live), plus an orbital map with USGS earthquakes, GDACS + NASA EONET hazards, WHO outbreak pins, live ISS position, toggleable Chokepoints, Conflict Zone, FMI target and **Mahsa Alert Iran places** overlays, plus an optional live adsb.lol military-aircraft layer. Region presets for Global, Americas, Europe, MENA, **Iran** and Asia-Pac. A live **Mahsa Alert · Iran** panel under the event stream lists recent reports and opens each item and its linked X/Telegram posts entirely inside Odin. Click any marker for details and a primary-source link. |
 | **Intel** | WHO Disease Outbreak News, GDACS disaster alerts, 15 official YouTube live news desks (played **inside Odin**), and a merged searchable newswire (10 world news outlets, WHO, GDACS, NASA EONET, Spaceflight News). |
 | **Space** | NOAA SWPC planetary K-index dial, 3-day R/S/G scales forecast, latest bulletins, upcoming rocket launches with live countdowns, and ISS telemetry. Each launch card opens its human launch page on **Space Launch Now**, with a **Go4Liftoff** lookup link — never the raw Launch Library API JSON URL. |
 | **Markets** | Crypto Fear & Greed gauge with 8-day history, CoinGecko crypto pulse, USD FX rates and Polymarket predictions. |
@@ -127,7 +127,7 @@ The first page (**Map**) carries a running headline banner directly under the wo
 
 Every clickable card and link opens inside Odin rather than spawning a browser tab automatically:
 
-- **API-backed items** show the structured record in-app: earthquakes, GDACS disasters, NASA EONET events, WHO outbreak briefs, merged newswire headlines, upcoming launches (provider, rocket, pad, countdown, mission description, image), Polymarket odds, FMI research articles, FMI realtime-wire headlines and all 360 attributed incident records (including their DISARM techniques).
+- **API-backed items** show the structured record in-app: earthquakes, GDACS disasters, NASA EONET events, WHO outbreak briefs, merged newswire headlines, upcoming launches (provider, rocket, pad, countdown, mission description, image), Polymarket odds, FMI research articles, FMI realtime-wire headlines, all 360 attributed incident records (including their DISARM techniques), and Mahsa Alert Iran places, field reports and their **linked X/Telegram posts** (text, author, time and media fetched from Mahsa Alert's public post cache and rendered inline).
 - **OSoMe tool cards and reference links** show an in-app description from Odin's resource directory. External sites generally block embedding (CORS, `X-Frame-Options` and CSP `frame-ancestors`), so Odin cannot legally force their pages into the app; it shows the information it has and offers an explicit **Open original** button as the only way to leave the app.
 - **Local project files** such as `worker/adsb-mil-proxy.js` are read and displayed as code inside the reader.
 - **Reader header** shows the source live state: `LIVE · updated …`, `SNAPSHOT FALLBACK · checked …`, `OFFLINE` or `REFRESHING LIVE…`. If a background refresh arrives while the reader is open, its contents update in place.
@@ -157,10 +157,24 @@ Every clickable card and link opens inside Odin rather than spawning a browser t
 | Internet outages | IODA, Georgia Tech | Country outage summary, last 24h |
 | Cyber | NIST NVD CVE API 2.0 | CISA KEV additions (30 days) + new CRITICAL CVEs (3 days) |
 | Trending | Wikimedia pageviews + Wikipedia REST summaries | Yesterday's most-read English articles |
+| Mahsa Alert places | Mahsa Alert open layers (GitHub, CC BY 4.0) | 26 selected layers compacted into `mahsa-ir.json` by `scripts/update-mahsa.mjs`, rebuilt every 2 hours when source hashes change |
+| Mahsa Alert live feed | `api.mahsaalert.app/api/v1/features/feed` | Newest reports, strikes, protests and notices; refreshed every 30 seconds while the Map tab is visible; item detail opened via `/api/v1/features/{publicId}` |
+| Mahsa Alert social posts | `s3.mahsaalert.app` public post cache | X `/tweets/v1/{id}.json` and Telegram `/telegram/v1/{channel}/{post}.json` fetched in-app when a place or live item is opened |
 | Tech | Hacker News Firebase API | Top 15 stories |
 | MIL aircraft | adsb.lol `/v2/mil` via **your own free Cloudflare Worker** | See below |
 
 **Static reference layers:** 11 chokepoints (EIA/PortWatch-style strategic maritime straits) and 10 conflict zones are hand-curated situational reference overlays baked into `data.js`. They are **not real-time intelligence** and polygons are approximate. The FMI incident dataset is likewise a historical research release bundled into `snapshot.json` — the live FMI wire and research feed around it refresh, but new attributed dataset releases require re-running `scripts/update-snapshot.mjs`.
+
+## Mahsa Alert — Iran places, live feed and in-app social fetch
+
+Odin integrates [Mahsa Alert](https://mahsaalert.app/) (mahsanet) as an Iran-focused map layer and live feed. Everything is fetched and read **inside Odin** — no external tab is opened to view a place or its linked social posts.
+
+- **Map layer (`Iran · Mahsa`, 5,091 places):** a compact static copy of 26 Mahsa Alert layers (field reports, citizen reports, strikes, protests, remembered names, ceremonies, checkpoints, notices, evacuation areas, nuclear/missile/air-defence/radar/airbase sites, police, Basij, judicial and intelligence facilities, etc.). Huge layers are evenly capped and the heaviest layers are represented by a sampled subset. Each marker opens the in-app reader with the name, Farsi name, summary, city/province, Eastern Time, coordinates, verification tag and linked social URLs.
+- **Iran region preset:** the map's **Iran** chip frames the country and switches the layer on. **Show on map →** in the live panel does the same.
+- **Live panel (`Mahsa Alert · Iran` under the Map event stream):** polls Mahsa Alert's public feed (`/api/v1/features/feed?limit=24`) every 30 seconds while the Map tab is visible. Clicking an item fetches `/api/v1/features/{publicId}` and opens a full reader sheet — still inside Odin.
+- **In-app social fetch:** sources on a place/report are parsed for X and Telegram links. The reader fetches Mahsa Alert's public post cache (`s3.mahsaalert.app`: `tweets/v1/{id}.json` or `telegram/v1/{channel}/{post}.json`) and renders author, handle, Eastern Time, post text and media (or a clear fallback if a post is not cached yet). No X or Telegram API keys, accounts or embeds are used; Odin never navigates to the external post automatically.
+- **Updates:** `scripts/update-mahsa.mjs` (run by the 2-hourly GitHub Action) reads Mahsa Alert's published `state.json`; if any selected layer hash changed it rebuilds `mahsa-ir.json`. The builder keeps the previous file if a source download fails.
+- **Credit & limits:** data and social posts from Mahsa Alert (<https://mahsaalert.app/>, <https://github.com/mahsanet/mahsa-alert-layers>), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Odin republishes the open layer snapshots in compact form with attribution. Field and citizen reports are **unverified user submissions**, and live items are third-party reports — they are not Odin findings or independently verified by Odin.
 
 ## FMI tab — data, licences and limits
 
@@ -264,11 +278,13 @@ config.js                  optional adsb.lol relay URL
 manifest.json              PWA manifest + shortcuts (#map, #intel, #space, #markets, #fmi)
 sw.js                      offline shell service worker
 snapshot.json              offline fallback data (including FMI dataset, research news + realtime wire)
+mahsa-ir.json              Mahsa Alert Iran places (CC BY 4.0, built by scripts/update-mahsa.mjs)
 icon.svg / icon-*.png      Odin app icon set
 assets/fonts/              Space Grotesk + JetBrains Mono (latin subsets)
 worker/adsb-mil-proxy.js   Cloudflare Worker relay (CORS + edge cache)
 worker/wrangler.toml       optional Wrangler config
 scripts/update-snapshot.mjs offline snapshot builder (feeds + FMI + DISARM + research watch + wire)
+scripts/update-mahsa.mjs   Mahsa Alert Iran places builder (CC BY 4.0 layers → mahsa-ir.json)
 ```
 
 ## How fallbacks work

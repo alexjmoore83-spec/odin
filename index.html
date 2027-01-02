@@ -79,6 +79,7 @@
                 <button type="button" class="chip" data-region="americas" role="tab" aria-selected="false">Americas</button>
                 <button type="button" class="chip" data-region="europe" role="tab" aria-selected="false">Europe</button>
                 <button type="button" class="chip" data-region="mena" role="tab" aria-selected="false">MENA</button>
+                <button type="button" class="chip" data-region="iran" role="tab" aria-selected="false">Iran</button>
                 <button type="button" class="chip" data-region="asia" role="tab" aria-selected="false">Asia-Pac</button>
               </div>
             </div>
@@ -113,6 +114,7 @@
                 <g id="map-conflict"></g>
                 <g id="map-chokes"></g>
                 <g id="map-fmi"></g>
+                <g id="map-iran"></g>
                 <g id="map-pins"></g>
                 <g id="map-mil"></g>
                 <g id="map-crosshair" class="map-crosshair" hidden>
@@ -158,6 +160,9 @@
                 </button>
                 <button type="button" class="layer-toggle" data-layer="fmi" aria-pressed="false" aria-label="Toggle FMI attributed-incident targets">
                   <span class="layer-icon layer-icon--fmi" aria-hidden="true"></span><span class="layer-name">FMI targets</span><span class="layer-count mono" id="count-fmi">0</span>
+                </button>
+                <button type="button" class="layer-toggle" data-layer="iran" aria-pressed="false" aria-label="Toggle Mahsa Alert Iran places layer">
+                  <span class="layer-dot layer-dot--iran"></span><span class="layer-name">Iran · Mahsa</span><span class="layer-count mono" id="count-iran">—</span>
                 </button>
                 <button type="button" class="layer-toggle" data-layer="mil" aria-pressed="false" id="mil-layer-toggle">
                   <span class="layer-icon layer-icon--mil" aria-hidden="true">✈</span><span class="layer-name">MIL</span><span class="layer-count mono" id="count-mil">SETUP</span>
@@ -247,6 +252,24 @@
                 <span class="kpi__label">NOAA Kp index</span>
               </div>
             </div>
+
+            <section class="panel mahsa-panel" id="mahsa-panel" aria-label="Mahsa Alert Iran live feed and social posts">
+              <div class="section-head">
+                <div>
+                  <div class="eyebrow eyebrow--red">MAHSA ALERT · IRAN LIVE</div>
+                  <h2 class="section-title">Iran alerts &amp; social posts</h2>
+                </div>
+                <div class="mahsa-panel__head-right">
+                  <span id="mahsa-live-state" class="badge badge--muted">SYNC</span>
+                  <button id="mahsa-show-map" class="text-link text-link--btn" type="button">Show on map →</button>
+                </div>
+              </div>
+              <p id="mahsa-live-meta" class="mahsa-panel__meta mono">Live field reports, citizen reports and linked social posts — fetched and read inside Odin.</p>
+              <ul id="mahsa-live-list" class="event-list">
+                <li class="empty-state">Loading Mahsa Alert live feed…</li>
+              </ul>
+              <p class="mahsa-panel__credit">Places, alerts and social posts from <strong>Mahsa Alert</strong> (mahsaalert.app), CC BY 4.0. Field and citizen reports are user submissions, not Odin findings.</p>
+            </section>
 
             <section class="panel stream-panel">
               <div class="section-head">
