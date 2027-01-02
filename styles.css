@@ -312,12 +312,25 @@ h1, h2, h3, p, ul, ol { margin-top: 0; }
 .map-readout__label { display: inline-flex; align-items: center; gap: 6px; color: #c5f2ff; }
 .live-pip { width: 5px; height: 5px; border-radius: 50%; background: var(--map-cyan); box-shadow: 0 0 8px var(--map-cyan); animation: statusPulse 1.8s ease-in-out infinite; }
 .world-svg { display: block; width: 100%; aspect-ratio: 2 / 1; background: #040816; cursor: crosshair; overflow: hidden; }
+.map-card.is-iran .world-svg { aspect-ratio: 47 / 40; }
+.map-zoom { position: absolute; top: 44px; right: 13px; z-index: 7; display: flex; flex-direction: column; gap: 5px; }
+.map-zoom__btn { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; border-radius: 10px; border: 1px solid rgba(125, 174, 255, 0.26); background: rgba(7, 12, 28, 0.82); color: #d9efff; font-family: var(--font-mono); font-size: 16px; font-weight: 700; line-height: 1; cursor: pointer; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.9); transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease; }
+.map-zoom__btn:hover { border-color: rgba(92, 236, 255, 0.55); background: rgba(11, 22, 46, 0.92); color: #fff; }
+.map-zoom__btn:active { transform: scale(0.94); }
+.map-zoom__btn--wide { width: auto; height: 24px; padding: 0 8px; font-size: 8px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.world-svg.is-dragging { cursor: grabbing; }
+@media (max-width: 719px) { .map-zoom { top: 38px; right: 10px; } .map-card.is-iran .world-svg { aspect-ratio: 47 / 40; } }
 #oceanStopA { stop-color: var(--map-ocean-1); }
 #oceanStopB { stop-color: var(--map-ocean-2); }
 #landStopA { stop-color: var(--map-land-1); }
 #landStopB { stop-color: var(--map-land-2); }
+#iranOceanStopA { stop-color: var(--map-ocean-1); }
+#iranOceanStopB { stop-color: var(--map-ocean-2); }
+#iranLandStopA { stop-color: var(--map-land-1); }
+#iranLandStopB { stop-color: var(--map-land-2); }
 .land-path { fill: url(#landGrad); stroke: var(--map-land-stroke); stroke-width: 0.7px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-#map-land { filter: drop-shadow(0 0 3px rgba(66, 158, 255, 0.4)); }
+.iran-svg .land-path { fill: url(#iranLandGrad); }
+#map-land, #iran-land { filter: drop-shadow(0 0 3px rgba(66, 158, 255, 0.4)); }
 .grid-line { stroke: var(--map-grid); stroke-width: 0.6px; vector-effect: non-scaling-stroke; fill: none; }
 .grid-line--equator { stroke: rgba(116, 200, 255, 0.3); stroke-dasharray: 4 4; }
 .grid-line--tropic { stroke: rgba(116, 200, 255, 0.18); stroke-dasharray: 2 5; }
@@ -714,7 +727,7 @@ h1, h2, h3, p, ul, ol { margin-top: 0; }
 /* ═════════════════ TAB BAR / TOAST ═════════════════ */
 .tab-bar {
   position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 50; transform: translateX(-50%);
-  width: min(calc(100vw - 20px), 570px); height: var(--tab-h); padding: 6px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: min(calc(100vw - 20px), 570px); height: var(--tab-h); padding: 6px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
   border-radius: 23px; border: 1px solid var(--border); background: rgba(7, 11, 27, 0.86);
   box-shadow: 0 22px 50px -14px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 36px -20px rgba(92, 236, 255, 0.65);
   backdrop-filter: blur(22px) saturate(145%); -webkit-backdrop-filter: blur(22px) saturate(145%);
@@ -1299,7 +1312,7 @@ body.reader-open { overflow: hidden; }
 .layer-icon--fmi { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--map-magenta); background: rgba(255, 103, 200, 0.24); box-shadow: 0 0 8px rgba(255, 103, 200, 0.7); }
 
 /* ═════════════════ 6-TAB DOCK + FMI RESPONSIVE ═════════════════ */
-.tab-bar { grid-template-columns: repeat(6, minmax(0, 1fr)); width: min(calc(100vw - 20px), 660px); }
+.tab-bar { grid-template-columns: repeat(7, minmax(0, 1fr)); width: min(calc(100vw - 20px), 760px); }
 .tab-btn { min-width: 0; padding: 0 2px; }
 
 @media (min-width: 640px) {
@@ -1394,11 +1407,11 @@ body.reader-open { overflow: hidden; }
 }
 
 
-/* ═════════════════ MAHSA ALERT · IRAN LAYER & LIVE PANEL ═════════════════ */
+/* ═════════════════ IRAN ALERT · IRAN LAYER & LIVE PANEL ═════════════════ */
 .iran-place { cursor: pointer; }
-.iran-place .iran-dot { pointer-events: none; stroke: rgba(4, 8, 22, 0.72); stroke-width: 0.16px; vector-effect: non-scaling-stroke; }
-.iran-place:hover .iran-dot, .iran-place:focus-visible .iran-dot { filter: brightness(1.35) drop-shadow(0 0 2px currentColor); }
-.iran-place:focus-visible { outline: none; }
+.iran-place.iran-dot { pointer-events: all; stroke: rgba(4, 8, 22, 0.8); stroke-width: 0.8px; vector-effect: non-scaling-stroke; transition: filter 0.12s ease; }
+.iran-place.iran-dot:hover, .iran-place.iran-dot:focus-visible { filter: brightness(1.45) drop-shadow(0 0 3px currentColor); }
+.iran-place:focus-visible { outline: none; stroke: #fff; stroke-width: 1.4px; }
 .iran-dot--alert { fill: var(--map-amber); color: var(--map-amber); }
 .iran-dot--strike { fill: var(--map-red); color: var(--map-red); }
 .iran-dot--civic { fill: var(--map-magenta); color: var(--map-magenta); }
@@ -1434,3 +1447,85 @@ body.reader-open { overflow: hidden; }
 .mahsa-post__fallback { margin: 0; font-size: 11.5px; line-height: 1.5; color: var(--reader-muted, #9db1d8); overflow-wrap: anywhere; }
 .mahsa-post__url { font-family: var(--font-mono); font-size: 9px; color: var(--reader-dim, #7489b3); overflow-wrap: anywhere; }
 .info-reader__title[dir='rtl'] { direction: rtl; text-align: right; }
+
+
+/* ═════════════════ IRAN ALERT TAB ═════════════════ */
+.iran-tab { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+.iran-main, .iran-side { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.iran-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 9px 12px; flex-wrap: wrap; padding: 10px 12px; border-radius: 16px; }
+.iran-toolbar .chip-row { margin: 0; }
+.iran-toolbar__right { display: flex; align-items: center; gap: 8px; flex: 1 1 240px; justify-content: flex-end; flex-wrap: wrap; }
+#iran-search { flex: 1 1 170px; max-width: 330px; min-width: 0; padding: 8px 11px; border-radius: 11px; border: 1px solid var(--border); background: rgba(8, 13, 30, 0.72); color: var(--text); font-family: inherit; font-size: 11.5px; outline: none; }
+#iran-search::placeholder { color: var(--dim); }
+#iran-search:focus { border-color: rgba(92, 236, 255, 0.48); box-shadow: 0 0 0 3px rgba(92, 236, 255, 0.08); }
+.iran-toolbar .btn { padding: 8px 11px; font-size: 10px; white-space: nowrap; }
+.iran-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+.iran-layers { padding: 13px 12px 12px; }
+.iran-layers .section-head { margin-bottom: 8px; padding: 0 2px; }
+.iran-layers .section-title { font-size: 17px; }
+.iran-layers__actions { display: inline-flex; align-items: center; gap: 8px; }
+.iran-layers__actions .text-link { font-size: 9.5px; }
+.iran-layer-list { display: flex; flex-direction: column; gap: 3px; max-height: 285px; overflow-y: auto; padding-right: 3px; margin-bottom: 10px; scrollbar-width: thin; }
+.iran-layer-row { display: flex; align-items: center; gap: 7px; width: 100%; padding: 6px 7px; border-radius: 9px; border: 1px solid transparent; background: transparent; color: var(--muted); font-family: inherit; font-size: 11px; text-align: left; cursor: pointer; transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease, opacity 0.14s ease; }
+.iran-layer-row:hover { background: rgba(125, 160, 255, 0.08); color: var(--text); }
+.iran-layer-row.is-on { color: var(--text); border-color: rgba(125, 174, 255, 0.16); background: rgba(125, 160, 255, 0.06); }
+.iran-layer-row:not(.is-on) { opacity: 0.46; }
+.iran-layer-row:not(.is-on) .iran-layer-count { color: var(--dim); }
+.iran-layer-swatch { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--sw, var(--cyan)); box-shadow: 0 0 8px -1px var(--sw, var(--cyan)); }
+.iran-layer-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.iran-layer-count { font-family: var(--font-mono); font-size: 8.5px; color: var(--dim); }
+.iran-results-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); margin-bottom: 6px; }
+.iran-results { list-style: none; margin: 0; padding: 0 2px 0 0; display: flex; flex-direction: column; gap: 3px; max-height: 235px; overflow-y: auto; scrollbar-width: thin; }
+.iran-result { display: flex; gap: 8px; align-items: flex-start; width: 100%; padding: 6px 7px; border-radius: 9px; border: 1px solid transparent; background: transparent; text-align: left; font-family: inherit; cursor: pointer; color: var(--muted); transition: background 0.14s ease, border-color 0.14s ease; }
+.iran-result:hover { background: rgba(125, 160, 255, 0.08); border-color: rgba(125, 174, 255, 0.16); }
+.iran-result__dot { width: 7px; height: 7px; border-radius: 50%; margin-top: 4px; flex-shrink: 0; box-shadow: 0 0 7px -1px currentColor; }
+.iran-result__body { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.iran-result__name { font-size: 11.5px; font-weight: 600; line-height: 1.35; color: var(--text); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.iran-result__sub { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.02em; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.iran-map-wrap { min-width: 0; }
+.iran-map-card { margin-bottom: 0; }
+.iran-svg { aspect-ratio: 47 / 40; cursor: grab; touch-action: none; }
+.iran-map-card .map-readout { pointer-events: none; }
+.iran-map-card .iran-place { cursor: pointer; }
+.iran-ref { font-family: var(--font-mono); font-weight: 700; letter-spacing: 0.06em; fill: rgba(185, 220, 255, 0.68); paint-order: stroke; stroke: rgba(4, 8, 22, 0.88); stroke-width: 2.4px; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; text-anchor: middle; }
+.iran-ref--water { fill: rgba(92, 236, 255, 0.6); font-style: italic; letter-spacing: 0.1em; }
+.iran-ref--country { fill: rgba(205, 232, 255, 0.46); letter-spacing: 0.14em; }
+.iran-ref--city { fill: rgba(230, 244, 255, 0.86); font-weight: 600; letter-spacing: 0.02em; text-anchor: start; }
+.iran-city-dot { fill: rgba(230, 244, 255, 0.85); pointer-events: none; }
+.iran-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 13px; padding: 9px 4px 0; font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.05em; color: var(--muted); text-transform: uppercase; }
+.iran-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.iran-legend .iran-legend__hint { margin-left: auto; text-transform: none; letter-spacing: 0.01em; color: var(--dim); }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.legend-dot.iran-dot--alert { background: var(--amber); box-shadow: 0 0 7px rgba(255, 200, 87, 0.7); }
+.legend-dot.iran-dot--strike { background: var(--red); box-shadow: 0 0 7px rgba(255, 95, 122, 0.7); }
+.legend-dot.iran-dot--civic { background: var(--magenta); box-shadow: 0 0 7px rgba(255, 103, 200, 0.7); }
+.legend-dot.iran-dot--notice { background: var(--gold); box-shadow: 0 0 7px rgba(255, 180, 84, 0.7); }
+.legend-dot.iran-dot--site { background: var(--cyan); box-shadow: 0 0 7px rgba(92, 236, 255, 0.6); }
+.iran-side .mahsa-panel { padding: 15px 13px 13px; }
+.iran-side .event-list { max-height: 430px; overflow-y: auto; padding-right: 2px; scrollbar-width: thin; }
+.iran-about { padding: 15px 13px 13px; }
+.iran-about .section-head { margin-bottom: 10px; }
+.iran-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.iran-meta__tile { padding: 9px 10px; border-radius: 11px; border: 1px solid var(--border); background: rgba(125, 160, 255, 0.03); }
+.iran-meta__val { display: block; font-family: var(--font-mono); font-size: 15px; font-weight: 700; line-height: 1.15; color: var(--text); }
+.iran-meta__label { display: block; margin-top: 3px; font-family: var(--font-mono); font-size: 7.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--dim); }
+.iran-about__note { margin: 10px 0 0; font-size: 10.5px; line-height: 1.55; color: var(--muted); }
+.mahsa-panel__tab-link { display: inline-block; margin: 2px 2px 0; font-size: 10px; }
+.iran-pill--field, .iran-pill--alert { background: rgba(255, 200, 87, 0.12); color: var(--amber); border-color: rgba(255, 200, 87, 0.18); }
+
+@media (min-width: 900px) {
+  .iran-tab { grid-template-columns: minmax(0, 1fr) minmax(270px, 0.34fr); gap: 16px; }
+  .iran-layout { grid-template-columns: 236px minmax(0, 1fr); gap: 12px; }
+}
+@media (min-width: 1180px) {
+  .iran-layout { grid-template-columns: 260px minmax(0, 1fr); }
+}
+@media (max-width: 899px) {
+  .iran-layout .iran-layers { order: 2; }
+  .iran-layout .iran-map-wrap { order: 1; }
+}
+@media (max-width: 719px) {
+  .iran-toolbar__right { justify-content: stretch; }
+  #iran-search { max-width: none; }
+  .iran-legend .iran-legend__hint { margin-left: 0; width: 100%; }
+}

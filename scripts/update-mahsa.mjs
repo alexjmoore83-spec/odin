@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Odin — build mahsa-ir.json from Mahsa Alert's open GeoJSON layers (CC BY 4.0).
+ * Odin — build mahsa-ir.json from Iran Alert's open GeoJSON layers (CC BY 4.0).
  *
  * Source: https://github.com/mahsanet/mahsa-alert-layers (published daily from mahsaalert.app).
  * Usage:  node scripts/update-mahsa.mjs [--force]
@@ -47,7 +47,7 @@ const LAYERS = [
   { key: 'unknownBase', label: 'Unconfirmed military area', group: 'site', cap: 140 },
 ];
 
-/* All Mahsa Alert layer names (for live feed items whose layer is not in the static sample). */
+/* All Iran Alert layer names (for live feed items whose layer is not in the static sample). */
 const LAYER_NAMES = {
   1: 'Basij centre', 2: 'Intelligence facility', 3: 'Police centre', 4: 'Religious site', 5: 'Prison',
   6: 'Nuclear programme site', 7: 'Missile programme site', 8: 'Air-defence site', 9: 'Radar site',
@@ -184,7 +184,7 @@ async function main() {
   const failed = results.filter((r) => r.status === 'rejected');
   if (failed.length) {
     if (prev && prev.meta) {
-      console.warn(`Mahsa Alert: ${failed.length} layer(s) failed — keeping previous mahsa-ir.json`);
+      console.warn(`Iran Alert: ${failed.length} layer(s) failed — keeping previous mahsa-ir.json`);
       return;
     }
     throw failed[0].reason;
@@ -217,12 +217,12 @@ async function main() {
 
   const payload = {
     meta: {
-      source: 'Mahsa Alert',
+      source: 'Iran Alert',
       homepage: 'https://mahsaalert.app/',
       repo: 'https://github.com/mahsanet/mahsa-alert-layers',
       licence: 'CC BY 4.0',
       licenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
-      note: 'Open snapshots of Mahsa Alert map layers, republished in compact form with attribution. Field and citizen reports are unverified user submissions, not Odin findings.',
+      note: 'Open snapshots of Iran Alert map layers, republished in compact form with attribution. Field and citizen reports are unverified user submissions, not Odin findings.',
       serial: state.serial || null,
       sourceUpdated: state.lastUpdated || null,
       builtAt: new Date().toISOString(),
@@ -238,4 +238,4 @@ async function main() {
   console.log(`mahsa-ir.json: ${features.length} places from ${layers.length} layers (source serial ${payload.meta.serial}) — ${kb} KB`);
 }
 
-main().catch((err) => { console.error('Mahsa Alert builder failed:', err.message || err); process.exitCode = 1; });
+main().catch((err) => { console.error('Iran Alert builder failed:', err.message || err); process.exitCode = 1; });

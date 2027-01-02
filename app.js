@@ -102,7 +102,7 @@
   const GDACS_TYPES = { EQ: 'Earthquake', TC: 'Tropical cyclone', FL: 'Flood', VO: 'Volcano', DR: 'Drought', WF: 'Wildfire' };
   const GDACS_RANK = { Red: 0, Orange: 1, Green: 2 };
 
-  /* ── Mahsa Alert (Iran) layer + live feed constants ───────────── */
+  /* ── Iran Alert (Iran) layer + live feed constants ───────────── */
   const MAHSA_FEED_URL = 'https://api.mahsaalert.app/api/v1/features/feed?limit=24';
   const MAHSA_DETAIL_URL = 'https://api.mahsaalert.app/api/v1/features/';
   const MAHSA_POST_BASE = 'https://s3.mahsaalert.app/';
@@ -151,6 +151,14 @@
       detailCache: new Map(),
     },
     mahsaSocialCache: new Map(),
+    mapView: null,
+    mapDrag: null,
+    mapDragEnd: 0,
+    iranTab: {
+      inited: false, group: 'all', search: '', keys: null, filtered: [],
+      view: { x: 444, y: 96, w: 47, h: 40 }, drag: null, dragEnd: 0,
+      pointers: new Map(), pinch: null,
+    },
     streamDetails: [],
     detailByUrl: new Map(),
     readerDetail: null,
@@ -1931,11 +1939,70 @@
     $('feed-health-count').textContent = `${c.live}/${c.total} LIVE`;
   }
 
-  /* ── Map: base registration, regions and overlays ────────────── */
+  /* ── Map: base registration, regions, zoom/pan and overlays ──── */
+  function parseViewBoxStr(str) {
+    const p = String(str || '0 0 720 360').trim().split(/[\s,]+/).map(Number);
+    return { x: Number.isFinite(p[0]) ? p[0] : 0, y: Number.isFinite(p[1]) ? p[1] : 0, w: Number.isFinite(p[2]) && p[2] > 0 ? p[2] : 720, h: Number.isFinite(p[3]) && p[3] > 0 ? p[3] : 360 };
+  }
+  function fmtViewBox(v) { return `${v.x.toFixed(3)} ${v.y.toFixed(3)} ${v.w.toFixed(3)} ${v.h.toFixed(3)}`; }
+  function svgScreenScale(svg) {
+    if (!svg) return 1;
+    try {
+      const ctm = svg.getScreenCTM && svg.getScreenCTM();
+      if (ctm) { const s = Math.min(Math.abs(ctm.a), Math.abs(ctm.d)); if (Number.isFinite(s) && s > 0) return s; }
+      const rect = svg.getBoundingClientRect();
+      const vb = parseViewBoxStr(svg.getAttribute('viewBox'));
+      if (rect.width > 0) return Math.min(rect.width / vb.w, (rect.height || rect.width) / vb.h) || (rect.width / vb.w);
+    } catch { /* ignore */ }
+    return 1;
+  }
+  function mapScreenPoint(svg, e) {
+    if (!svg || !svg.getScreenCTM) return null;
+    const ctm = svg.getScreenCTM();
+    if (!ctm) return null;
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX; pt.y = e.clientY;
+    return pt.matrixTransform(ctm.inverse());
+  }
+  function clampMainView(v) {
+    const w = clamp(v.w, 6, 720);
+    const aspect = (v.h / v.w) || 0.5;
+    const h = clamp(w * aspect, 3, 360);
+    return { x: clamp(v.x, 0, Math.max(0, 720 - w)), y: clamp(v.y, 0, Math.max(0, 360 - h)), w, h };
+  }
+  function applyMainView(v, opts = {}) {
+    const svg = $('world-svg');
+    if (!svg) return;
+    state.mapView = clampMainView(v);
+    svg.setAttribute('viewBox', fmtViewBox(state.mapView));
+    if (opts.redraw !== false) drawOverlays();
+  }
+  function zoomMainView(factor, cx, cy) {
+    const svg = $('world-svg');
+    if (!svg) return;
+    const v = state.mapView || parseViewBoxStr(svg.getAttribute('viewBox'));
+    const nw = clamp(v.w * factor, 6, 720);
+    const f = nw / v.w;
+    const nh = v.h * f;
+    const ax = cx == null ? v.x + v.w / 2 : cx;
+    const ay = cy == null ? v.y + v.h / 2 : cy;
+    applyMainView({ x: ax - (ax - v.x) * f, y: ay - (ay - v.y) * f, w: nw, h: nh });
+  }
+  function mapZoomScale() {
+    const v = state.mapView;
+    return v ? clamp(v.w / 720, 0.02, 1) : 1;
+  }
+
   function setRegion(region) {
-    const r = MAP.regions[region] || MAP.regions.global;
-    state.region = MAP.regions[region] ? region : 'global';
-    $('world-svg').setAttribute('viewBox', r.viewBox);
+    const key = MAP.regions[region] ? region : 'global';
+    const r = MAP.regions[key];
+    state.region = key;
+    const svg = $('world-svg');
+    const vb = parseViewBoxStr(r.viewBox);
+    state.mapView = { ...vb };
+    svg.setAttribute('viewBox', r.viewBox);
+    const card = $('map-card');
+    if (card) card.classList.toggle('is-iran', key === 'iran');
     $$('#region-chips .chip').forEach((btn) => {
       const active = btn.dataset.region === state.region;
       btn.classList.toggle('is-active', active);
@@ -1945,10 +2012,10 @@
     if (state.region === 'iran' && !state.layers.iran) {
       state.layers.iran = true;
       ensureMahsa();
-      drawOverlays();
     }
+    syncLayerButtons();
+    drawOverlays();
   }
-
   const CHOKE_LABEL_OFFSETS = {
     hormuz: { dx: 8, dy: -7, anchor: 'start' },
     suez: { dx: -8, dy: 3, anchor: 'end' },
@@ -2048,7 +2115,7 @@
     });
   }
 
-  /* ── Mahsa Alert (Iran): open places layer + live feed + in-app social fetch ── */
+  /* ── Iran Alert (Iran): open places layer + live feed + in-app social fetch ── */
   function mahsaLayerMeta(key) {
     const layers = state.mahsa.data && state.mahsa.data.meta && state.mahsa.data.meta.layers;
     return Array.isArray(layers) ? layers.find((l) => l.key === key) : null;
@@ -2067,44 +2134,51 @@
   function mahsaGroupById(id) { return MAHSA_GROUP_BY_ID[id] || 'site'; }
   function mahsaLabelById(id) { return MAHSA_LAYER_NAMES[id] || 'Alert'; }
 
-  async function ensureMahsa(force = false) {
+  function ensureMahsa(force = false) {
     const m = state.mahsa;
-    if (m.loading || (m.loaded && !force)) return m.data;
+    if (m.loaded && !force) return Promise.resolve(m.data);
+    if (m.promise) return m.promise;
     m.loading = true;
     m.error = null;
     updateLayerCounts();
-    try {
-      const res = await fetch('./mahsa-ir.json', { cache: force ? 'no-store' : 'default' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      if (!data || !Array.isArray(data.features)) throw new Error('Unexpected Mahsa data');
-      m.data = data;
-      m.loaded = true;
-    } catch (err) {
-      m.error = String(err.message || err);
-      console.warn('Odin: Mahsa Alert places layer unavailable', err);
-      toast('Iran · Mahsa layer could not be loaded');
-    }
-    m.loading = false;
-    if (state.layers.iran) drawOverlays(); else updateLayerCounts();
-    return m.data;
+    m.promise = (async () => {
+      try {
+        const res = await fetch('./mahsa-ir.json', { cache: force ? 'no-store' : 'default' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!data || !Array.isArray(data.features)) throw new Error('Unexpected Iran Alert data');
+        m.data = data;
+        m.loaded = true;
+      } catch (err) {
+        m.error = String(err.message || err);
+        console.warn('Odin: Iran Alert places layer unavailable', err);
+        toast('Iran Alert places layer could not be loaded');
+      }
+      m.loading = false;
+      m.promise = null;
+      if (state.layers.iran) drawOverlays(); else updateLayerCounts();
+      return m.data;
+    })();
+    return m.promise;
   }
 
   function drawIranLayer(group) {
     const data = state.mahsa.data;
     if (!data || !Array.isArray(data.features)) return;
+    const ppu = svgScreenScale($('world-svg')) || 1;
+    const pxR = { site: 2.1, notice: 2.4, civic: 2.6, alert: 2.9, strike: 3.3 };
     const order = { site: 0, notice: 1, civic: 2, alert: 3, strike: 4 };
     const rows = data.features.map((f, idx) => ({ f, idx })).filter(({ f }) => Number.isFinite(f.lat) && Number.isFinite(f.lon));
     rows.sort((a, b) => (order[mahsaGroup(a.f.l)] || 0) - (order[mahsaGroup(b.f.l)] || 0));
     rows.forEach(({ f, idx }) => {
       const groupKey = mahsaGroup(f.l);
       const pos = MAP.project(f.lat, f.lon);
-      const r = groupKey === 'site' ? 0.38 : groupKey === 'civic' ? 0.52 : 0.6;
+      const r = Math.max(0.018, (pxR[groupKey] || 2.5) / ppu);
       const label = mahsaLabel(f.l);
       const c = svgEl('circle', {
-        cx: pos.x.toFixed(2), cy: pos.y.toFixed(2), r: String(r),
+        cx: pos.x.toFixed(2), cy: pos.y.toFixed(2), r: r.toFixed(4),
         class: `iran-place iran-dot iran-dot--${groupKey}`, 'data-kind': 'iran', 'data-id': String(idx),
-        tabindex: '0', role: 'button', 'aria-label': `${label}: ${f.n}${f.c ? `, ${f.c}` : ''}`,
+        tabindex: '-1', role: 'button', 'aria-label': `${label}: ${f.n}${f.c ? `, ${f.c}` : ''}`,
       });
       const title = svgEl('title', {});
       title.textContent = `${f.n} · ${label}${f.c ? ` · ${f.c}` : ''}`;
@@ -2178,7 +2252,7 @@
         if (!post) {
           const isX = /x\.com|twitter\.com/i.test(url);
           card.append(el('span', `mahsa-post__platform${isX ? '' : ' mahsa-post__platform--tg'}`, isX ? 'X' : 'TELEGRAM'));
-          card.append(el('p', 'mahsa-post__fallback', 'This linked post is not in Mahsa Alert’s public cache yet. Source:'));
+          card.append(el('p', 'mahsa-post__fallback', 'This linked post is not in Iran Alert’s public cache yet. Source:'));
           card.append(el('p', 'mahsa-post__url', url));
           list.appendChild(card);
           if (done === links.length) stateText.textContent = `Checked ${links.length} post${links.length === 1 ? '' : 's'} · fetched inside Odin`;
@@ -2219,32 +2293,34 @@
   function buildMahsaDetail(rec) {
     const group = rec.group || 'alert';
     const tone = MAHSA_TONE[group] || 'red';
-    const date = rec.date ? fmtEtShort(rec.date) : '';
+    const rawMs = toMs(rec.date);
+    const dateMs = Number.isFinite(rawMs) && typeof rec.date === 'number' && rec.date > 0 && rec.date < 1e11 ? rec.date * 1000 : rawMs;
+    const date = Number.isFinite(dateMs) ? fmtEtShort(dateMs) : '';
     const place = [rec.city, rec.province].filter(Boolean).join(', ');
     const facts = [
-      ['Layer', rec.layerLabel || 'Mahsa Alert'],
+      ['Layer', rec.layerLabel || 'Iran Alert'],
       ['Datetime (Eastern)', date || '—'],
       ['Place', place || '—'],
     ];
     if (rec.lat != null && rec.lon != null) facts.push(['Coordinates', `${Math.abs(rec.lat).toFixed(4)}°${rec.lat >= 0 ? 'N' : 'S'}, ${Math.abs(rec.lon).toFixed(4)}°${rec.lon >= 0 ? 'E' : 'W'}`]);
-    if (rec.verification) facts.push(['Verification', rec.verification === 'verified' ? 'Verified by Mahsa Alert' : String(rec.verification)]);
+    if (rec.verification) facts.push(['Verification', rec.verification === 'verified' ? 'Verified by Iran Alert' : String(rec.verification)]);
     if (rec.sm && rec.sm.length) facts.push(['Social posts', `${rec.sm.length} linked · fetched inside Odin below`]);
     if (rec.nameFa && rec.nameFa !== rec.name) facts.push(['Farsi name', rec.nameFa]);
     return {
-      badge: rec.badge || `${(rec.layerLabel || 'Mahsa Alert').toUpperCase()} · CC BY 4.0`,
+      badge: rec.badge || `${(rec.layerLabel || 'Iran Alert').toUpperCase()} · CC BY 4.0`,
       tone, accent: MAHSA_ACCENT[group] || '#ff5f7a',
-      title: rec.name || rec.layerLabel || 'Mahsa Alert',
-      meta: `${rec.layerLabel || 'Mahsa Alert'}${place ? ` · ${place}` : ''}${date ? ` · ${date}` : ''}`,
+      title: rec.name || rec.layerLabel || 'Iran Alert',
+      meta: `${rec.layerLabel || 'Iran Alert'}${place ? ` · ${place}` : ''}${date ? ` · ${date}` : ''}`,
       desc: rec.desc || '',
       facts,
-      note: 'Data: Mahsa Alert (mahsaalert.app / mahsanet), CC BY 4.0. Field and citizen reports are user submissions; Odin shows them as published and has not independently verified them.',
+      note: 'Data: Iran Alert open data, CC BY 4.0. Field and citizen reports are user submissions; Odin shows them as published and has not independently verified them.',
       mount: (body) => mountMahsaSocial(body, rec.sm || []),
     };
   }
   function detailMahsaStatic(f) {
     const sm = mahsaSocialLinks(f.sm);
     return buildMahsaDetail({
-      group: mahsaGroup(f.l), layerLabel: mahsaLabel(f.l), badge: `${mahsaLabel(f.l).toUpperCase()} · MAHSA ALERT`,
+      group: mahsaGroup(f.l), layerLabel: mahsaLabel(f.l), badge: `${mahsaLabel(f.l).toUpperCase()} · IRAN ALERT`,
       name: f.n, nameFa: f.nf || '', desc: f.d || f.df || '', city: f.c || '', province: f.pv || '',
       date: f.t || null, lat: f.lat, lon: f.lon, verification: f.v || '', sm, publicId: f.u || '',
     });
@@ -2280,6 +2356,7 @@
   }
 
   function renderMahsaLive() {
+    renderIranLive();
     const list = $('mahsa-live-list');
     if (!list) return;
     const stateEl = $('mahsa-live-state');
@@ -2287,14 +2364,14 @@
     const m = state.mahsa;
     if (m.liveLoading && !m.live) {
       if (stateEl) { stateEl.className = 'badge badge--muted'; stateEl.textContent = 'SYNC'; }
-      if (meta) meta.textContent = 'Connecting to Mahsa Alert’s public live feed…';
+      if (meta) meta.textContent = 'Connecting to Iran Alert’s public live feed…';
       return;
     }
     if (m.liveError && !m.live) {
       if (stateEl) { stateEl.className = 'badge badge--red'; stateEl.textContent = 'OFFLINE'; }
-      if (meta) meta.textContent = 'Mahsa Alert live feed is unreachable right now. The map places layer still works when loaded.';
+      if (meta) meta.textContent = 'Iran Alert live feed is unreachable right now. The map places layer still works when loaded.';
       list.textContent = '';
-      list.appendChild(el('li', 'empty-state', 'Live feed unavailable — you can still open the Iran · Mahsa map layer.'));
+      list.appendChild(el('li', 'empty-state', 'Live feed unavailable — you can still open the Iran Alert map layer.'));
       return;
     }
     const items = Array.isArray(m.live) ? m.live : [];
@@ -2303,11 +2380,11 @@
       stateEl.textContent = m.liveError ? 'STALE' : 'LIVE';
     }
     if (meta) {
-      meta.textContent = `From Mahsa Alert's public API · refreshed ${timeAgo(m.liveUpdated)} · ${items.length} newest items · click any item to read it and its linked posts inside Odin.`;
+      meta.textContent = `From Iran Alert's public API · refreshed ${timeAgo(m.liveUpdated)} · ${items.length} newest items · click any item to read it and its linked posts inside Odin.`;
     }
     list.textContent = '';
     if (!items.length) {
-      list.appendChild(el('li', 'empty-state', 'No recent Mahsa Alert items right now.'));
+      list.appendChild(el('li', 'empty-state', 'No recent Iran Alert items right now.'));
       return;
     }
     items.slice(0, 16).forEach((item, idx) => {
@@ -2333,7 +2410,7 @@
     const m = state.mahsa;
     const key = item.publicId;
     if (m.detailCache.has(key)) { openReader(m.detailCache.get(key)); return; }
-    toast('Fetching Mahsa Alert item…');
+    toast('Fetching Iran Alert item…');
     try {
       const res = await fetch(`${MAHSA_DETAIL_URL}${encodeURIComponent(item.publicId)}`, { headers: { Accept: 'application/json' }, cache: 'no-store' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -2341,13 +2418,13 @@
       let info = {};
       try { info = typeof det.info === 'string' ? JSON.parse(det.info) : (det.info || {}); } catch { info = {}; }
       const desc = info['description:en'] || info.description || '';
-      const name = info['name:en'] && info['name:en'] !== item.nameEn ? info['name:en'] : (desc ? desc.split('\n')[0].slice(0, 100) : (item.nameEn || item.name || 'Mahsa Alert'));
+      const name = info['name:en'] && info['name:en'] !== item.nameEn ? info['name:en'] : (desc ? desc.split('\n')[0].slice(0, 100) : (item.nameEn || item.name || 'Iran Alert'));
       const title = (desc && item.layerId === 42) ? (desc.split('\n')[0].slice(0, 100) || name) : name;
       const srcs = info.sources ? String(info.sources).match(/https?:\/\/[^\s,"'\]]+/g) || [] : [];
       const date = (() => { const mm = String(info.date ?? '').match(/\d+/); if (mm) { let n = Number(mm[0]); if (n > 1e12) n /= 1000; return n; } return toMs(item.createdAt) / 1000 || null; })();
       const rec = {
         group: mahsaGroupById(item.layerId), layerLabel: mahsaLabelById(item.layerId),
-        badge: `${mahsaLabelById(item.layerId).toUpperCase()} · MAHSA ALERT · LIVE`,
+        badge: `${mahsaLabelById(item.layerId).toUpperCase()} · IRAN ALERT · LIVE`,
         name: title, nameFa: info['name:fa'] || '', desc,
         city: info['city:en'] || item.cityEn || '', province: info['province:en'] || item.provinceEn || '',
         date, lat: det.coordinates && det.coordinates.lat, lon: det.coordinates && det.coordinates.lng,
@@ -2357,9 +2434,533 @@
       m.detailCache.set(key, detail);
       openReader(detail);
     } catch (err) {
-      console.warn('Odin: Mahsa live item failed', err);
-      toast('Could not load that Mahsa Alert item');
+      console.warn('Odin: Iran Alert live item failed', err);
+      toast('Could not load that Iran Alert item');
     }
+  }
+
+  /* ── Iran Alert tab: full map, layer chooser, results and live feed ── */
+  let iranSearchTimer = 0;
+  const IRAN_COLORS = { alert: '#ffc857', strike: '#ff5f7a', civic: '#ff67c8', notice: '#ffb454', site: '#5cecff' };
+  const IRAN_DEFAULT_VIEW = { x: 444, y: 96, w: 47, h: 40 };
+  const IRAN_PX_R = { site: 2.1, notice: 2.5, civic: 2.7, alert: 3.0, strike: 3.4 };
+
+  function iranLayerList() {
+    const meta = state.mahsa.data && state.mahsa.data.meta;
+    return meta && Array.isArray(meta.layers) ? meta.layers : [];
+  }
+  function ensureIranKeys() {
+    if (!state.iranTab.keys) state.iranTab.keys = new Set(iranLayerList().map((l) => l.key));
+    return state.iranTab.keys;
+  }
+  function clampIranView(v) {
+    const w = clamp(v.w, 9, 82);
+    const h = w * (IRAN_DEFAULT_VIEW.h / IRAN_DEFAULT_VIEW.w);
+    const cx = clamp(v.x + v.w / 2, 447, 488);
+    const cy = clamp(v.y + v.h / 2, 101, 131);
+    return { x: cx - w / 2, y: cy - h / 2, w, h };
+  }
+  function rescaleIranTabMap() {
+    const svg = $('iran-svg');
+    if (!svg || !svg.isConnected) return;
+    const ppu = svgScreenScale(svg);
+    if (!Number.isFinite(ppu) || ppu <= 0.001) return;
+    svg.querySelectorAll('[data-px]').forEach((node) => {
+      const px = Number(node.dataset.px);
+      if (!Number.isFinite(px)) return;
+      if (node.tagName.toLowerCase() === 'circle') node.setAttribute('r', Math.max(0.012, px / ppu).toFixed(4));
+      else node.setAttribute('font-size', Math.max(0.12, px / ppu).toFixed(4));
+    });
+  }
+  function setIranTabView(nv) {
+    const svg = $('iran-svg');
+    if (!svg) return;
+    state.iranTab.view = clampIranView(nv);
+    svg.setAttribute('viewBox', fmtViewBox(state.iranTab.view));
+    rescaleIranTabMap();
+  }
+  function zoomIranTab(factor, cx, cy) {
+    const v = state.iranTab.view;
+    const nw = clamp(v.w * factor, 9, 82);
+    const f = nw / v.w;
+    const nh = v.h * f;
+    const ax = cx == null ? v.x + v.w / 2 : cx;
+    const ay = cy == null ? v.y + v.h / 2 : cy;
+    setIranTabView({ x: ax - (ax - v.x) * f, y: ay - (ay - v.y) * f, w: nw, h: nh });
+  }
+  function iranSearchBlob(f) {
+    return `${f.n || ''} ${f.nf || ''} ${f.d || ''} ${f.df || ''} ${f.c || ''} ${f.pv || ''} ${mahsaLabel(f.l)}`.toLowerCase();
+  }
+  function iranMatches(f, groupFilter, q, keys) {
+    if (!f || !Number.isFinite(f.lat) || !Number.isFinite(f.lon)) return false;
+    const grp = mahsaGroup(f.l);
+    if (groupFilter !== 'all' && grp !== groupFilter) return false;
+    if (keys && !keys.has(f.l)) return false;
+    if (q && !iranSearchBlob(f).includes(q)) return false;
+    return true;
+  }
+
+  function drawIranBase() {
+    const svg = $('iran-svg');
+    if (!svg) return;
+    const grid = $('iran-grid'), land = $('iran-land'), labels = $('iran-ref-labels');
+    if (!grid || !land || !labels) return;
+    grid.textContent = '';
+    land.textContent = '';
+    labels.textContent = '';
+    for (let lon = 35; lon <= 75; lon += 5) {
+      const x = ((lon + 180) / 360) * 720;
+      grid.appendChild(svgEl('line', { x1: x.toFixed(2), y1: 60, x2: x.toFixed(2), y2: 170, class: 'grid-line' }));
+    }
+    for (let lat = 15; lat <= 50; lat += 5) {
+      const y = ((90 - lat) / 180) * 360;
+      grid.appendChild(svgEl('line', { x1: 412, y1: y.toFixed(2), x2: 536, y2: y.toFixed(2), class: 'grid-line' }));
+    }
+    land.appendChild(svgEl('path', { d: MAP.landPath, class: 'land-path' }));
+    const addLabel = (lat, lon, text, cls, px) => {
+      const p = MAP.project(lat, lon);
+      const t = svgEl('text', { x: p.x.toFixed(2), y: p.y.toFixed(2), class: `iran-ref ${cls}`, 'data-px': String(px) });
+      t.textContent = text;
+      labels.appendChild(t);
+    };
+    addLabel(31.2, 59.4, 'IRAN', 'iran-ref--country', 13);
+    addLabel(41.3, 50.8, 'CASPIAN SEA', 'iran-ref--water', 7);
+    addLabel(26.9, 51.2, 'PERSIAN GULF', 'iran-ref--water', 6.6);
+    addLabel(23.8, 59.3, 'GULF OF OMAN', 'iran-ref--water', 6.2);
+    addLabel(33.2, 44.3, 'IRAQ', 'iran-ref--country', 6.4);
+    addLabel(39.4, 44.2, 'TURKEY', 'iran-ref--country', 6);
+    addLabel(40.4, 48.2, 'AZERBAIJAN', 'iran-ref--country', 5.6);
+    addLabel(39.2, 59.4, 'TURKMENISTAN', 'iran-ref--country', 6);
+    addLabel(33.9, 61.0, 'AFGHANISTAN', 'iran-ref--country', 6);
+    addLabel(27.6, 62.8, 'PAKISTAN', 'iran-ref--country', 6);
+    addLabel(23.8, 45.6, 'SAUDI ARABIA', 'iran-ref--country', 6);
+    addLabel(25.1, 52.4, 'QATAR', 'iran-ref--country', 5);
+    addLabel(23.8, 54.9, 'UAE', 'iran-ref--country', 5);
+    addLabel(29.4, 47.6, 'KUWAIT', 'iran-ref--country', 5);
+    addLabel(21.8, 56.2, 'OMAN', 'iran-ref--country', 5);
+    const cities = [
+      ['Tehran', 35.69, 51.39, 1], ['Mashhad', 36.30, 59.61, 1], ['Isfahan', 32.65, 51.67, 1], ['Karaj', 35.84, 50.99],
+      ['Shiraz', 29.61, 52.53, 1], ['Tabriz', 38.08, 46.29, 1], ['Qom', 34.64, 50.88], ['Ahvaz', 31.32, 48.69, 1],
+      ['Kermanshah', 34.31, 47.07], ['Urmia', 37.55, 45.07], ['Rasht', 37.28, 49.59], ['Sari', 36.56, 53.06],
+      ['Kerman', 30.28, 57.08], ['Zahedan', 29.50, 60.86], ['Bandar Abbas', 27.18, 56.28, 1], ['Bushehr', 28.92, 50.83],
+      ['Yazd', 31.90, 54.37], ['Chabahar', 25.29, 60.62], ['Abadan', 30.34, 48.30], ['Sanandaj', 35.31, 47.00],
+    ];
+    cities.forEach(([name, lat, lon, big]) => {
+      const p = MAP.project(lat, lon);
+      labels.appendChild(svgEl('circle', { cx: p.x.toFixed(2), cy: p.y.toFixed(2), r: 0.2, class: 'iran-city-dot', 'data-px': big ? '2.4' : '1.8' }));
+      const t = svgEl('text', { x: (p.x + 0.26).toFixed(2), y: (p.y - 0.2).toFixed(2), class: 'iran-ref iran-ref--city', 'data-px': big ? '8.4' : '7.1' });
+      t.textContent = name;
+      labels.appendChild(t);
+    });
+    rescaleIranTabMap();
+  }
+
+  function drawIranTabMap() {
+    const svg = $('iran-svg'), groupG = $('iran-places'), data = state.mahsa.data;
+    if (!svg || !groupG) return;
+    if (!data || !Array.isArray(data.features)) { groupG.textContent = ''; state.iranTab.filtered = []; renderIranResults(); return; }
+    const keys = ensureIranKeys();
+    const gf = state.iranTab.group || 'all';
+    const q = (state.iranTab.search || '').trim().toLowerCase();
+    const order = { site: 0, notice: 1, civic: 2, alert: 3, strike: 4 };
+    const ppu = svgScreenScale(svg) || 12;
+    const matches = [];
+    data.features.forEach((f, idx) => {
+      if (!iranMatches(f, gf, q, keys)) return;
+      matches.push({ f, idx, grp: mahsaGroup(f.l) });
+    });
+    matches.sort((a, b) => (order[a.grp] || 0) - (order[b.grp] || 0));
+    state.iranTab.filtered = matches;
+    groupG.textContent = '';
+    const frag = document.createDocumentFragment();
+    matches.forEach(({ f, idx, grp }) => {
+      const pos = MAP.project(f.lat, f.lon);
+      const px = IRAN_PX_R[grp] || 2.5;
+      const label = mahsaLabel(f.l);
+      const c = svgEl('circle', {
+        cx: pos.x.toFixed(3), cy: pos.y.toFixed(3), r: Math.max(0.012, px / ppu).toFixed(4),
+        class: `iran-place iran-dot iran-dot--${grp}`, 'data-iran-idx': String(idx), 'data-px': String(px),
+        tabindex: matches.length > 1600 ? '-1' : '0', role: 'button',
+        'aria-label': `${label}: ${f.n}${f.c ? `, ${f.c}` : ''}`,
+      });
+      const title = svgEl('title', {});
+      const when = f.t ? fmtEtShort(Number(f.t) < 1e11 ? Number(f.t) * 1000 : f.t) : '';
+      title.textContent = `${f.n}${f.c ? ` · ${f.c}` : ''} · ${label}${when ? ` · ${when}` : ''}`;
+      c.appendChild(title);
+      frag.appendChild(c);
+    });
+    groupG.appendChild(frag);
+    rescaleIranTabMap();
+    renderIranResults();
+    updateIranMapMeta();
+  }
+
+  function renderIranLayerList() {
+    const wrap = $('iran-layer-list');
+    if (!wrap) return;
+    const layers = iranLayerList();
+    const data = state.mahsa.data;
+    if (!layers.length || !data) { wrap.textContent = ''; wrap.appendChild(el('p', 'empty-state', 'Loading layers…')); return; }
+    const keys = ensureIranKeys();
+    const gf = state.iranTab.group || 'all';
+    const q = (state.iranTab.search || '').trim().toLowerCase();
+    const counts = new Map();
+    (data.features || []).forEach((f) => {
+      if (!f || !Number.isFinite(f.lat) || !Number.isFinite(f.lon)) return;
+      if (gf !== 'all' && mahsaGroup(f.l) !== gf) return;
+      if (q && !iranSearchBlob(f).includes(q)) return;
+      counts.set(f.l, (counts.get(f.l) || 0) + 1);
+    });
+    wrap.textContent = '';
+    layers.forEach((l) => {
+      const grp = l.group || mahsaGroup(l.key);
+      const on = keys.has(l.key);
+      const count = counts.get(l.key) || 0;
+      const row = el('button', `iran-layer-row${on ? ' is-on' : ''}${gf !== 'all' && gf !== grp ? ' is-outside' : ''}`);
+      row.type = 'button';
+      row.dataset.layerKey = l.key;
+      row.setAttribute('aria-pressed', on ? 'true' : 'false');
+      row.title = `${l.label} · ${fmtNumber(count)} matching · ${fmtNumber(l.shown || 0)} on map of ${fmtNumber(l.total || 0)} source`;
+      const sw = el('span', 'iran-layer-swatch');
+      sw.style.setProperty('--sw', IRAN_COLORS[grp] || '#5cecff');
+      row.append(sw, el('span', 'iran-layer-label', l.label), el('span', 'iran-layer-count mono', fmtNumber(count)));
+      wrap.appendChild(row);
+    });
+  }
+
+  function renderIranResults() {
+    const list = $('iran-results');
+    const countEl = $('iran-results-count');
+    if (!list) return;
+    const matches = Array.isArray(state.iranTab.filtered) ? state.iranTab.filtered : [];
+    if (countEl) countEl.textContent = `${fmtNumber(matches.length)} ${matches.length === 1 ? 'place' : 'places'}`;
+    list.textContent = '';
+    if (!matches.length) {
+      list.appendChild(el('li', 'empty-state', 'No places match these layers, category and search.'));
+      return;
+    }
+    const sorted = matches.slice().sort((a, b) => (Number(b.f.t) || 0) - (Number(a.f.t) || 0));
+    sorted.slice(0, 80).forEach(({ f, idx, grp }) => {
+      const li = el('li');
+      const btn = el('button', 'iran-result');
+      btn.type = 'button';
+      btn.dataset.iranIdx = String(idx);
+      const dot = el('span', `iran-result__dot iran-dot--${grp}`);
+      dot.style.background = IRAN_COLORS[grp] || '#5cecff';
+      dot.style.color = IRAN_COLORS[grp] || '#5cecff';
+      const body = el('span', 'iran-result__body');
+      const sub = [mahsaLabel(f.l), f.c || f.pv].filter(Boolean).join(' · ');
+      body.append(el('span', 'iran-result__name', f.n || mahsaLabel(f.l)), el('span', 'iran-result__sub', sub));
+      btn.append(dot, body);
+      li.appendChild(btn);
+      list.appendChild(li);
+    });
+    if (sorted.length > 80) {
+      list.appendChild(el('li', 'iran-results-more', `Showing 80 of ${fmtNumber(sorted.length)} — refine search or layers to narrow.`));
+    }
+  }
+
+  function renderIranMeta() {
+    const wrap = $('iran-meta');
+    if (!wrap) return;
+    const data = state.mahsa.data;
+    if (!data) return;
+    const meta = data.meta || {};
+    const layers = Array.isArray(meta.layers) ? meta.layers : [];
+    const keys = ensureIranKeys();
+    const onCount = layers.filter((l) => keys.has(l.key)).length;
+    const m = state.mahsa;
+    const tiles = [
+      ['Places', fmtNumber((data.features || []).length)],
+      ['Layers on', `${onCount} / ${layers.length}`],
+      ['Live feed', m.live ? `${m.live.length} items` : '—'],
+      ['Layers updated', meta.sourceUpdated ? timeAgo(meta.sourceUpdated) : '—'],
+    ];
+    wrap.textContent = '';
+    tiles.forEach(([label, value]) => {
+      const t = el('div', 'iran-meta__tile');
+      t.append(el('span', 'iran-meta__val mono', value), el('span', 'iran-meta__label', label));
+      wrap.appendChild(t);
+    });
+    const stamp = el('p', 'iran-meta__updated mono', meta.sourceUpdated ? `Source snapshot: ${fmtEtShort(meta.sourceUpdated)}${meta.builtAt ? ` · built ${timeAgo(meta.builtAt)}` : ''}` : 'Source snapshot pending');
+    wrap.appendChild(stamp);
+  }
+
+  function updateIranMapMeta() {
+    const countEl = $('iran-results-count');
+    if (countEl && !state.iranTab.filtered.length) countEl.textContent = '0 places';
+  }
+
+  function renderIranLive() {
+    const list = $('iran-live-list');
+    if (!list) return;
+    const stateEl = $('iran-live-state');
+    const meta = $('iran-live-meta');
+    const m = state.mahsa;
+    if (m.liveLoading && !m.live) {
+      if (stateEl) { stateEl.className = 'badge badge--muted'; stateEl.textContent = 'SYNC'; }
+      if (meta) meta.textContent = 'Connecting to Iran Alert’s public live feed…';
+      return;
+    }
+    if (m.liveError && !m.live) {
+      if (stateEl) { stateEl.className = 'badge badge--red'; stateEl.textContent = 'OFFLINE'; }
+      if (meta) meta.textContent = 'Iran Alert live feed is unreachable right now. The map places still work from the bundled snapshot.';
+      list.textContent = '';
+      list.appendChild(el('li', 'empty-state', 'Live feed unavailable right now.'));
+      return;
+    }
+    const items = Array.isArray(m.live) ? m.live : [];
+    if (stateEl) {
+      stateEl.className = `badge ${m.liveError ? 'badge--gold' : 'badge--green'}`;
+      stateEl.textContent = m.liveError ? 'STALE' : 'LIVE';
+    }
+    if (meta) meta.textContent = `From Iran Alert’s public feed · refreshed ${timeAgo(m.liveUpdated)} · ${items.length} newest items · click any item to read it and its linked posts inside Odin.`;
+    list.textContent = '';
+    if (!items.length) {
+      list.appendChild(el('li', 'empty-state', 'No recent Iran Alert items right now.'));
+      return;
+    }
+    items.forEach((item, idx) => {
+      const group = mahsaGroupById(item.layerId);
+      const label = mahsaLabelById(item.layerId);
+      const li = el('li');
+      const btn = el('button', 'event-row');
+      btn.type = 'button';
+      btn.dataset.iranLive = String(idx);
+      const pill = el('span', `event-pill mahsa-pill--${group}`, MAHSA_SHORT[group] || 'ALERT');
+      const body = el('span', 'event-body');
+      const place = [item.cityEn, item.provinceEn].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).join(', ');
+      const title = `${label}${item.cityEn ? ` · ${item.cityEn}` : ''}`;
+      body.append(el('span', 'event-title', title), el('span', 'event-sub', `${timeAgo(item.createdAt)}${place ? ` · ${place}` : ''} · ${item.kind || 'live'}`));
+      btn.append(pill, body);
+      li.appendChild(btn);
+      list.appendChild(li);
+    });
+  }
+
+  function handleIranClick(e) {
+    const result = e.target.closest('[data-iran-idx]');
+    if (result) {
+      const f = state.mahsa.data && state.mahsa.data.features[Number(result.dataset.iranIdx)];
+      if (f) openReader(detailMahsaStatic(f));
+      return true;
+    }
+    return false;
+  }
+
+  function bindIranTabControls() {
+    const svg = $('iran-svg');
+    if (!svg) return;
+
+    $$('#iran-group-chips .chip').forEach((btn) => btn.addEventListener('click', () => {
+      state.iranTab.group = btn.dataset.group || 'all';
+      $$('#iran-group-chips .chip').forEach((b) => {
+        const on = (b.dataset.group || 'all') === state.iranTab.group;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      renderIranLayerList();
+      drawIranTabMap();
+      renderIranMeta();
+    }));
+
+    $('iran-layer-list').addEventListener('click', (e) => {
+      const row = e.target.closest('[data-layer-key]');
+      if (!row) return;
+      const keys = ensureIranKeys();
+      if (keys.has(row.dataset.layerKey)) keys.delete(row.dataset.layerKey);
+      else keys.add(row.dataset.layerKey);
+      renderIranLayerList();
+      drawIranTabMap();
+      renderIranMeta();
+    });
+    $('iran-layers-all').addEventListener('click', () => {
+      state.iranTab.keys = new Set(iranLayerList().map((l) => l.key));
+      renderIranLayerList();
+      drawIranTabMap();
+      renderIranMeta();
+    });
+    $('iran-layers-none').addEventListener('click', () => {
+      state.iranTab.keys = new Set();
+      renderIranLayerList();
+      drawIranTabMap();
+      renderIranMeta();
+    });
+    $('iran-search').addEventListener('input', (e) => {
+      state.iranTab.search = e.target.value || '';
+      clearTimeout(iranSearchTimer);
+      iranSearchTimer = setTimeout(() => {
+        renderIranLayerList();
+        drawIranTabMap();
+      }, 140);
+    });
+    $('iran-open-main-map').addEventListener('click', () => {
+      state.layers.iran = true;
+      switchView('map');
+      setRegion('iran');
+      ensureMahsa().then(() => { if (state.region === 'iran') drawOverlays(); });
+      setTimeout(() => {
+        const card = $('map-card');
+        if (card) card.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+      }, 80);
+    });
+    $('iran-live-refresh').addEventListener('click', () => ensureMahsaLive(true));
+    $('iran-live-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-iran-live]');
+      if (!btn) return;
+      const item = state.mahsa.live && state.mahsa.live[Number(btn.dataset.iranLive)];
+      if (item) openMahsaLiveItem(item);
+    });
+    $('iran-results').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-iran-idx]');
+      if (!btn) return;
+      const f = state.mahsa.data && state.mahsa.data.features[Number(btn.dataset.iranIdx)];
+      if (f) openReader(detailMahsaStatic(f));
+    });
+
+    $('iran-zoom-in').addEventListener('click', () => zoomIranTab(0.7));
+    $('iran-zoom-out').addEventListener('click', () => zoomIranTab(1.42));
+    $('iran-zoom-reset').addEventListener('click', () => setIranTabView({ ...IRAN_DEFAULT_VIEW }));
+
+    const pointers = state.iranTab.pointers;
+
+    function startIranPinch() {
+      if (pointers.size < 2) return;
+      const [a, b] = [...pointers.values()];
+      const midX = (a.x + b.x) / 2, midY = (a.y + b.y) / 2;
+      const anchor = mapScreenPoint(svg, { clientX: midX, clientY: midY });
+      state.iranTab.pinch = {
+        d: Math.hypot(a.x - b.x, a.y - b.y) || 1,
+        view: { ...state.iranTab.view },
+        anchor: anchor ? { x: anchor.x, y: anchor.y } : { x: state.iranTab.view.x + state.iranTab.view.w / 2, y: state.iranTab.view.y + state.iranTab.view.h / 2 },
+      };
+      state.iranTab.drag = null;
+      state.iranTab.dragEnd = Date.now();
+      svg.classList.add('is-dragging');
+    }
+
+    function releaseIranPointer(pointerId) {
+      if (!pointers.delete(pointerId)) return;
+      if (pointers.size >= 2) return;
+      if (pointers.size === 1) {
+        const p = [...pointers.values()][0];
+        const wasPinch = !!state.iranTab.pinch;
+        state.iranTab.pinch = null;
+        state.iranTab.drag = { x: p.x, y: p.y, view: { ...state.iranTab.view }, moved: wasPinch || !!(state.iranTab.drag && state.iranTab.drag.moved) };
+        if (wasPinch) rescaleIranTabMap();
+        return;
+      }
+      const d = state.iranTab.drag;
+      if ((d && d.moved) || state.iranTab.pinch) {
+        state.iranTab.dragEnd = Date.now();
+        rescaleIranTabMap();
+      }
+      state.iranTab.drag = null;
+      state.iranTab.pinch = null;
+      svg.classList.remove('is-dragging');
+    }
+
+    svg.addEventListener('pointermove', (e) => {
+      if (pointers.has(e.pointerId)) pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const pinch = state.iranTab.pinch;
+      if (pinch && pointers.size >= 2) {
+        const [a, b] = [...pointers.values()];
+        const dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        const nw = clamp(pinch.view.w * (pinch.d / dist), 9, 82);
+        const f = nw / pinch.view.w;
+        const ax = pinch.anchor.x, ay = pinch.anchor.y;
+        const nv = clampIranView({ x: ax - (ax - pinch.view.x) * f, y: ay - (ay - pinch.view.y) * f, w: nw, h: pinch.view.h * f });
+        state.iranTab.view = nv;
+        svg.setAttribute('viewBox', fmtViewBox(nv));
+        return;
+      }
+      if (state.iranTab.drag) {
+        const d = state.iranTab.drag;
+        const dx = e.clientX - d.x, dy = e.clientY - d.y;
+        if (!d.moved && Math.hypot(dx, dy) > 4) { d.moved = true; svg.classList.add('is-dragging'); }
+        if (d.moved) {
+          state.iranTab.dragEnd = Date.now();
+          const ctm = svg.getScreenCTM();
+          const scale = ctm ? Math.abs(ctm.a) : 1;
+          const nv = clampIranView({ x: d.view.x - dx / (scale || 1), y: d.view.y - dy / (scale || 1), w: d.view.w, h: d.view.h });
+          state.iranTab.view = nv;
+          svg.setAttribute('viewBox', fmtViewBox(nv));
+          return;
+        }
+      }
+      if (e.pointerType === 'touch') return;
+      const local = mapScreenPoint(svg, e);
+      if (!local) return;
+      const coords = MAP.unproject(local.x, local.y);
+      const lat = clamp(coords.lat, -90, 90);
+      const lon = ((coords.lon + 540) % 360) - 180;
+      const readout = $('iran-map-coords');
+      if (readout) readout.textContent = `LAT ${Math.abs(lat).toFixed(1)}°${lat >= 0 ? 'N' : 'S'} · LON ${Math.abs(lon).toFixed(1)}°${lon >= 0 ? 'E' : 'W'}`;
+    });
+    svg.addEventListener('pointerleave', (e) => {
+      releaseIranPointer(e.pointerId);
+      const readout = $('iran-map-coords');
+      if (readout) readout.textContent = 'LAT --.-° · LON ---.-°';
+    });
+    svg.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size === 1) {
+        state.iranTab.drag = { x: e.clientX, y: e.clientY, view: { ...state.iranTab.view }, moved: false };
+        state.iranTab.pinch = null;
+      } else if (pointers.size === 2) {
+        startIranPinch();
+      }
+    });
+    const onPointerEnd = (e) => releaseIranPointer(e.pointerId);
+    svg.addEventListener('pointerup', onPointerEnd);
+    svg.addEventListener('pointercancel', onPointerEnd);
+    svg.addEventListener('dblclick', (e) => {
+      if (e.target.closest('[data-iran-idx]')) return;
+      const p = mapScreenPoint(svg, e);
+      if (p) zoomIranTab(0.65, p.x, p.y);
+    });
+    svg.addEventListener('click', (e) => {
+      if (Date.now() - (state.iranTab.dragEnd || 0) < 250) return;
+      const circle = e.target.closest('[data-iran-idx]');
+      if (!circle) return;
+      const f = state.mahsa.data && state.mahsa.data.features[Number(circle.dataset.iranIdx)];
+      if (f) openReader(detailMahsaStatic(f));
+    });
+    svg.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const circle = e.target.closest('[data-iran-idx]');
+      if (!circle) return;
+      e.preventDefault();
+      const f = state.mahsa.data && state.mahsa.data.features[Number(circle.dataset.iranIdx)];
+      if (f) openReader(detailMahsaStatic(f));
+    });
+  }
+
+  function initIranTab() {
+    if (state.iranTab.inited) return;
+    state.iranTab.inited = true;
+    drawIranBase();
+    bindIranTabControls();
+  }
+
+  function ensureIranTabReady() {
+    initIranTab();
+    ensureMahsa().then((data) => {
+      if (!data) {
+        const wrap = $('iran-layer-list');
+        if (wrap) { wrap.textContent = ''; wrap.appendChild(el('p', 'empty-state', 'Iran Alert places could not be loaded. Check your connection and try again.')); }
+        return;
+      }
+      if (!state.iranTab.keys) state.iranTab.keys = new Set(iranLayerList().map((l) => l.key));
+      renderIranLayerList();
+      renderIranMeta();
+      requestAnimationFrame(() => {
+        drawIranBase();
+        drawIranTabMap();
+        renderIranMeta();
+      });
+    });
   }
 
   function buildPins() {
@@ -2393,27 +2994,30 @@
     return pins;
   }
 
-  function drawPin(group, p, idx) {
+  function drawPin(group, p, idx, scale = 1) {
     const pos = MAP.project(p.lat, p.lon);
+    const pr = Math.max(p.r * scale, 0.09);
+    const sc = Math.max(scale, 0.045);
     const g = svgEl('g', {
       class: `map-pin pin-tone-${p.tone}`, 'data-pin': idx,
-      transform: `translate(${pos.x.toFixed(1)} ${pos.y.toFixed(1)})`,
+      transform: `translate(${pos.x.toFixed(2)} ${pos.y.toFixed(2)})`,
       tabindex: '0', role: 'button', 'aria-label': `${p.kind}: ${p.detail.title}`,
     });
-    g.appendChild(svgEl('circle', { r: +(p.r * 2.2).toFixed(2), class: 'pin-halo' }));
-    if (p.pulse) g.appendChild(svgEl('circle', { r: +p.r.toFixed(2), class: 'pin-ring pin-pulse' }));
-    g.appendChild(svgEl('circle', { r: +p.r.toFixed(2), class: 'pin-core' }));
+    g.appendChild(svgEl('circle', { r: +(pr * 2.2).toFixed(3), class: 'pin-halo' }));
+    if (p.pulse) g.appendChild(svgEl('circle', { r: +pr.toFixed(3), class: 'pin-ring pin-pulse' }));
+    g.appendChild(svgEl('circle', { r: +pr.toFixed(3), class: 'pin-core' }));
     if (p.plus) {
-      const d = +(p.r * 0.56).toFixed(2);
+      const d = +(pr * 0.56).toFixed(3);
       g.appendChild(svgEl('line', { x1: -d, y1: 0, x2: d, y2: 0, class: 'pin-plus' }));
       g.appendChild(svgEl('line', { x1: 0, y1: -d, x2: 0, y2: d, class: 'pin-plus' }));
     }
     if (p.tag) {
       const rightSide = p.lon <= 115;
+      const off = pr + 3.2 * scale;
       const t = svgEl('text', {
-        x: rightSide ? +(p.r + 3.2).toFixed(1) : -(p.r + 3.2).toFixed(1),
-        y: -(p.r + 2.2).toFixed(1),
-        class: 'pin-tag', 'font-size': '8.4', 'text-anchor': rightSide ? 'start' : 'end',
+        x: rightSide ? +off.toFixed(3) : +(-off).toFixed(3),
+        y: -(pr + 2.2 * scale).toFixed(3),
+        class: 'pin-tag', 'font-size': +(8.4 * sc).toFixed(3), 'text-anchor': rightSide ? 'start' : 'end',
       });
       t.textContent = p.tag;
       g.appendChild(t);
@@ -2421,22 +3025,23 @@
     group.appendChild(g);
   }
 
-  function drawIssMarker(group) {
+  function drawIssMarker(group, scale = 1) {
     const iss = state.iss;
     if (!state.layers.iss || !iss || !Number.isFinite(iss.lat) || !Number.isFinite(iss.lon)) return;
     const pos = MAP.project(iss.lat, iss.lon);
+    const sc = Math.max(scale, 0.045);
     const g = svgEl('g', {
       class: 'map-pin pin-tone-green', 'data-iss': '1', tabindex: '0', role: 'button', 'aria-label': 'International Space Station',
-      transform: `translate(${pos.x.toFixed(1)} ${pos.y.toFixed(1)})`,
+      transform: `translate(${pos.x.toFixed(2)} ${pos.y.toFixed(2)})`,
     });
-    g.appendChild(svgEl('circle', { r: 15, class: 'pin-iss-orbit', 'pointer-events': 'none' }));
-    g.appendChild(svgEl('circle', { r: 8, class: 'pin-halo' }));
-    g.appendChild(svgEl('circle', { r: 3.5, class: 'pin-core' }));
-    g.appendChild(svgEl('line', { x1: -5, y1: 0, x2: 5, y2: 0, class: 'pin-plus' }));
-    g.appendChild(svgEl('line', { x1: 0, y1: -5, x2: 0, y2: 5, class: 'pin-plus' }));
+    g.appendChild(svgEl('circle', { r: +(15 * sc).toFixed(3), class: 'pin-iss-orbit', 'pointer-events': 'none' }));
+    g.appendChild(svgEl('circle', { r: +(8 * sc).toFixed(3), class: 'pin-halo' }));
+    g.appendChild(svgEl('circle', { r: +(3.5 * sc).toFixed(3), class: 'pin-core' }));
+    g.appendChild(svgEl('line', { x1: -(5 * sc).toFixed(3), y1: 0, x2: (5 * sc).toFixed(3), y2: 0, class: 'pin-plus' }));
+    g.appendChild(svgEl('line', { x1: 0, y1: -(5 * sc).toFixed(3), x2: 0, y2: (5 * sc).toFixed(3), class: 'pin-plus' }));
     const rightSide = iss.lon <= 115;
     const tag = svgEl('text', {
-      x: rightSide ? 8 : -8, y: -7, class: 'pin-tag', 'font-size': '8.6',
+      x: rightSide ? +(8 * sc).toFixed(3) : +(-8 * sc).toFixed(3), y: -(7 * sc).toFixed(3), class: 'pin-tag', 'font-size': +(8.6 * sc).toFixed(3),
       'text-anchor': rightSide ? 'start' : 'end',
     });
     tag.textContent = 'ISS';
@@ -2444,16 +3049,17 @@
     group.appendChild(g);
   }
 
-  function drawMilOverlays() {
+  function drawMilOverlays(scale = 1) {
     const group = $('map-mil');
     if (!group) return;
     group.textContent = '';
     if (!state.layers.mil || !state.mil.aircraft.length) return;
     const reduce = prefersReducedMotion();
+    const sc = Math.max(scale, 0.045);
     state.mil.aircraft.forEach((a, i) => {
       const pos = MAP.project(a.lat, a.lon);
       const g = svgEl('g', {
-        class: 'mil-plane', 'data-mil': i, transform: `translate(${pos.x.toFixed(1)} ${pos.y.toFixed(1)})`,
+        class: 'mil-plane', 'data-mil': i, transform: `translate(${pos.x.toFixed(2)} ${pos.y.toFixed(2)}) scale(${sc.toFixed(4)})`,
         tabindex: '0', role: 'button', 'aria-label': `Military aircraft ${a.callsign || a.hex}`,
       });
       g.appendChild(svgEl('title', {})).textContent = `${a.callsign || a.hex} · ${a.type || 'aircraft'} · ${Number.isFinite(a.alt) ? Math.round(a.alt) + ' ft' : 'alt n/a'}`;
@@ -2528,14 +3134,15 @@
     if (state.layers.chokes) drawChokeLayer(chokes);
     if (state.layers.fmi && fmiLayer) drawFmiLayer(fmiLayer);
     if (state.layers.iran && iranLayer) drawIranLayer(iranLayer);
+    const zoomScale = mapZoomScale();
     state.pins.forEach((p, idx) => {
       const show = (p.kind === 'quake' && state.layers.quakes)
         || (p.kind === 'hazard' && state.layers.hazards)
         || (p.kind === 'outbreak' && state.layers.outbreaks);
-      if (show) drawPin(pins, p, idx);
+      if (show) drawPin(pins, p, idx, zoomScale);
     });
-    drawIssMarker(pins);
-    drawMilOverlays();
+    drawIssMarker(pins, zoomScale);
+    drawMilOverlays(zoomScale);
     syncLayerButtons();
   }
 
@@ -2597,7 +3204,45 @@
       }
     };
 
+    // Zoom and pan on the main map (works with region presets too).
+    $('map-zoom-in')?.addEventListener('click', () => zoomMainView(0.7));
+    $('map-zoom-out')?.addEventListener('click', () => zoomMainView(1.42));
+    $('map-zoom-reset')?.addEventListener('click', () => setRegion(state.region));
+    svg.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || e.pointerType === 'touch') return;
+      const v = state.mapView || parseViewBoxStr(svg.getAttribute('viewBox'));
+      state.mapDrag = { x: e.clientX, y: e.clientY, view: { ...v }, moved: false };
+    });
+    svg.addEventListener('pointermove', (e) => {
+      const d = state.mapDrag;
+      if (!d) return;
+      const dx = e.clientX - d.x, dy = e.clientY - d.y;
+      if (!d.moved && Math.hypot(dx, dy) > 4) { d.moved = true; svg.classList.add('is-dragging'); }
+      if (!d.moved) return;
+      const ctm = svg.getScreenCTM();
+      const scale = ctm ? Math.abs(ctm.a) : 1;
+      const nv = clampMainView({ x: d.view.x - dx / (scale || 1), y: d.view.y - dy / (scale || 1), w: d.view.w, h: d.view.h });
+      state.mapView = nv;
+      svg.setAttribute('viewBox', fmtViewBox(nv));
+    });
+    const endMainDrag = () => {
+      const d = state.mapDrag;
+      if (!d) return;
+      if (d.moved) state.mapDragEnd = Date.now();
+      state.mapDrag = null;
+      svg.classList.remove('is-dragging');
+    };
+    svg.addEventListener('pointerup', endMainDrag);
+    svg.addEventListener('pointercancel', endMainDrag);
+    svg.addEventListener('pointerleave', () => { if (state.mapDrag) endMainDrag(); });
+    svg.addEventListener('dblclick', (e) => {
+      if (e.target.closest('[data-pin],[data-iss],[data-mil],[data-kind]')) return;
+      const p = mapScreenPoint(svg, e);
+      if (p) zoomMainView(0.65, p.x, p.y);
+    });
+
     svg.addEventListener('click', (e) => {
+      if (Date.now() - (state.mapDragEnd || 0) < 250) return;
       const target = e.target.closest('[data-pin],[data-iss],[data-mil],[data-kind]');
       activate(target);
     });
@@ -5109,7 +5754,7 @@
   }
 
   /* ── Navigation + render orchestration ───────────────────────── */
-  const TABS = ['map', 'intel', 'space', 'markets', 'fmi', 'ops'];
+  const TABS = ['map', 'intel', 'space', 'markets', 'iran', 'fmi', 'ops'];
 
   function switchView(tab) {
     const next = TABS.includes(tab) ? tab : 'map';
@@ -5127,7 +5772,15 @@
     });
     window.scrollTo(0, 0);
     if (next === 'fmi') ensureFmiDb();
-    if (next === 'map') ensureMahsaLive();
+    if (next === 'map') {
+      ensureMahsaLive();
+      if (state.mahsa.loaded) drawOverlays();
+    }
+    if (next === 'iran') {
+      ensureIranTabReady();
+      ensureMahsaLive();
+      renderIranLive();
+    }
   }
 
   function renderAll() {
@@ -5411,6 +6064,8 @@
       const svg = $('world-svg');
       if (svg) svg.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
     });
+    const openIranTab = $('open-iran-tab');
+    if (openIranTab) openIranTab.addEventListener('click', () => switchView('iran'));
 
     $('map-event-list').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-stream]');
@@ -5611,20 +6266,33 @@
       renderAlerts();
     }, 60000);
 
+    // Resize: rescale map markers and redraw overlays at the new pixel scale.
+    let resizeTimer = 0;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (state.mahsa.loaded) drawOverlays();
+        if (state.activeTab === 'iran' && state.iranTab.inited) {
+          drawIranBase();
+          drawIranTabMap();
+        }
+      }, 130);
+    });
+
     // Gentle background refresh every 5 minutes while the tab is visible.
     setInterval(() => {
       if (!document.hidden && !state.refreshing) refreshAll();
     }, 300000);
 
-    // Mahsa Alert live feed poll every 30 seconds while the Map tab is visible.
+    // Iran Alert live feed poll every 30 seconds while the Map or Iran Alert tab is visible.
     setInterval(() => {
-      if (!document.hidden && state.activeTab === 'map') ensureMahsaLive();
+      if (!document.hidden && (state.activeTab === 'map' || state.activeTab === 'iran')) ensureMahsaLive();
     }, 30000);
 
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) return;
       if (!state.refreshing && Date.now() - (state.lastRefreshAt || 0) > 60000) refreshAll();
-      if (state.activeTab === 'map') ensureMahsaLive();
+      if (state.activeTab === 'map' || state.activeTab === 'iran') ensureMahsaLive();
       if (state.mil.url && state.layers.mil && (!state.mil.updatedAt || Date.now() - state.mil.updatedAt > 15000)) {
         loadMil({ silent: true });
       }

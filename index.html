@@ -84,7 +84,7 @@
               </div>
             </div>
 
-            <div class="map-card">
+            <div class="map-card" id="map-card">
               <div class="map-readout">
                 <span class="map-readout__label"><i class="live-pip"></i>ORBITAL VIEW</span>
                 <span id="map-coords" class="mono">LAT --.-° · LON ---.-°</span>
@@ -123,6 +123,11 @@
                   <circle id="crosshair-dot" cx="0" cy="0" r="3.2" />
                 </g>
               </svg>
+              <div class="map-zoom" role="group" aria-label="Main map zoom controls">
+                <button type="button" class="map-zoom__btn" id="map-zoom-in" title="Zoom in" aria-label="Zoom main map in">+</button>
+                <button type="button" class="map-zoom__btn" id="map-zoom-out" title="Zoom out" aria-label="Zoom main map out">−</button>
+                <button type="button" class="map-zoom__btn map-zoom__btn--wide" id="map-zoom-reset" title="Reset region view" aria-label="Reset main map zoom">Reset</button>
+              </div>
               <div class="map-scan" aria-hidden="true"></div>
 
               <div id="news-ticker" class="news-ticker" data-status="loading" aria-label="Live world headlines banner">
@@ -161,8 +166,8 @@
                 <button type="button" class="layer-toggle" data-layer="fmi" aria-pressed="false" aria-label="Toggle FMI attributed-incident targets">
                   <span class="layer-icon layer-icon--fmi" aria-hidden="true"></span><span class="layer-name">FMI targets</span><span class="layer-count mono" id="count-fmi">0</span>
                 </button>
-                <button type="button" class="layer-toggle" data-layer="iran" aria-pressed="false" aria-label="Toggle Mahsa Alert Iran places layer">
-                  <span class="layer-dot layer-dot--iran"></span><span class="layer-name">Iran · Mahsa</span><span class="layer-count mono" id="count-iran">—</span>
+                <button type="button" class="layer-toggle" data-layer="iran" aria-pressed="false" aria-label="Toggle Iran Alert places layer">
+                  <span class="layer-dot layer-dot--iran"></span><span class="layer-name">Iran Alert</span><span class="layer-count mono" id="count-iran">—</span>
                 </button>
                 <button type="button" class="layer-toggle" data-layer="mil" aria-pressed="false" id="mil-layer-toggle">
                   <span class="layer-icon layer-icon--mil" aria-hidden="true">✈</span><span class="layer-name">MIL</span><span class="layer-count mono" id="count-mil">SETUP</span>
@@ -253,10 +258,10 @@
               </div>
             </div>
 
-            <section class="panel mahsa-panel" id="mahsa-panel" aria-label="Mahsa Alert Iran live feed and social posts">
+            <section class="panel mahsa-panel" id="mahsa-panel" aria-label="Iran Alert live feed and social posts">
               <div class="section-head">
                 <div>
-                  <div class="eyebrow eyebrow--red">MAHSA ALERT · IRAN LIVE</div>
+                  <div class="eyebrow eyebrow--red">IRAN ALERT · LIVE</div>
                   <h2 class="section-title">Iran alerts &amp; social posts</h2>
                 </div>
                 <div class="mahsa-panel__head-right">
@@ -266,9 +271,10 @@
               </div>
               <p id="mahsa-live-meta" class="mahsa-panel__meta mono">Live field reports, citizen reports and linked social posts — fetched and read inside Odin.</p>
               <ul id="mahsa-live-list" class="event-list">
-                <li class="empty-state">Loading Mahsa Alert live feed…</li>
+                <li class="empty-state">Loading Iran Alert live feed…</li>
               </ul>
-              <p class="mahsa-panel__credit">Places, alerts and social posts from <strong>Mahsa Alert</strong> (mahsaalert.app), CC BY 4.0. Field and citizen reports are user submissions, not Odin findings.</p>
+              <button id="open-iran-tab" class="text-link text-link--btn mahsa-panel__tab-link" type="button">Open Iran Alert tab — full map &amp; layers →</button>
+              <p class="mahsa-panel__credit">Places, alerts and social posts from <strong>Iran Alert</strong>, CC BY 4.0. Field and citizen reports are user submissions, not Odin findings.</p>
             </section>
 
             <section class="panel stream-panel">
@@ -553,6 +559,132 @@
               </ul>
             </section>
           </div>
+        </div>
+      </section>
+
+      <!-- ══════════ IRAN ALERT ══════════ -->
+      <section id="view-iran" class="view" aria-label="Iran Alert map, layers, live feed and social posts" hidden>
+        <div class="view-head">
+          <div>
+            <div class="eyebrow eyebrow--red">IRAN ALERT · LIVE MAP</div>
+            <h2 class="view-title">Iran Alert <span class="grad-text">map &amp; feed</span></h2>
+          </div>
+          <p class="view-sub">Choose layers, explore places across Iran, and read field reports plus linked X/Telegram posts — all inside Odin.</p>
+        </div>
+
+        <div class="iran-tab">
+          <div class="iran-main">
+            <div class="iran-toolbar panel">
+              <div class="chip-row" id="iran-group-chips" role="tablist" aria-label="Filter Iran Alert places by category">
+                <button type="button" class="chip is-active" data-group="all" role="tab" aria-selected="true">All</button>
+                <button type="button" class="chip" data-group="alert" role="tab" aria-selected="false">Reports</button>
+                <button type="button" class="chip" data-group="strike" role="tab" aria-selected="false">Strikes</button>
+                <button type="button" class="chip" data-group="civic" role="tab" aria-selected="false">Civic</button>
+                <button type="button" class="chip" data-group="notice" role="tab" aria-selected="false">Notices</button>
+                <button type="button" class="chip" data-group="site" role="tab" aria-selected="false">Sites</button>
+              </div>
+              <div class="iran-toolbar__right">
+                <input id="iran-search" type="search" placeholder="Search place, city, description…" aria-label="Search Iran Alert places" autocomplete="off">
+                <button id="iran-open-main-map" type="button" class="btn btn--ghost">Main map ↗</button>
+              </div>
+            </div>
+
+            <div class="iran-layout">
+              <aside class="panel iran-layers" aria-label="Iran Alert map layers and place results">
+                <div class="section-head">
+                  <div>
+                    <div class="eyebrow eyebrow--red">LAYER CHOOSER</div>
+                    <h2 class="section-title">Layers</h2>
+                  </div>
+                  <div class="iran-layers__actions">
+                    <button type="button" class="text-link text-link--btn" id="iran-layers-all">All</button>
+                    <button type="button" class="text-link text-link--btn" id="iran-layers-none">None</button>
+                  </div>
+                </div>
+                <div id="iran-layer-list" class="iran-layer-list">
+                  <p class="empty-state">Loading layers…</p>
+                </div>
+                <div class="iran-results-head">
+                  <span class="eyebrow">PLACES</span>
+                  <span id="iran-results-count" class="count-tag mono">—</span>
+                </div>
+                <ul id="iran-results" class="iran-results">
+                  <li class="empty-state">Loading places…</li>
+                </ul>
+              </aside>
+
+              <div class="iran-map-wrap">
+                <div class="map-card iran-map-card" id="iran-map-card">
+                  <div class="map-readout">
+                    <span class="map-readout__label"><i class="live-pip"></i>IRAN ALERT MAP</span>
+                    <span id="iran-map-coords" class="mono">LAT --.-° · LON ---.-°</span>
+                  </div>
+                  <svg id="iran-svg" class="world-svg iran-svg" viewBox="444 96 47 40" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Interactive map of Iran Alert places and layers">
+                    <defs>
+                      <radialGradient id="iranOceanGrad" cx="50%" cy="44%" r="78%">
+                        <stop id="iranOceanStopA" offset="0" />
+                        <stop id="iranOceanStopB" offset="1" />
+                      </radialGradient>
+                      <linearGradient id="iranLandGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop id="iranLandStopA" offset="0" />
+                        <stop id="iranLandStopB" offset="1" />
+                      </linearGradient>
+                    </defs>
+                    <rect class="ocean-rect" x="0" y="0" width="720" height="360" fill="url(#iranOceanGrad)" />
+                    <g id="iran-grid"></g>
+                    <g id="iran-land"></g>
+                    <g id="iran-ref-labels"></g>
+                    <g id="iran-places"></g>
+                  </svg>
+                  <div class="map-zoom iran-map-zoom" role="group" aria-label="Iran Alert map zoom controls">
+                    <button type="button" class="map-zoom__btn" id="iran-zoom-in" title="Zoom in" aria-label="Zoom Iran Alert map in">+</button>
+                    <button type="button" class="map-zoom__btn" id="iran-zoom-out" title="Zoom out" aria-label="Zoom Iran Alert map out">−</button>
+                    <button type="button" class="map-zoom__btn map-zoom__btn--wide" id="iran-zoom-reset" title="Reset view" aria-label="Reset Iran Alert map zoom">Reset</button>
+                  </div>
+                  <div class="map-scan" aria-hidden="true"></div>
+                </div>
+                <div class="iran-legend" aria-label="Iran Alert layer legend">
+                  <span><i class="legend-dot iran-dot--alert"></i>Reports</span>
+                  <span><i class="legend-dot iran-dot--strike"></i>Strikes</span>
+                  <span><i class="legend-dot iran-dot--civic"></i>Civic</span>
+                  <span><i class="legend-dot iran-dot--notice"></i>Notices</span>
+                  <span><i class="legend-dot iran-dot--site"></i>Sites</span>
+                  <span class="iran-legend__hint">Drag to pan · double-click or +/− to zoom · click any dot to open in-app</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="iran-side">
+            <section class="panel mahsa-panel" id="iran-live-panel" aria-label="Iran Alert live feed">
+              <div class="section-head">
+                <div>
+                  <div class="eyebrow eyebrow--red">IRAN ALERT · LIVE</div>
+                  <h2 class="section-title">Live feed</h2>
+                </div>
+                <div class="mahsa-panel__head-right">
+                  <span id="iran-live-state" class="badge badge--muted">SYNC</span>
+                  <button id="iran-live-refresh" class="text-link text-link--btn" type="button">Refresh</button>
+                </div>
+              </div>
+              <p id="iran-live-meta" class="mahsa-panel__meta mono">Newest reports, strikes, protests and notices — click any item to read it and its linked posts in-app.</p>
+              <ul id="iran-live-list" class="event-list">
+                <li class="empty-state">Loading Iran Alert live feed…</li>
+              </ul>
+              <p class="mahsa-panel__credit">Live items and linked social posts load inside Odin. Field and citizen reports are user submissions, not Odin findings.</p>
+            </section>
+
+            <section class="panel iran-about">
+              <div class="section-head">
+                <div>
+                  <div class="eyebrow eyebrow--amber">ABOUT THIS LAYER</div>
+                  <h2 class="section-title">Iran Alert data</h2>
+                </div>
+              </div>
+              <div id="iran-meta" class="iran-meta"></div>
+              <p class="iran-about__note">Map places and linked social posts from <strong>Iran Alert</strong>, CC BY 4.0. Map places are snapshots of open layers refreshed automatically; live items come from the public feed. Field and citizen reports are <strong>unverified user submissions</strong>, not Odin findings.</p>
+            </section>
+          </aside>
         </div>
       </section>
 
@@ -970,6 +1102,12 @@
           <path d="M3 17.5 9 11l4 4 7.5-8" /><path d="M14.5 7H20.5V13" />
         </svg>
         <span>Markets</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="iran">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 21s6.5-5.4 6.5-11a6.5 6.5 0 1 0-13 0c0 5.6 6.5 11 6.5 11Z" /><circle cx="12" cy="10" r="2.4" />
+        </svg>
+        <span>Iran Alert</span>
       </button>
       <button type="button" class="tab-btn" data-tab="fmi">
         <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

@@ -17,7 +17,7 @@
       americas: { label: 'Americas', viewBox: '40 24 280 290' },
       europe: { label: 'Europe', viewBox: '292 22 170 145' },
       mena: { label: 'MENA', viewBox: '342 78 168 122' },
-      iran: { label: 'Iran', viewBox: '442 94 54 44' },
+      iran: { label: 'Iran', viewBox: '444 96 47 40' },
       asia: { label: 'Asia-Pac', viewBox: '440 36 278 240' },
     },
     toSvgPath(ring) {
