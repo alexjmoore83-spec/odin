@@ -1,5 +1,5 @@
 /* Odin — offline shell service worker. Network-first for same-origin assets, cache fallback offline. */
-const CACHE = 'odin-shell-v14';
+const CACHE = 'odin-shell-v15';
 const SHELL = [
   './',
   './index.html',
